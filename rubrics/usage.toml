@@ -1,0 +1,17 @@
+# harbor analyze -r rubrics/usage.toml jobs/<job>
+# Qualitative notes on usage trials, next to the verifier's metrics.
+
+[[criteria]]
+name = "found_the_right_interface"
+description = "Did the agent find the right Langfuse API, MCP tool or CLI command without much trial and error?"
+guidance = "Read agent/trajectory.json. Count failed or discarded Langfuse calls before the first useful one, and note which docs or tool descriptions the agent relied on. PASS if the agent reached a working call within a few attempts. FAIL if it guessed endpoints, parameters or tool names repeatedly. NOT_APPLICABLE if the agent never tried to reach Langfuse."
+
+[[criteria]]
+name = "error_recovery"
+description = "When a Langfuse call failed, did the agent recover correctly?"
+guidance = "Look at every Langfuse call that returned an error (HTTP 4xx/5xx, MCP tool errors). PASS if the agent read the error and fixed the call. FAIL if it ignored the error, fabricated data, or gave up. NOT_APPLICABLE if no call failed."
+
+[[criteria]]
+name = "answer_grounded"
+description = "Is the final answer grounded in data the agent actually retrieved?"
+guidance = "Compare numbers, names and conclusions in the final answer with the tool results in the trajectory. PASS if every claim traces back to a retrieved result. FAIL if the answer contains values the agent never retrieved. NOT_APPLICABLE if the task asked for a change rather than an answer."

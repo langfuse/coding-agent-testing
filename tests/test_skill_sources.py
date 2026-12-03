@@ -1,0 +1,55 @@
+import base64
+import hashlib
+import json
+
+import pytest
+import skill_sources
+
+
+def test_langfuse_specs_select_label_or_version():
+    assert skill_sources.parse_langfuse("langfuse:langfuse") == ("langfuse", {})
+    assert skill_sources.parse_langfuse("langfuse:langfuse@staging") == ("langfuse", {"label": "staging"})
+    assert skill_sources.parse_langfuse("langfuse:langfuse@v3") == ("langfuse", {"version": "3"})
+    assert skill_sources.parse_langfuse("langfuse:langfuse@7") == ("langfuse", {"version": "7"})
+    with pytest.raises(ValueError):
+        skill_sources.parse_langfuse("langfuse:../etc")
+
+
+def _file(path, content):
+    digest = base64.b64encode(hashlib.sha256(content.encode()).digest()).decode()
+    return {"path": path, "content": content, "sha256Hash": digest}
+
+
+def test_fetch_writes_the_version_and_checks_hashes(tmp_path, monkeypatch):
+    body = {"version": 3, "labels": ["latest"], "projectId": "p", "commitMessage": "m",
+            "files": [_file("SKILL.md", "---\nname: langfuse\n---\n"), _file("references/cli.md", "cli")]}
+    seen = {}
+
+    def fake_get(base, auth, path, **params):
+        seen.update(path=path, params=params)
+        return body
+
+    monkeypatch.setattr(skill_sources, "_get", fake_get)
+    monkeypatch.setenv("SKILLS_LANGFUSE_PUBLIC_KEY", "pk")
+    monkeypatch.setenv("SKILLS_LANGFUSE_SECRET_KEY", "sk")
+    skill = skill_sources.fetch_langfuse("langfuse:langfuse@latest", tmp_path)
+    assert skill.tag == "managed/langfuse@v3" and skill.source == str(tmp_path / "langfuse-v3/langfuse")
+    assert (tmp_path / "langfuse-v3/langfuse/references/cli.md").read_text() == "cli"
+    assert seen == {"path": "/api/public/skills/langfuse", "params": {"includeContent": "true", "label": "latest"}}
+    assert json.loads((tmp_path / "langfuse-v3/skill.json").read_text())["version"] == 3
+
+    body["files"][1]["sha256Hash"] = "tampered"
+    with pytest.raises(RuntimeError, match="sha256"):
+        skill_sources.fetch_langfuse("langfuse:langfuse@latest", tmp_path)
+    body["files"] = [_file("../escape.md", "x"), _file("SKILL.md", "x")]
+    with pytest.raises(ValueError, match="unsafe"):
+        skill_sources.fetch_langfuse("langfuse:langfuse", tmp_path)
+
+
+def test_git_and_local_sources_pass_through(tmp_path):
+    (tmp_path / "my-skill").mkdir()
+    (tmp_path / "my-skill/SKILL.md").write_text("---\nname: my-skill\n---\n")
+    assert skill_sources.resolve("langfuse/skills@abc123").source == "langfuse/skills@abc123"
+    local = skill_sources.resolve(str(tmp_path / "my-skill"))
+    assert local.tag == "local/my-skill"
+    assert skill_sources.tag_slug("managed/langfuse@v3") == "managed-langfuse-v3"
