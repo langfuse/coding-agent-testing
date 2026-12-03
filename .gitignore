@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+!fixtures/workspaces/skills/**/.env
+
+# Modal
+.modal/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Harbor
+.harbor-venv/
+jobs/
+build/
