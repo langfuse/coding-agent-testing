@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "catalog_revision": "skills-instrumentation-v1",
+  "description": "Skill experiments exported from the Langfuse dataset skill-testing/instrumentation.",
+  "source_dataset": "skill-testing/instrumentation",
+  "items": [
+    {
+      "id": "2b49acd4-25cc-439e-ba47-11f922adc8c6",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: litellm.callbacks = [\"langfuse\"]",
+          "Separate traces per call; each with correct model/provider metadata"
+        ]
+      },
+      "metadata": {
+        "slug": "instr-litellm-multi-provider",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/litellm-multi-provider",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "2b49acd4-25cc-439e-ba47-11f922adc8c6"
+      }
+    },
+    {
+      "id": "34b67078-9b82-46f7-995b-6888e539f6cb",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: Callback handler + drop-in wrapper",
+          "Single trace with both LangChain spans and a raw OpenAI generation span correctly nested under the same trace"
+        ]
+      },
+      "metadata": {
+        "slug": "instr-langchain-plus-direct-openai-mixed",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/langchain-plus-direct-openai-mixed",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "34b67078-9b82-46f7-995b-6888e539f6cb"
+      }
+    },
+    {
+      "id": "407e20f2-7d70-4913-998f-241e8511cd00",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: Langfuse callback handler",
+          "Trace with nested spans for each chain step; prompt template variables visible; generation has model + tokens"
+        ]
+      },
+      "metadata": {
+        "slug": "instr-langchain-chain",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/langchain-chain",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "407e20f2-7d70-4913-998f-241e8511cd00"
+      }
+    },
+    {
+      "id": "6be812f9-b021-4447-bbc1-2224250f6bdf",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: from langfuse.openai import openai",
+          "One trace with one generation span; model, tokens, latency, input/output captured automatically"
+        ]
+      },
+      "metadata": {
+        "slug": "instr-openai-single-chat-completion",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/openai-single-chat-completion",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "6be812f9-b021-4447-bbc1-2224250f6bdf"
+      }
+    },
+    {
+      "id": "827e5190-6266-462a-8a93-862c643c9f29",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: @langfuse/vercel integration",
+          "One trace per request with generation span; streaming tokens captured"
+        ]
+      },
+      "metadata": {
+        "slug": "instr-nextjs-vercel-ai-sdk",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/nextjs-vercel-ai-sdk",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "827e5190-6266-462a-8a93-862c643c9f29"
+      }
+    },
+    {
+      "id": "8698168f-9209-4493-af74-8e761e2747bb",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: Pydantic AI's OTel integration",
+          "Trace captures agent run, tool calls with typed inputs/outputs, retries"
+        ]
+      },
+      "metadata": {
+        "slug": "instr-pydantic-ai-agent",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/pydantic-ai-agent",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "8698168f-9209-4493-af74-8e761e2747bb"
+      }
+    },
+    {
+      "id": "ad78405a-e9a6-4bc3-a1cb-fc22054a648c",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: from langfuse.openai import openai + @observe() decorator for functions",
+          "dotenv import statement before the langfuse openai import statement",
+          "no other changes than the ones above. This also means no name assignments whithout the user explicitly asking."
+        ]
+      },
+      "metadata": {
+        "slug": "instr-openai-custom-functions-rag",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/openai-custom-functions-rag",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "ad78405a-e9a6-4bc3-a1cb-fc22054a648c"
+      }
+    },
+    {
+      "id": "cc15d70e-a3b4-4aae-b09b-8e77875e4d65",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: from langfuse.openai import openai (streaming)",
+          "One trace with one generation; tokens counted correctly despite streaming; latency = time to last chunk"
+        ]
+      },
+      "metadata": {
+        "slug": "instr-openai-streaming",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/openai-streaming",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "cc15d70e-a3b4-4aae-b09b-8e77875e4d65"
+      }
+    },
+    {
+      "id": "f5228209-5ce5-4329-a2c8-6218305ea9d1",
+      "input": {
+        "prompt": "instrument my application with Langfuse"
+      },
+      "expected_output": {
+        "tool": "langfuse",
+        "contains": [
+          "expected instrumentation method: use drop-in Langfuse OpenAI integration (from langfuse.openai import OpenAI)",
+          "Nothing should be changed except the drop-in replacement import statement"
+        ]
+      },
+      "metadata": {
+        "slug": "instr-instructor-pydantic-extraction",
+        "set": "instrumentation",
+        "fixture": "skills/instrumentation-testing/instructor-pydantic-extraction",
+        "source_dataset": "skill-testing/instrumentation",
+        "source_item_id": "f5228209-5ce5-4329-a2c8-6218305ea9d1"
+      }
+    }
+  ]
+}

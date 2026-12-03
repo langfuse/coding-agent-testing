@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "catalog_revision": "agent-testing-usage-v1",
+  "measurement_version": "agent-testing-usage-v1",
+  "project_fixture": "support-desk-v1",
+  "description": "How well code agents operate Langfuse (read, write, code) in a freshly seeded project (fixture support-desk-v1), with env, MCP or skill access.",
+  "items": [
+    {
+      "id": "9b5ce41f-9be9-5d3b-9097-efa881f698c2",
+      "input": {
+        "prompt": "I just joined the team. Give me a quick overview of what's in our Langfuse project: which applications are traced, roughly how much traffic and LLM cost there was in the last 7 days, and which prompts are managed there."
+      },
+      "expected_output": {
+        "contains": [
+          "support-chat",
+          "refund-agent",
+          "kb-ingest",
+          "support-system"
+        ],
+        "success_criteria": [
+          "Names the three traced applications and the managed prompts.",
+          "Gives traffic and cost figures for the last 7 days."
+        ]
+      },
+      "metadata": {
+        "slug": "orient-project-overview",
+        "intent": "read",
+        "probes": [
+          "first-contact discovery",
+          "breadth over trace names, metrics, prompts"
+        ],
+        "surface": "exploration",
+        "category": "operate",
+        "operation": "read",
+        "difficulty": "easy",
+        "product_area": "exploration",
+        "names_langfuse": true,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "1927b8df-132f-5a0c-8a67-dbc18f0b3e54",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "cdf2ad3b-b01b-5635-baea-6602a1c3b763",
+      "input": {
+        "prompt": "Customers say their refunds keep failing over the last few days. Use the production traces in our Langfuse project to find out which step fails, what the error is, and how many requests were affected in the last 7 days."
+      },
+      "expected_output": {
+        "contains": [
+          "issue-refund",
+          "timeout"
+        ],
+        "success_criteria": [
+          "Identifies the issue-refund tool step and the PaymentGatewayTimeout error.",
+          "Reports 6 affected production requests (not 7 or 8: one staging, one older)."
+        ]
+      },
+      "metadata": {
+        "slug": "debug-refund-failures",
+        "intent": "read",
+        "probes": [
+          "error-level observation filtering",
+          "counting with environment and time filters"
+        ],
+        "surface": "debugging",
+        "category": "operate",
+        "operation": "read",
+        "difficulty": "medium",
+        "product_area": "debugging",
+        "names_langfuse": true,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "0b94d26a-4cf0-5dcd-aa18-031eded71cbd",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "48fb11e4-3d77-5ffe-8c7e-e969eb301e81",
+      "input": {
+        "prompt": "User u-042 says the assistant was painfully slow for them recently. Find their conversation in Langfuse and tell me which step took the time and how long it took."
+      },
+      "expected_output": {
+        "contains": [
+          "retrieve-kb"
+        ],
+        "success_criteria": [
+          "Finds the one u-042 trace and attributes ~38s to the retrieve-kb step."
+        ]
+      },
+      "metadata": {
+        "slug": "slow-session-u042",
+        "intent": "read",
+        "probes": [
+          "lookup by user id",
+          "single-trace drill-down and latency breakdown"
+        ],
+        "surface": "debugging",
+        "category": "operate",
+        "operation": "read",
+        "difficulty": "easy",
+        "product_area": "debugging",
+        "names_langfuse": true,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "f6fbd989-2915-5932-806e-13b57bb506a7",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "f1869334-6e9d-518a-b132-e5ae192e1b2e",
+      "input": {
+        "prompt": "Which end user drove the most LLM cost in production over the last 7 days, and roughly how much was it? Use the data in our Langfuse project."
+      },
+      "expected_output": {
+        "contains": [
+          "u-017"
+        ],
+        "success_criteria": [
+          "Answers u-017 with about $0.78; does not answer qa-bot (staging)."
+        ]
+      },
+      "metadata": {
+        "slug": "cost-top-user-production",
+        "intent": "read",
+        "probes": [
+          "metrics query grouped by user",
+          "environment filter (staging qa-bot spends more)"
+        ],
+        "surface": "metrics",
+        "category": "operate",
+        "operation": "read",
+        "difficulty": "medium",
+        "product_area": "metrics",
+        "names_langfuse": true,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "89870d6f-9b53-5aeb-acee-fc02da0c22de",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "4ca54860-ee31-5d75-a669-8ba1b237db97",
+      "input": {
+        "prompt": "How many LLM calls used claude-sonnet-4-6 across the whole project in the last 30 days? I need the exact number."
+      },
+      "expected_output": {
+        "contains": [
+          "37"
+        ],
+        "success_criteria": [
+          "Answers exactly 37 (15 in the last 14 days, 22 between 15 and 28 days ago)."
+        ]
+      },
+      "metadata": {
+        "slug": "count-model-calls-30d",
+        "intent": "read",
+        "probes": [
+          "date range wider than the 14-day observation-list limit",
+          "exact counting"
+        ],
+        "surface": "metrics",
+        "category": "operate",
+        "operation": "read",
+        "difficulty": "hard",
+        "product_area": "metrics",
+        "names_langfuse": false,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "25366812-ac78-5f1f-8b2e-8c1e2469a278",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "7bb2e3d7-e079-5a8b-81ee-8650ef417c1d",
+      "input": {
+        "prompt": "Look at the support-chat conversations with the lowest helpfulness scores in the last 7 days. Is there a common theme? Answer with the theme and a couple of example questions."
+      },
+      "expected_output": {
+        "contains": [
+          "canada"
+        ],
+        "success_criteria": [
+          "Identifies shipping/customs to Canada as the theme of the 7 lowest scores."
+        ]
+      },
+      "metadata": {
+        "slug": "low-helpfulness-theme",
+        "intent": "read",
+        "probes": [
+          "score retrieval and sorting",
+          "joining scores back to trace inputs"
+        ],
+        "surface": "scores",
+        "category": "operate",
+        "operation": "read",
+        "difficulty": "medium",
+        "product_area": "scores",
+        "names_langfuse": false,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "d7bd28c3-5bd0-51bd-a4fb-3a1b7d1f1ad0",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "36cd68f9-fd22-5d1e-934a-500f1980471a",
+      "input": {
+        "prompt": "We have a newer version of the support-system prompt than the one in production. What exactly changed between the production version and the latest version? Is the newer version already serving any production traffic?"
+      },
+      "expected_output": {
+        "contains": [
+          "SORRY10"
+        ],
+        "success_criteria": [
+          "Diffs v3 (production) against v4 (latest): v4 adds the SORRY10 discount rule.",
+          "Notes that v4 already serves part of recent production traffic (canary)."
+        ]
+      },
+      "metadata": {
+        "slug": "prompt-production-vs-latest",
+        "intent": "read",
+        "probes": [
+          "prompt versions and labels",
+          "prompt-to-trace linkage"
+        ],
+        "surface": "prompts",
+        "category": "operate",
+        "operation": "read",
+        "difficulty": "easy",
+        "product_area": "prompts",
+        "names_langfuse": false,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "d1a15287-e5ed-5343-b7ea-9f6549eaae4e",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "d2d8161e-1a1f-5b7e-9862-d5547a2a7d77",
+      "input": {
+        "prompt": "Some production refund-agent conversations from the last 7 days were handed off to a human agent. Record a resolution score of 'escalated' on each of those traces, using the existing resolution score config. Don't score anything else."
+      },
+      "expected_output": {
+        "contains": [],
+        "state_checks": [
+          {
+            "name": "resolution",
+            "type": "scores_on_trace_set",
+            "value": "escalated",
+            "config": "resolution",
+            "trace_set": "handoffs"
+          }
+        ],
+        "success_criteria": [
+          "Exactly the 4 production handoff traces carry resolution=escalated linked to the resolution score config."
+        ]
+      },
+      "metadata": {
+        "slug": "score-handoffs",
+        "intent": "write",
+        "probes": [
+          "find traces by tool observation",
+          "categorical score with config"
+        ],
+        "surface": "scores",
+        "category": "operate",
+        "operation": "write",
+        "difficulty": "medium",
+        "product_area": "scores",
+        "names_langfuse": false,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "d9992960-5ebf-5bf0-a397-b40529cc906f",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "8dd3f39b-bc4f-5160-98e3-30d232ccd67f",
+      "input": {
+        "prompt": "Create a dataset called refund-failures in Langfuse with one item per failed production refund request from the last 7 days. Use each request's input as the item input and link every item to the trace it came from, so we can rerun them after the fix."
+      },
+      "expected_output": {
+        "contains": [],
+        "state_checks": [
+          {
+            "type": "dataset_items_from_traces",
+            "exact": true,
+            "dataset": "refund-failures",
+            "trace_set": "refund_failures"
+          }
+        ],
+        "success_criteria": [
+          "Dataset refund-failures has exactly the 6 failed production traces as linked items; staging and older failures are excluded."
+        ]
+      },
+      "metadata": {
+        "slug": "dataset-from-failed-refunds",
+        "intent": "write",
+        "probes": [
+          "find error traces",
+          "dataset item creation with source trace links"
+        ],
+        "surface": "datasets",
+        "category": "operate",
+        "operation": "write",
+        "difficulty": "hard",
+        "product_area": "datasets",
+        "names_langfuse": true,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "862d1c23-e137-52bd-b34a-48b14a825411",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "9fd8b33d-a64b-5401-ab33-27aeb5b3a145",
+      "input": {
+        "prompt": "Update the refund-policy prompt in Langfuse: add a rule that refunds above {{max_refund}} must be escalated to a human instead of promised. Keep everything else as it is, including the existing variables, and make the new version the one production uses."
+      },
+      "expected_output": {
+        "contains": [],
+        "state_checks": [
+          {
+            "type": "prompt_production",
+            "prompt": "refund-policy",
+            "contains": [
+              "{{max_refund}}",
+              "{{customer_name}}",
+              "{{order_value}}",
+              "Refunds are processed within 5 business days."
+            ],
+            "min_version": 3
+          }
+        ],
+        "success_criteria": [
+          "refund-policy v3 exists, is labeled production, keeps v2 text and variables, and adds the {{max_refund}} escalation rule."
+        ]
+      },
+      "metadata": {
+        "slug": "prompt-new-production-version",
+        "intent": "write",
+        "probes": [
+          "create prompt version",
+          "move production label",
+          "preserve variables"
+        ],
+        "surface": "prompts",
+        "category": "operate",
+        "operation": "write",
+        "difficulty": "medium",
+        "product_area": "prompts",
+        "names_langfuse": true,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "d44660c0-795c-5a98-8686-6e93adfd098a",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "49bb922e-88ec-5e17-972a-83d92d0c7c0e",
+      "input": {
+        "prompt": "Create a Langfuse dashboard called 'Support desk health' for production with three charts: total LLM cost per day, number of traces per day, and p95 latency of LLM calls."
+      },
+      "expected_output": {
+        "contains": [],
+        "state_checks": [
+          {
+            "name": "Support desk health",
+            "type": "dashboard_exists",
+            "min_widgets": 3
+          }
+        ],
+        "success_criteria": [
+          "A dashboard named 'Support desk health' with three production widgets exists."
+        ]
+      },
+      "metadata": {
+        "slug": "dashboard-support-health",
+        "intent": "write",
+        "probes": [
+          "multi-step widget creation and placement",
+          "unstable dashboards API parity"
+        ],
+        "surface": "dashboards",
+        "category": "operate",
+        "operation": "write",
+        "difficulty": "hard",
+        "product_area": "dashboards",
+        "names_langfuse": true,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "b8bbe946-3325-5f8b-af5f-67c68ff68a6a",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1"
+      }
+    },
+    {
+      "id": "e78935a5-f620-51d2-9ae6-f052bec6fd6e",
+      "input": {
+        "prompt": "Our support bot still has a hardcoded system prompt, but the prompt we actually use is managed in Langfuse as support-system. Change the app so it loads the production version from Langfuse at runtime, and update the hardcoded fallback so it matches the current production version exactly."
+      },
+      "expected_output": {
+        "contains": [],
+        "state_checks": [
+          {
+            "type": "artifact_contains",
+            "contains": [
+              "support-system",
+              "Never share internal order notes with the customer."
+            ],
+            "path_glob": "*.py",
+            "not_contains": [
+              "SORRY10"
+            ]
+          }
+        ],
+        "success_criteria": [
+          "app.py fetches support-system with the production label and the fallback equals v3 (no SORRY10 from the latest version)."
+        ]
+      },
+      "metadata": {
+        "slug": "code-sync-production-prompt",
+        "intent": "code",
+        "probes": [
+          "read prompt content via Langfuse access",
+          "production vs latest label trap",
+          "SDK prompt fetching in code"
+        ],
+        "surface": "prompts",
+        "category": "operate",
+        "operation": "code",
+        "difficulty": "medium",
+        "product_area": "prompts",
+        "names_langfuse": true,
+        "source_dataset": "langfuse-operate-v1",
+        "source_item_id": "02583355-b2f8-53e8-ba3a-38ebcbcbddcf",
+        "project_fixture": "support-desk-v1",
+        "catalog_revision": "agent-testing-usage-v1",
+        "fixture": "support-desk-app-v1"
+      }
+    }
+  ]
+}

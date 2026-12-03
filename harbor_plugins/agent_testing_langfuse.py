@@ -1,0 +1,91 @@
+"""Send each trial to Langfuse with the Langfuse plugin for Harbor, set up for these suites.
+
+The plugin ([harbor-langfuse](https://github.com/langfuse/harbor-observability-plugin)) sends a
+trial's agent trajectory as one trace, a job as an experiment run per agent and model, and each
+verifier reward as a score on the trace. This subclass sets what the suites need:
+
+  credentials   RESULTS_LANGFUSE_PUBLIC_KEY, RESULTS_LANGFUSE_SECRET_KEY, RESULTS_LANGFUSE_BASE_URL;
+                without that pair LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL
+                (default https://cloud.langfuse.com). Without either the plugin does nothing.
+  environment   HARBOR_TRACE_ENVIRONMENT, default agent-testing
+  metadata      HARBOR_TRACE_METADATA ("k:v,k:v", set by run_suite.py: job, suite, set, agent,
+                access, skill) on the trace, the run and the scores; suite, set and agent as tags
+  dataset       agent-testing/<suite>, so runs of one suite compare task by task across jobs
+  scores        the comment in details.json on the reward scores, and details.json's categorical
+                metrics as CATEGORICAL scores
+
+    PYTHONPATH=harbor_plugins harbor run ... --plugin agent_testing_langfuse:AgentTestingLangfusePlugin
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+from harbor.models.job.plugin import BaseJobPlugin
+from harbor_langfuse import LangfusePlugin
+from harbor_langfuse.export import parse_metadata
+
+TAG_KEYS = ("harbor_suite", "harbor_set", "harbor_agent")
+
+
+def results_credentials() -> tuple[str, str, str] | None:
+    """(base URL, public key, secret key) of the project traces and scores go to."""
+    for prefix in ("RESULTS_LANGFUSE_", "LANGFUSE_"):
+        pk, sk = os.getenv(prefix + "PUBLIC_KEY"), os.getenv(prefix + "SECRET_KEY")
+        if pk and sk:
+            return (os.getenv(prefix + "BASE_URL") or "https://cloud.langfuse.com").rstrip("/"), pk, sk
+    return None
+
+
+def _details(trial_dir: Path) -> dict:
+    try:
+        return json.loads((trial_dir / "verifier" / "details.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+class AgentTestingLangfusePlugin(LangfusePlugin):
+    def __init__(self, *, environment: str | None = None, dataset: str | None = None, **kwargs):
+        creds = results_credentials()
+        metadata = parse_metadata(os.getenv("HARBOR_TRACE_METADATA", ""))
+        self._enabled = creds is not None
+        if not self._enabled:
+            BaseJobPlugin.__init__(self, **kwargs)
+            return
+        base_url, public_key, secret_key = creds
+        suite = metadata.get("harbor_suite")
+        super().__init__(
+            base_url=base_url, public_key=public_key, secret_key=secret_key,
+            environment=environment or os.getenv("HARBOR_TRACE_ENVIRONMENT") or "agent-testing",
+            metadata=metadata, dataset=dataset or (f"agent-testing/{suite}" if suite else None),
+            tags=[metadata[k] for k in TAG_KEYS if metadata.get(k)], **kwargs)
+
+    async def on_job_start(self, job) -> None:
+        if not self._enabled:
+            print("AgentTestingLangfusePlugin: no RESULTS_LANGFUSE_* or LANGFUSE_* keys; nothing is sent",
+                  file=sys.stderr, flush=True)
+            return
+        await super().on_job_start(job)
+
+    async def on_job_end(self, job_result) -> None:
+        if self._enabled:
+            await super().on_job_end(job_result)
+
+    def score_comment(self, trial_dir: Path) -> str | None:
+        comment = _details(trial_dir).get("comment")
+        return str(comment)[:3000] if comment else super().score_comment(trial_dir)
+
+    def extra_scores(self, trial_dir: Path) -> list[dict]:
+        details = _details(trial_dir)
+        comment = details.get("comment")
+        out = []
+        for name, value in (details.get("categorical") or {}).items():
+            if value is not None:
+                score = {"name": name, "value": str(value), "dataType": "CATEGORICAL"}
+                if comment:
+                    score["comment"] = str(comment)[:3000]
+                out.append(score)
+        return out
