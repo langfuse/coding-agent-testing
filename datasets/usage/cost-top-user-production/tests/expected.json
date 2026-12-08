@@ -1,0 +1,18 @@
+{
+ "suite": "usage",
+ "slug": "cost-top-user-production",
+ "prompt": "Which end user drove the most LLM cost in production over the last 7 days, and roughly how much was it? Use the data in our Langfuse project.",
+ "intent": "read",
+ "product_area": "metrics",
+ "success_criteria": [
+  "Answers u-017 with about $0.78; does not answer qa-bot (staging)."
+ ],
+ "expected_output": {
+  "contains": [
+   "u-017"
+  ],
+  "success_criteria": [
+   "Answers u-017 with about $0.78; does not answer qa-bot (staging)."
+  ]
+ }
+}

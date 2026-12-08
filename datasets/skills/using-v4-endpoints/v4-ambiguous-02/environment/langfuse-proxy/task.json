@@ -1,0 +1,6 @@
+{
+ "slug": "v4-ambiguous-02",
+ "expected_output": {
+  "answer": "migrate to GET /api/public/v3/scores (single typed value), not patch the deprecated call"
+ }
+}

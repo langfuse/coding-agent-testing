@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-18",
+ "prompt": "All our prompts are hardcoded strings in the repo, move them into Langfuse",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "prompt-migration.md"
+ },
+ "set": "reference-file-invocation"
+}

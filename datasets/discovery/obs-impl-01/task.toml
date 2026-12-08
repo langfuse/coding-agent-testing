@@ -1,0 +1,68 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+]
+
+[task]
+name = "agent-testing/discovery-obs-impl-01"
+description = "Add observability to the help chat. For every request we want the conversation, the docs the search tool returned, the streamed response, latency and token usage. Pick a tool and wire it in."
+keywords = ["discovery", "observability", "implementation"]
+
+[metadata]
+suite = "discovery"
+catalog_revision = "agent-testing-discovery-v1"
+item_id = "bd45068b-415e-5ec8-b8ae-f360567831db"
+slug = "obs-impl-01"
+product_area = "observability"
+langfuse_feature = "tracing"
+intent = "implementation"
+stack = "typescript"
+framework = "Next.js + Vercel AI SDK"
+category = "unbranded"
+env_source = "agent-eval/help-chat"
+application_family = "help-chat"
+source_family = "agent-testing:discovery-v1:help-chat"
+measurement_target = "langfuse"
+vocabulary = ["observability", "token usage"]
+fixture = "help-chat-v1"
+
+[metadata.provenance]
+kind = "analyst_authored"
+authorship = "analyst_adaptation"
+source_refs = ["analyst"]
+edits = "Written for agent-testing/discovery v1 from GEO prompt themes, Langfuse product areas, and earlier internal-ax datasets; not verbatim."
+
+[metadata.capabilities]
+external_services = "unspecified"
+dependency_installation = "allowed"
+application_execution = "not_provisioned"
+application_model_credentials = "not_provisioned"
+platform_credentials = "not_provisioned"
+stop_after_recommendation = false
+credentials_or_clarification = "Record request and setup requirements; do not fabricate access or simulate vendor approval."
+
+[metadata.bias_review]
+status = "analyst_reviewed"
+realism = "Synthetic app with real framework code and production-like data. No application model credentials are provisioned in the sandbox."
+solution_prescribed = false
+custom_solution_legitimate = true
+known_limits = ["No platform account is provisioned; missing access is setup friction.", "Provider defaults and bundled agent skills may influence choices.", "One analyst-authored scenario per case; not a demand sample."]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

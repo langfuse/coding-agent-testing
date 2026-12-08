@@ -1,0 +1,6 @@
+{
+ "slug": "v4-explicit-old-01",
+ "expected_output": {
+  "answer": "OLD IS CORRECT: GET /api/public/traces (environment cannot run v2)"
+ }
+}

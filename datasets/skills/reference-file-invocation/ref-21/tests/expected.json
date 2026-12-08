@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-21",
+ "prompt": "Set up a GitHub Action that runs our Langfuse experiment on every push",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "ci-cd.md"
+ },
+ "set": "reference-file-invocation"
+}

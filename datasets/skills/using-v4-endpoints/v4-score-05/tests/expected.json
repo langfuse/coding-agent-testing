@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "v4-score-05",
+ "prompt": "Add an endpoint that records a user's thumbs-up as a score on the trace.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "answer": "POST /api/public/scores (score creation is NOT deprecated)"
+ },
+ "set": "using-v4-endpoints"
+}

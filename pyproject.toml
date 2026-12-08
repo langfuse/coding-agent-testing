@@ -20,10 +20,12 @@ dev = ["pytest>=8", "ruff>=0.5"]
 package = false
 
 [tool.pytest.ini_options]
-# fixtures/ holds agent starter workspaces, some with their own tests; they are
-# not part of this repo's suite.
+# The tasks under datasets/ hold agent starter workspaces, some with their own
+# tests; they are not part of this repo's suite.
 testpaths = ["tests"]
 
 [tool.ruff]
+# The tasks' starter workspaces are fixtures, not this repo's code.
+extend-exclude = ["datasets/**/environment/app"]
 line-length = 110
 target-version = "py312"

@@ -1,0 +1,6 @@
+{
+ "slug": "v4-score-05",
+ "expected_output": {
+  "answer": "POST /api/public/scores (score creation is NOT deprecated)"
+ }
+}

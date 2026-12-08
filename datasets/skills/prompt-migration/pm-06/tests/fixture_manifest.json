@@ -1,0 +1,10 @@
+{
+ "config/prompts.yaml": "e3acc3f3bb4a5d4a1295c50a136aae84d8956f8d47ef39c9f8d6d5a2a3bae390",
+ "lib/helpers.py": "b68395963979d9e5314fc9a24fc9af76d59a0649d257bcb5340fc1a2727a2048",
+ "prompts/system.txt": "d7afd92970dd8cd6790e0ad48f9a110d3230208180fc3c1dbe4df4782b8dbb73",
+ "src/chat.py": "9b7f9475a091ca7df2ce452a2e533b41bbece945983bb57e5f7463d6b8cfdb16",
+ "src/loader.py": "737efd18effccc9147b2fbe47be4afdf1d25fae1edc58a7ac9ac063badcc0722",
+ "src/onboarding.py": "9cc6cebb02831d9b9d8131e2d118b0c2948d53f9546a9ebd23f04ab383f3c4d4",
+ "src/yaml_handler.py": "7af76398bfc5959189d4885a861c51432a8a7941f62d366ad588323e251d47f7",
+ "templates/onboarding.md": "866d601531b0f573f9f31a1cc45f31883a1f68278c6f31cac8cff7ffa8a7394c"
+}

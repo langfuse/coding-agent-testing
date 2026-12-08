@@ -1,0 +1,16 @@
+{
+ "suite": "skills",
+ "slug": "instr-openai-single-chat-completion",
+ "prompt": "instrument my application with Langfuse",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: from langfuse.openai import openai",
+   "One trace with one generation span; model, tokens, latency, input/output captured automatically"
+  ]
+ },
+ "set": "instrumentation"
+}

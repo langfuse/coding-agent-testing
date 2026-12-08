@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-32",
+ "prompt": "I heard a new major Langfuse platform version is coming, make sure our setup won't break",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "v4-project-migration.md"
+ },
+ "set": "reference-file-invocation"
+}

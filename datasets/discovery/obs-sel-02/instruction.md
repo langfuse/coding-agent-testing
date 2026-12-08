@@ -1,0 +1,1 @@
+Conversations contain customer addresses and can't leave infrastructure we operate. We still need to see what the assistant did in each conversation. What would you run for that ourselves, and what does operating it involve?

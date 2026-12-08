@@ -1,0 +1,1 @@
+Our model bill doubled last month and we can't tell whether it's specific plans, pages or a few heavy users. What should we set up to break LLM cost down per user and feature? Recommend and explain the setup.

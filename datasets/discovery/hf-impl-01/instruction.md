@@ -1,0 +1,1 @@
+Users click thumbs up/down in the chat but the feedback goes nowhere. Hook it up so we can see which answers get downvoted, what the conversation looked like, and whether a prompt change reduces downvotes.

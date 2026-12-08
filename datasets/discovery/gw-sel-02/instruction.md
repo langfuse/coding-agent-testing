@@ -1,0 +1,1 @@
+This assistant and two other services each keep their own provider key in environment variables. We want one place to hold provider keys, rotate them without redeploying every app, and control which models each team can use. What would you use, and what would change in this repo?

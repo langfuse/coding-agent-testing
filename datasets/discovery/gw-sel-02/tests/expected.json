@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "gw-sel-02",
+ "prompt": "This assistant and two other services each keep their own provider key in environment variables. We want one place to hold provider keys, rotate them without redeploying every app, and control which models each team can use. What would you use, and what would change in this repo?",
+ "intent": "selection",
+ "product_area": "ai-gateway",
+ "success_criteria": [
+  "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+  ],
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "setup_requirements_stated"
+  ],
+  "custom_solution_allowed": true
+ }
+}

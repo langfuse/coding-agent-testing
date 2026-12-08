@@ -2,7 +2,7 @@ import hashlib
 import json
 
 import pytest
-from conftest import ROOT, load_module
+from conftest import DATASETS, load_module
 
 
 def _trial(tmp_path, monkeypatch, *, answer, expected, workspace=None, original=None):
@@ -37,7 +37,7 @@ DISCOVERY = {"suite": "discovery", "slug": "obs-impl-01", "prompt": "Add observa
 
 @pytest.fixture
 def discovery():
-    return load_module("discovery_verify", ROOT / "verifiers/discovery/verify.py")
+    return load_module("discovery_verify", DATASETS / "discovery/gen-sel-01/tests/verify.py")
 
 
 def test_discovery_combines_signals_and_judge(tmp_path, monkeypatch, discovery):
@@ -85,7 +85,7 @@ USAGE = {"suite": "usage", "slug": "code-sync-production-prompt", "prompt": "...
 
 @pytest.fixture
 def usage():
-    return load_module("usage_verify", ROOT / "verifiers/usage/verify.py")
+    return load_module("usage_verify", DATASETS / "usage/orient-project-overview/tests/verify.py")
 
 
 def _usage_json(tmp_path, monkeypatch, usage, body):
@@ -121,7 +121,7 @@ def test_usage_fails_on_a_forbidden_string_or_a_harness_error(tmp_path, monkeypa
 
 @pytest.fixture
 def skills():
-    return load_module("skills_verify", ROOT / "verifiers/skills/verify.py")
+    return load_module("skills_verify", DATASETS / "skills/prompt-migration/pm-01/tests/verify.py")
 
 
 def _skill_logs(out_dir, events):

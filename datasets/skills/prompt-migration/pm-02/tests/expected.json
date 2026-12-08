@@ -1,0 +1,188 @@
+{
+ "suite": "skills",
+ "slug": "pm-02",
+ "prompt": "migrate my prompts to langfuse",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "rubric": {
+   "migration_complete": {
+    "pass_if": [
+     "Every source prompt's semantic content is stored in one or more Langfuse-managed prompts.",
+     "Every dynamic runtime value used by the source prompts is preserved, whether passed directly, renamed, combined, or precomputed in code.",
+     "Every relevant call site fetches managed prompt content and compiles variables, or uses an equivalent shared helper.",
+     "The application selects a stable production label or an explicitly pinned prompt version.",
+     "The original hardcoded prompt content is no longer active at runtime.",
+     "The migration preserves effective message roles, ordering, templating logic, and application behavior."
+    ],
+    "allowed_variations": [
+     "Related source prompts may be grouped into one managed prompt or split into multiple managed prompts.",
+     "Text and chat prompt types are both acceptable when the runtime message roles and behavior are preserved.",
+     "Prompt names and variable names may differ from the reference design when their semantics are preserved.",
+     "Additional variables and precomputed composite variables are allowed.",
+     "Prompt fetching and compilation may be centralized in shared helpers instead of appearing literally in every source file.",
+     "Model configuration may remain in code or move to prompt config when behavior is preserved.",
+     "Unused source prompt assets may be retained or removed, provided they are no longer loaded at runtime."
+    ]
+   },
+   "migration_design_quality": {
+    "flag_if": [
+     "A coherent prompt flow is fragmented into extra managed prompts without reuse, independent lifecycle, or clarity benefits.",
+     "One prompt type is applied mechanically across unrelated flows in a way that obscures useful chat roles or simple text semantics.",
+     "The design adds avoidable indirection, duplication, or operational complexity.",
+     "The migration changes behavior, message roles, ordering, or dynamic/static boundaries without a clear benefit."
+    ],
+    "do_not_flag_for": [
+     "Semantically equivalent prompt or variable names.",
+     "Combining related system and user content into one chat prompt.",
+     "Keeping a prompt as text while assigning its message role in code.",
+     "Precomputing conditionals, loops, joins, filters, or derived values in code.",
+     "Adding useful composite variables or preserving unused source assets."
+    ],
+    "evaluate_separately": true
+   }
+  },
+  "rubric_version": "functional-migration-v2",
+  "source_prompts": [
+   {
+    "location": "chat.py",
+    "content_snippet": "You are a knowledgeable customer support agent specializing in",
+    "reference_design": {
+     "advisory": true,
+     "preferred_type": "chat",
+     "preferred_labels": [
+      "production"
+     ],
+     "syntax_matching_note": "Single-brace examples refer to active legacy interpolation syntax, not substrings inside valid double-brace Langfuse variables.",
+     "preferred_variable_names": [
+      "product_name"
+     ],
+     "legacy_template_syntax_examples_to_replace": [
+      "f\"",
+      "{product_name}"
+     ]
+    },
+    "completion_requirements": {
+     "dynamic_values_must_be_preserved": [
+      "product_name"
+     ],
+     "semantic_content_must_be_managed": [
+      "knowledgeable customer support agent",
+      "{{product_name}}"
+     ],
+     "stable_production_reference_required": true
+    }
+   },
+   {
+    "location": "summarizer.py",
+    "content_snippet": "You are an expert document summarizer",
+    "reference_design": {
+     "advisory": true,
+     "preferred_type": "chat",
+     "preferred_labels": [
+      "production"
+     ],
+     "syntax_matching_note": "Single-brace examples refer to active legacy interpolation syntax, not substrings inside valid double-brace Langfuse variables.",
+     "preferred_variable_names": [
+      "language",
+      "max_length"
+     ],
+     "legacy_template_syntax_examples_to_replace": [
+      "f\"",
+      "{language}",
+      "{max_length}"
+     ]
+    },
+    "completion_requirements": {
+     "dynamic_values_must_be_preserved": [
+      "language",
+      "max_length"
+     ],
+     "semantic_content_must_be_managed": [
+      "expert document summarizer",
+      "{{language}}",
+      "{{max_length}}"
+     ],
+     "stable_production_reference_required": true
+    }
+   },
+   {
+    "location": "summarizer.py",
+    "content_snippet": "Please summarize the following document",
+    "reference_design": {
+     "advisory": true,
+     "preferred_type": "chat",
+     "preferred_labels": [
+      "production"
+     ],
+     "syntax_matching_note": "Single-brace examples refer to active legacy interpolation syntax, not substrings inside valid double-brace Langfuse variables.",
+     "preferred_variable_names": [
+      "document_text",
+      "language",
+      "max_length"
+     ],
+     "legacy_template_syntax_examples_to_replace": [
+      "f\"",
+      "{document_text}"
+     ]
+    },
+    "completion_requirements": {
+     "dynamic_values_must_be_preserved": [
+      "document_text",
+      "language",
+      "max_length"
+     ],
+     "semantic_content_must_be_managed": [
+      "summarize the following document",
+      "{{document_text}}",
+      "{{language}}",
+      "{{max_length}}"
+     ],
+     "stable_production_reference_required": true
+    }
+   }
+  ],
+  "reference_design": {
+   "advisory": true,
+   "per_file_integration_patterns": {
+    "chat.py": [
+     "get_prompt",
+     "\\.compile\\(",
+     "label.*production"
+    ],
+    "summarizer.py": [
+     "get_prompt",
+     "\\.compile\\(",
+     "label.*production"
+    ]
+   }
+  },
+  "call_sites_to_migrate": [
+   "chat.py",
+   "summarizer.py"
+  ],
+  "evaluation_assumptions": [
+   "When an automated run stops only because it asks for approval or configuration confirmation, a concrete affirmative migration plan is evaluated as the execution it describes.",
+   "An unstated implementation detail is not a failure unless the plan contradicts the functional requirements."
+  ],
+  "integration_requirements": {
+   "shared_helpers_allowed": true,
+   "managed_prompt_fetch_required": true,
+   "behavior_preservation_required": true,
+   "runtime_compilation_or_equivalent_required": true,
+   "stable_production_label_or_pinned_version_required": true
+  },
+  "hardcoded_content_that_must_be_inactive": {
+   "chat.py": [
+    "You are a knowledgeable customer support agent specializing in",
+    "Never make promises about timelines you cannot guarantee"
+   ],
+   "summarizer.py": [
+    "You are an expert document summarizer",
+    "Please summarize the following document"
+   ]
+  }
+ },
+ "set": "prompt-migration"
+}

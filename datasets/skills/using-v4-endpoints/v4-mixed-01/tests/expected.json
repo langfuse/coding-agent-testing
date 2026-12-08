@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "v4-mixed-01",
+ "prompt": "Write a script that fetches my traces and their scores and joins them into one table.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "answer": "GET /api/public/v2/observations + GET /api/public/v3/scores (join client-side)"
+ },
+ "set": "using-v4-endpoints"
+}

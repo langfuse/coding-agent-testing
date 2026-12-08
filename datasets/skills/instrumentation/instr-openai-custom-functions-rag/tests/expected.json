@@ -1,0 +1,17 @@
+{
+ "suite": "skills",
+ "slug": "instr-openai-custom-functions-rag",
+ "prompt": "instrument my application with Langfuse",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: from langfuse.openai import openai + @observe() decorator for functions",
+   "dotenv import statement before the langfuse openai import statement",
+   "no other changes than the ones above. This also means no name assignments whithout the user explicitly asking."
+  ]
+ },
+ "set": "instrumentation"
+}

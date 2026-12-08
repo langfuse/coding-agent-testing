@@ -1,0 +1,6 @@
+{
+ "slug": "v4-trace-07",
+ "expected_output": {
+  "answer": "GET /api/public/traces/{id} with a timeframe, or reconstruct from GET /api/public/v2/observations"
+ }
+}

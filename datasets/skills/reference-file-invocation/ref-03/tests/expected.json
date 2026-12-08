@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-03",
+ "prompt": "We still use the legacy dataset item evaluators, switch us over to experiment evaluators",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "v4-project-migration.md"
+ },
+ "set": "reference-file-invocation"
+}

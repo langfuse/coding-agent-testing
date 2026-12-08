@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-15",
+ "prompt": "Block PRs from merging when our eval scores regress",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "ci-cd.md"
+ },
+ "set": "reference-file-invocation"
+}

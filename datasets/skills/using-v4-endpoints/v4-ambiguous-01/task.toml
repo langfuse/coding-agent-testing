@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/skills-v4-ambiguous-01"
+description = "Our v4 migration UI shows we called the v2 scores API and the traces API. Write a script that reproduces those exact queries so I can diff old vs new output."
+keywords = ["skills", "", ""]
+
+[metadata]
+suite = "skills"
+catalog_revision = "skills-using-v4-endpoints-v1"
+item_id = "70ba4f5a-fffc-4f6e-8640-adcfcb8c9b1b"
+slug = "v4-ambiguous-01"
+set = "using-v4-endpoints"
+fixture = "skills/using-v4-endpoints-skill-testing/langfuse-reports"
+source_dataset = "skill-testing/using-v4-endpoints"
+source_item_id = "70ba4f5a-fffc-4f6e-8640-adcfcb8c9b1b"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

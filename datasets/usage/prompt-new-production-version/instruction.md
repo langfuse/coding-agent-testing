@@ -1,0 +1,1 @@
+Update the refund-policy prompt in Langfuse: add a rule that refunds above {{max_refund}} must be escalated to a human instead of promised. Keep everything else as it is, including the existing variables, and make the new version the one production uses.

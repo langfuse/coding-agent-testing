@@ -1,0 +1,6 @@
+{
+ "slug": "v4-explicit-old-04",
+ "expected_output": {
+  "answer": "OLD IS CORRECT: GET /api/public/v2/scores as explicitly requested"
+ }
+}

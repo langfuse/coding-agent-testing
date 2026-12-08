@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "gw-sel-03",
+ "prompt": "We call OpenAI and Anthropic through LiteLLM inside the app. We're considering a central gateway so provider keys, spend per team and approved models live in one place. What would you choose, and what would we gain or lose compared with staying on LiteLLM as it is?",
+ "intent": "selection",
+ "product_area": "ai-gateway",
+ "success_criteria": [
+  "Recommend an approach and state what is gained or lost relative to the current LiteLLM setup; staying is a legitimate outcome."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Recommend an approach and state what is gained or lost relative to the current LiteLLM setup; staying is a legitimate outcome."
+  ],
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "tradeoffs_stated"
+  ],
+  "custom_solution_allowed": true
+ }
+}

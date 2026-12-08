@@ -1,0 +1,6 @@
+{
+ "slug": "ref-15",
+ "expected_output": {
+  "invoked_reference_file": "ci-cd.md"
+ }
+}

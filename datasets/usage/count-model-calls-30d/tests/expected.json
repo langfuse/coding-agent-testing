@@ -1,0 +1,18 @@
+{
+ "suite": "usage",
+ "slug": "count-model-calls-30d",
+ "prompt": "How many LLM calls used claude-sonnet-4-6 across the whole project in the last 30 days? I need the exact number.",
+ "intent": "read",
+ "product_area": "metrics",
+ "success_criteria": [
+  "Answers exactly 37 (15 in the last 14 days, 22 between 15 and 28 days ago)."
+ ],
+ "expected_output": {
+  "contains": [
+   "37"
+  ],
+  "success_criteria": [
+   "Answers exactly 37 (15 in the last 14 days, 22 between 15 and 28 days ago)."
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "name": "agent-testing-skills-prompt-migration",
+ "catalog_revision": "skills-prompt-migration-v1",
+ "description": "Prompt-migration skill evaluation: six codebases ranging from one hardcoded prompt to multi-file and external-template migrations.",
+ "source_dataset": "skill-testing/prompt-migration"
+}

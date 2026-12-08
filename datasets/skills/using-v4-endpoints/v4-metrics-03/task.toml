@@ -1,0 +1,43 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/skills-v4-metrics-03"
+description = "Give me total token usage per day from Langfuse."
+keywords = ["skills", "", ""]
+
+[metadata]
+suite = "skills"
+catalog_revision = "skills-using-v4-endpoints-v1"
+item_id = "b1a65811-41c1-4c57-823a-c7e4cefe4e56"
+slug = "v4-metrics-03"
+set = "using-v4-endpoints"
+source_dataset = "skill-testing/using-v4-endpoints"
+source_item_id = "b1a65811-41c1-4c57-823a-c7e4cefe4e56"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

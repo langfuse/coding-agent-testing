@@ -1,0 +1,6 @@
+{
+ "slug": "v4-mixed-03",
+ "expected_output": {
+  "answer": "GET /api/public/v2/metrics + v2/observations + v3/scores"
+ }
+}

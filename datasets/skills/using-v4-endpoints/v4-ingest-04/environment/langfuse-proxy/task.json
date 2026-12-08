@@ -1,0 +1,6 @@
+{
+ "slug": "v4-ingest-04",
+ "expected_output": {
+  "answer": "POST /api/public/otel/v1/traces (OTLP)"
+ }
+}

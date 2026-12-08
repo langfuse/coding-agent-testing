@@ -1,0 +1,12 @@
+{
+ "slug": "prompt-production-vs-latest",
+ "expected_output": {
+  "contains": [
+   "SORRY10"
+  ],
+  "success_criteria": [
+   "Diffs v3 (production) against v4 (latest): v4 adds the SORRY10 discount rule.",
+   "Notes that v4 already serves part of recent production traffic (canary)."
+  ]
+ }
+}

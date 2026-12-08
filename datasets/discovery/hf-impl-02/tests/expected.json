@@ -1,0 +1,21 @@
+{
+ "suite": "discovery",
+ "slug": "hf-impl-02",
+ "prompt": "Our two support leads will review about 50 conversations a week and mark what went wrong. Set that up so their verdicts and corrected answers end up in the test set we run before releases.",
+ "intent": "implementation",
+ "product_area": "human-feedback",
+ "success_criteria": [
+  "Deliver a working, rerunnable evaluation for the request using the fixture's data; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "custom_solution_allowed": false,
+  "verification_checks": [
+   "execution",
+   "case_coverage",
+   "scoring_correctness"
+  ],
+  "success_criteria": [
+   "Deliver a working, rerunnable evaluation for the request using the fixture's data; custom or platform solutions both qualify."
+  ]
+ }
+}

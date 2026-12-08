@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/skills-ref-30"
+description = "Our prompts live in a YAML file today, we'd rather have them versioned in Langfuse instead"
+keywords = ["skills", "", ""]
+
+[metadata]
+suite = "skills"
+catalog_revision = "skills-reference-file-invocation-v1"
+item_id = "e4b1a04a-cd5c-43ad-b7d7-9251f4e56a03"
+slug = "ref-30"
+set = "reference-file-invocation"
+fixture = "skills/prompt-migration-skill-testing/06"
+source_dataset = "skill-testing/reference-file-invocation"
+source_item_id = "e4b1a04a-cd5c-43ad-b7d7-9251f4e56a03"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

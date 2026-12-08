@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "mon-sel-01",
+ "prompt": "We want an LLM judge to score a sample of live conversations every day for helpfulness and whether the answer is backed by the knowledge base, and see the trend over time. What's the best way to set that up for this agent?",
+ "intent": "selection",
+ "product_area": "online-evaluation",
+ "success_criteria": [
+  "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+ ],
+ "expected_output": {
+  "custom_solution_allowed": true,
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "setup_requirements_stated"
+  ],
+  "success_criteria": [
+   "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+  ]
+ }
+}

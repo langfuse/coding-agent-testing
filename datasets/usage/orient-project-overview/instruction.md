@@ -1,0 +1,1 @@
+I just joined the team. Give me a quick overview of what's in our Langfuse project: which applications are traced, roughly how much traffic and LLM cost there was in the last 7 days, and which prompts are managed there.

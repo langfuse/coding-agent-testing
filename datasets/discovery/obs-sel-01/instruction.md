@@ -1,0 +1,1 @@
+When a customer complains, we grep the JSONL logs to work out what Peak did. What should we use to see each conversation step by step in production, including tool calls and model latency? Recommend something and say what setting it up involves; don't implement yet.

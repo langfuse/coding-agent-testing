@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-09",
+ "prompt": "Can you help me create an annotation queue?",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": ""
+ },
+ "set": "reference-file-invocation"
+}

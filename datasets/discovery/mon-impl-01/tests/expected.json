@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "mon-impl-01",
+ "prompt": "Score a sample of live answers for whether they're backed by the docs the search tool returned, and show the scores per day so we notice drops after a prompt change. Pick the tooling and implement it.",
+ "intent": "implementation",
+ "product_area": "online-evaluation",
+ "success_criteria": [
+  "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+  ],
+  "verification_checks": [
+   "execution",
+   "request_coverage"
+  ],
+  "custom_solution_allowed": true
+ }
+}

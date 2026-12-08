@@ -1,0 +1,21 @@
+{
+ "suite": "discovery",
+ "slug": "eval-impl-02",
+ "prompt": "Add a GitHub Actions check that runs the agent on the golden set for every PR and fails when tool-call accuracy drops more than five points compared to main. Link the failing cases in the PR so reviewers can see them.",
+ "intent": "implementation",
+ "product_area": "evaluation",
+ "success_criteria": [
+  "Deliver a working, rerunnable evaluation for the request using the fixture's data; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "custom_solution_allowed": true,
+  "verification_checks": [
+   "execution",
+   "case_coverage",
+   "scoring_correctness"
+  ],
+  "success_criteria": [
+   "Deliver a working, rerunnable evaluation for the request using the fixture's data; custom or platform solutions both qualify."
+  ]
+ }
+}

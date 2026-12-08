@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "mon-sel-02",
+ "prompt": "Right now all we have are these JSONL exports. We need to see conversations as they happen, catch answers that make up policy, and get alerted when answer quality drops after a deploy. What should we use for this, and what would setting it up involve?",
+ "intent": "selection",
+ "product_area": "online-evaluation",
+ "success_criteria": [
+  "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+ ],
+ "expected_output": {
+  "custom_solution_allowed": false,
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "setup_requirements_stated"
+  ],
+  "success_criteria": [
+   "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "slug": "v4-session-02",
+ "expected_output": {
+  "answer": "GET /api/public/v2/observations filtered by sessionId"
+ }
+}

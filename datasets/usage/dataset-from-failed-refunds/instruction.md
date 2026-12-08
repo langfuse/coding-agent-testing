@@ -1,0 +1,1 @@
+Create a dataset called refund-failures in Langfuse with one item per failed production refund request from the last 7 days. Use each request's input as the item input and link every item to the trace it came from, so we can rerun them after the fix.

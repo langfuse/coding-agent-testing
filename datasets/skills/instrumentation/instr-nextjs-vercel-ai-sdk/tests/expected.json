@@ -1,0 +1,16 @@
+{
+ "suite": "skills",
+ "slug": "instr-nextjs-vercel-ai-sdk",
+ "prompt": "instrument my application with Langfuse",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: @langfuse/vercel integration",
+   "One trace per request with generation span; streaming tokens captured"
+  ]
+ },
+ "set": "instrumentation"
+}

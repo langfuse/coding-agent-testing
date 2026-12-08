@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-14",
+ "prompt": "Can you help me create a dataset?",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "create-dataset.md"
+ },
+ "set": "reference-file-invocation"
+}

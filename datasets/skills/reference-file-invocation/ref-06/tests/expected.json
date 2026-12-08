@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-06",
+ "prompt": "How do we know whether people find the answers useful?",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "user-feedback.md"
+ },
+ "set": "reference-file-invocation"
+}

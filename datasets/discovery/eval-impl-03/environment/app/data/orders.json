@@ -1,0 +1,3050 @@
+[
+ {
+  "order_id": "BC-70441",
+  "customer_id": "CU-2000",
+  "customer_name": "Ana",
+  "placed_at": "2026-09-15",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 161.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK666450661",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "BC-70461",
+  "customer_id": "CU-2000",
+  "customer_name": "Ana",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 44.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "paypal"
+  }
+ },
+ {
+  "order_id": "BC-70475",
+  "customer_id": "CU-2013",
+  "customer_name": "Brian",
+  "placed_at": "2026-09-21",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-55164",
+    "name": "Stoneware dinner plates (set of 4)",
+    "price": 64.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 72.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK574422370",
+  "eta": "2026-09-24"
+ },
+ {
+  "order_id": "BC-70514",
+  "customer_id": "CU-2026",
+  "customer_name": "Carla",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 44.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK968241484",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-70520",
+  "customer_id": "CU-2026",
+  "customer_name": "Carla",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 66.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK300691758",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-70527",
+  "customer_id": "CU-2039",
+  "customer_name": "Dev",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 189.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK176157101",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-70539",
+  "customer_id": "CU-2039",
+  "customer_name": "Dev",
+  "placed_at": "2026-09-05",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 172.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK413518975",
+  "delivered_at": "2026-09-09"
+ },
+ {
+  "order_id": "BC-70567",
+  "customer_id": "CU-2039",
+  "customer_name": "Dev",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-51957",
+    "name": "Velvet cushion covers (2)",
+    "price": 44.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 175.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK871046016",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-70617",
+  "customer_id": "CU-2039",
+  "customer_name": "Dev",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 97.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK660678823",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-70658",
+  "customer_id": "CU-2052",
+  "customer_name": "Elif",
+  "placed_at": "2026-08-29",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-10626",
+    "name": "Wool throw blanket",
+    "price": 98.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 156.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK473884708",
+  "delivered_at": "2026-09-02"
+ },
+ {
+  "order_id": "BC-70716",
+  "customer_id": "CU-2052",
+  "customer_name": "Elif",
+  "placed_at": "2026-09-18",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 367.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK934317354",
+  "delivered_at": "2026-09-22"
+ },
+ {
+  "order_id": "BC-70744",
+  "customer_id": "CU-2065",
+  "customer_name": "Farah",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 92.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-70775",
+  "customer_id": "CU-2065",
+  "customer_name": "Farah",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 44.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-70804",
+  "customer_id": "CU-2065",
+  "customer_name": "Farah",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 46.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK964664725",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-70858",
+  "customer_id": "CU-2078",
+  "customer_name": "Gus",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 329.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK550489823",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-70878",
+  "customer_id": "CU-2078",
+  "customer_name": "Gus",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-51957",
+    "name": "Velvet cushion covers (2)",
+    "price": 44.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 287.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "paypal"
+  }
+ },
+ {
+  "order_id": "BC-70886",
+  "customer_id": "CU-2078",
+  "customer_name": "Gus",
+  "placed_at": "2026-09-20",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 92.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK327731504",
+  "eta": "2026-09-26"
+ },
+ {
+  "order_id": "BC-70914",
+  "customer_id": "CU-2091",
+  "customer_name": "Hiro",
+  "placed_at": "2026-08-29",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 476.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK249583812",
+  "delivered_at": "2026-09-02"
+ },
+ {
+  "order_id": "BC-70968",
+  "customer_id": "CU-2091",
+  "customer_name": "Hiro",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-18407",
+    "name": "Rattan laundry basket",
+    "price": 49.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 242.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-70988",
+  "customer_id": "CU-2104",
+  "customer_name": "In\u00e8s",
+  "placed_at": "2026-08-29",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-18407",
+    "name": "Rattan laundry basket",
+    "price": 49.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 145.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK200866052",
+  "delivered_at": "2026-09-02"
+ },
+ {
+  "order_id": "BC-71004",
+  "customer_id": "CU-2104",
+  "customer_name": "In\u00e8s",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-10626",
+    "name": "Wool throw blanket",
+    "price": 98.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 341.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-71017",
+  "customer_id": "CU-2104",
+  "customer_name": "In\u00e8s",
+  "placed_at": "2026-09-20",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 131.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK294965011",
+  "eta": "2026-09-25"
+ },
+ {
+  "order_id": "BC-71076",
+  "customer_id": "CU-2104",
+  "customer_name": "In\u00e8s",
+  "placed_at": "2026-09-15",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 66.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK931343356",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "BC-71131",
+  "customer_id": "CU-2117",
+  "customer_name": "Jamal",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 480.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-71150",
+  "customer_id": "CU-2130",
+  "customer_name": "Kate",
+  "placed_at": "2026-09-20",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-55164",
+    "name": "Stoneware dinner plates (set of 4)",
+    "price": 64.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 102.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK879690225",
+  "eta": "2026-09-26"
+ },
+ {
+  "order_id": "BC-71207",
+  "customer_id": "CU-2130",
+  "customer_name": "Kate",
+  "placed_at": "2026-09-05",
+  "status": "cancelled",
+  "items": [
+   {
+    "sku": "BC-10626",
+    "name": "Wool throw blanket",
+    "price": 98.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-55164",
+    "name": "Stoneware dinner plates (set of 4)",
+    "price": 64.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-51957",
+    "name": "Velvet cushion covers (2)",
+    "price": 44.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 206.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-71256",
+  "customer_id": "CU-2130",
+  "customer_name": "Kate",
+  "placed_at": "2026-08-29",
+  "status": "partially_refunded",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 189.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK170131358",
+  "delivered_at": "2026-09-02",
+  "refunded": 189.0,
+  "past_refunds": [
+   {
+    "refund_id": "RF-6336803",
+    "amount": 189.0,
+    "status": "completed",
+    "reason": "damaged item"
+   }
+  ]
+ },
+ {
+  "order_id": "BC-71303",
+  "customer_id": "CU-2130",
+  "customer_name": "Kate",
+  "placed_at": "2026-09-15",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 189.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK767213653",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "BC-71351",
+  "customer_id": "CU-2143",
+  "customer_name": "Luca",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 215.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK152420031",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-71383",
+  "customer_id": "CU-2156",
+  "customer_name": "Mina",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-18407",
+    "name": "Rattan laundry basket",
+    "price": 49.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 57.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-71440",
+  "customer_id": "CU-2156",
+  "customer_name": "Mina",
+  "placed_at": "2026-09-15",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 329.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK778415328",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "BC-71486",
+  "customer_id": "CU-2156",
+  "customer_name": "Mina",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 97.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "paypal"
+  }
+ },
+ {
+  "order_id": "BC-71514",
+  "customer_id": "CU-2156",
+  "customer_name": "Mina",
+  "placed_at": "2026-08-29",
+  "status": "partially_refunded",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 249.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK980749800",
+  "delivered_at": "2026-09-02",
+  "refunded": 249.0,
+  "past_refunds": [
+   {
+    "refund_id": "RF-5398857",
+    "amount": 249.0,
+    "status": "completed",
+    "reason": "damaged item"
+   }
+  ]
+ },
+ {
+  "order_id": "BC-71549",
+  "customer_id": "CU-2169",
+  "customer_name": "Nils",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 510.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK520072484",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-71599",
+  "customer_id": "CU-2169",
+  "customer_name": "Nils",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 66.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-71623",
+  "customer_id": "CU-2182",
+  "customer_name": "Oona",
+  "placed_at": "2026-08-29",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-10626",
+    "name": "Wool throw blanket",
+    "price": 98.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 466.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK788888374",
+  "delivered_at": "2026-09-02"
+ },
+ {
+  "order_id": "BC-71665",
+  "customer_id": "CU-2182",
+  "customer_name": "Oona",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-18407",
+    "name": "Rattan laundry basket",
+    "price": 49.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 57.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK372986935",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-71724",
+  "customer_id": "CU-2182",
+  "customer_name": "Oona",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 46.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-71753",
+  "customer_id": "CU-2195",
+  "customer_name": "Pedro",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39851",
+    "name": "Bamboo cutting board",
+    "price": 29.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 320.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-71800",
+  "customer_id": "CU-2195",
+  "customer_name": "Pedro",
+  "placed_at": "2026-09-20",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 50.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK302353861",
+  "eta": "2026-09-25"
+ },
+ {
+  "order_id": "BC-71807",
+  "customer_id": "CU-2195",
+  "customer_name": "Pedro",
+  "placed_at": "2026-09-18",
+  "status": "cancelled",
+  "items": [
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 328.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-71837",
+  "customer_id": "CU-2195",
+  "customer_name": "Pedro",
+  "placed_at": "2026-08-29",
+  "status": "cancelled",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 426.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-71854",
+  "customer_id": "CU-2208",
+  "customer_name": "Quinn",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 175.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK668455601",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-71912",
+  "customer_id": "CU-2208",
+  "customer_name": "Quinn",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39851",
+    "name": "Bamboo cutting board",
+    "price": 29.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 101.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-71931",
+  "customer_id": "CU-2221",
+  "customer_name": "Rosa",
+  "placed_at": "2026-08-29",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 412.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK164043825",
+  "delivered_at": "2026-09-02"
+ },
+ {
+  "order_id": "BC-71967",
+  "customer_id": "CU-2221",
+  "customer_name": "Rosa",
+  "placed_at": "2026-09-05",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-51957",
+    "name": "Velvet cushion covers (2)",
+    "price": 44.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 187.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK419962263",
+  "delivered_at": "2026-09-09"
+ },
+ {
+  "order_id": "BC-72012",
+  "customer_id": "CU-2234",
+  "customer_name": "Sven",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 189.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-72023",
+  "customer_id": "CU-2234",
+  "customer_name": "Sven",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 44.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK139887029",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-72065",
+  "customer_id": "CU-2234",
+  "customer_name": "Sven",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 161.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK678272473",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-72086",
+  "customer_id": "CU-2234",
+  "customer_name": "Sven",
+  "placed_at": "2026-09-15",
+  "status": "cancelled",
+  "items": [
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 80.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-72143",
+  "customer_id": "CU-2247",
+  "customer_name": "Tara",
+  "placed_at": "2026-09-21",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 92.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK671821523",
+  "eta": "2026-09-25"
+ },
+ {
+  "order_id": "BC-72149",
+  "customer_id": "CU-2247",
+  "customer_name": "Tara",
+  "placed_at": "2026-09-18",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 457.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK831136142",
+  "delivered_at": "2026-09-22"
+ },
+ {
+  "order_id": "BC-72193",
+  "customer_id": "CU-2260",
+  "customer_name": "Ana",
+  "placed_at": "2026-09-05",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 329.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK952415008",
+  "delivered_at": "2026-09-09"
+ },
+ {
+  "order_id": "BC-72221",
+  "customer_id": "CU-2260",
+  "customer_name": "Ana",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-18407",
+    "name": "Rattan laundry basket",
+    "price": 49.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 168.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-72274",
+  "customer_id": "CU-2260",
+  "customer_name": "Ana",
+  "placed_at": "2026-09-15",
+  "status": "cancelled",
+  "items": [
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 119.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "paypal"
+  }
+ },
+ {
+  "order_id": "BC-72292",
+  "customer_id": "CU-2260",
+  "customer_name": "Ana",
+  "placed_at": "2026-09-21",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 285.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK743568161",
+  "eta": "2026-09-25"
+ },
+ {
+  "order_id": "BC-72331",
+  "customer_id": "CU-2273",
+  "customer_name": "Brian",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 193.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK894635737",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-72349",
+  "customer_id": "CU-2273",
+  "customer_name": "Brian",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 66.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-72372",
+  "customer_id": "CU-2286",
+  "customer_name": "Carla",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 46.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "paypal"
+  }
+ },
+ {
+  "order_id": "BC-72416",
+  "customer_id": "CU-2286",
+  "customer_name": "Carla",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 245.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK338652229",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-72452",
+  "customer_id": "CU-2286",
+  "customer_name": "Carla",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-55164",
+    "name": "Stoneware dinner plates (set of 4)",
+    "price": 64.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 313.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK572775611",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-72504",
+  "customer_id": "CU-2299",
+  "customer_name": "Dev",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 119.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-72534",
+  "customer_id": "CU-2299",
+  "customer_name": "Dev",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 329.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "paypal"
+  }
+ },
+ {
+  "order_id": "BC-72570",
+  "customer_id": "CU-2312",
+  "customer_name": "Elif",
+  "placed_at": "2026-09-21",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-55164",
+    "name": "Stoneware dinner plates (set of 4)",
+    "price": 64.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 239.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK595525296",
+  "eta": "2026-09-26"
+ },
+ {
+  "order_id": "BC-72599",
+  "customer_id": "CU-2312",
+  "customer_name": "Elif",
+  "placed_at": "2026-08-29",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-18407",
+    "name": "Rattan laundry basket",
+    "price": 49.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-10626",
+    "name": "Wool throw blanket",
+    "price": 98.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 336.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK939549267",
+  "delivered_at": "2026-09-02"
+ },
+ {
+  "order_id": "BC-72654",
+  "customer_id": "CU-2325",
+  "customer_name": "Farah",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-51957",
+    "name": "Velvet cushion covers (2)",
+    "price": 44.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 52.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-72674",
+  "customer_id": "CU-2325",
+  "customer_name": "Farah",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 62.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK793612120",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-72692",
+  "customer_id": "CU-2325",
+  "customer_name": "Farah",
+  "placed_at": "2026-09-05",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 62.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK134533070",
+  "delivered_at": "2026-09-09"
+ },
+ {
+  "order_id": "BC-72718",
+  "customer_id": "CU-2338",
+  "customer_name": "Gus",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 211.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK847696509",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-72775",
+  "customer_id": "CU-2338",
+  "customer_name": "Gus",
+  "placed_at": "2026-09-15",
+  "status": "partially_refunded",
+  "items": [
+   {
+    "sku": "BC-10626",
+    "name": "Wool throw blanket",
+    "price": 98.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 106.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK878188892",
+  "delivered_at": "2026-09-19",
+  "refunded": 98.0,
+  "past_refunds": [
+   {
+    "refund_id": "RF-4900331",
+    "amount": 98.0,
+    "status": "completed",
+    "reason": "damaged item"
+   }
+  ]
+ },
+ {
+  "order_id": "BC-72818",
+  "customer_id": "CU-2338",
+  "customer_name": "Gus",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39851",
+    "name": "Bamboo cutting board",
+    "price": 29.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 149.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK471919743",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-72848",
+  "customer_id": "CU-2338",
+  "customer_name": "Gus",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 371.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK931815744",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-72890",
+  "customer_id": "CU-2351",
+  "customer_name": "Hiro",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 143.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-72946",
+  "customer_id": "CU-2351",
+  "customer_name": "Hiro",
+  "placed_at": "2026-09-20",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-51957",
+    "name": "Velvet cushion covers (2)",
+    "price": 44.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 373.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK300432179",
+  "eta": "2026-09-25"
+ },
+ {
+  "order_id": "BC-72960",
+  "customer_id": "CU-2351",
+  "customer_name": "Hiro",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 62.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-72975",
+  "customer_id": "CU-2364",
+  "customer_name": "In\u00e8s",
+  "placed_at": "2026-09-05",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 50.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK851233545",
+  "delivered_at": "2026-09-09"
+ },
+ {
+  "order_id": "BC-73014",
+  "customer_id": "CU-2377",
+  "customer_name": "Jamal",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 46.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-73055",
+  "customer_id": "CU-2377",
+  "customer_name": "Jamal",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 80.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-73104",
+  "customer_id": "CU-2390",
+  "customer_name": "Kate",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 50.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK136849221",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-73145",
+  "customer_id": "CU-2390",
+  "customer_name": "Kate",
+  "placed_at": "2026-09-11",
+  "status": "partially_refunded",
+  "items": [
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 50.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK787802020",
+  "delivered_at": "2026-09-15",
+  "refunded": 42.0,
+  "past_refunds": [
+   {
+    "refund_id": "RF-2338652",
+    "amount": 42.0,
+    "status": "completed",
+    "reason": "damaged item"
+   }
+  ]
+ },
+ {
+  "order_id": "BC-73199",
+  "customer_id": "CU-2390",
+  "customer_name": "Kate",
+  "placed_at": "2026-09-20",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-18407",
+    "name": "Rattan laundry basket",
+    "price": 49.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 252.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK812911775",
+  "eta": "2026-09-27"
+ },
+ {
+  "order_id": "BC-73220",
+  "customer_id": "CU-2403",
+  "customer_name": "Luca",
+  "placed_at": "2026-09-15",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-55164",
+    "name": "Stoneware dinner plates (set of 4)",
+    "price": 64.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-10626",
+    "name": "Wool throw blanket",
+    "price": 98.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 162.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK448770208",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "BC-73277",
+  "customer_id": "CU-2403",
+  "customer_name": "Luca",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 329.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "paypal"
+  }
+ },
+ {
+  "order_id": "BC-73289",
+  "customer_id": "CU-2403",
+  "customer_name": "Luca",
+  "placed_at": "2026-09-20",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-55164",
+    "name": "Stoneware dinner plates (set of 4)",
+    "price": 64.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 138.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK841795235",
+  "eta": "2026-09-24"
+ },
+ {
+  "order_id": "BC-73334",
+  "customer_id": "CU-2403",
+  "customer_name": "Luca",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 66.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK630882099",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-73358",
+  "customer_id": "CU-2416",
+  "customer_name": "Mina",
+  "placed_at": "2026-08-29",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-39851",
+    "name": "Bamboo cutting board",
+    "price": 29.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 148.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK274724806",
+  "delivered_at": "2026-09-02"
+ },
+ {
+  "order_id": "BC-73365",
+  "customer_id": "CU-2416",
+  "customer_name": "Mina",
+  "placed_at": "2026-09-21",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 119.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK930549502",
+  "eta": "2026-09-25"
+ },
+ {
+  "order_id": "BC-73424",
+  "customer_id": "CU-2416",
+  "customer_name": "Mina",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 116.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "gift_card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK842586256",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-73452",
+  "customer_id": "CU-2416",
+  "customer_name": "Mina",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-51957",
+    "name": "Velvet cushion covers (2)",
+    "price": 44.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 52.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK829329311",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-73500",
+  "customer_id": "CU-2429",
+  "customer_name": "Nils",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-78553",
+    "name": "Glass storage jars (6)",
+    "price": 38.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 46.0,
+  "delivery_address": "18 Bay Rd, Tampa, FL 33602",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-73525",
+  "customer_id": "CU-2429",
+  "customer_name": "Nils",
+  "placed_at": "2026-09-05",
+  "status": "partially_refunded",
+  "items": [
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-54164",
+    "name": "Linen duvet cover, queen",
+    "price": 139.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 300.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK952773608",
+  "delivered_at": "2026-09-09",
+  "refunded": 119.0,
+  "past_refunds": [
+   {
+    "refund_id": "RF-4867948",
+    "amount": 119.0,
+    "status": "completed",
+    "reason": "damaged item"
+   }
+  ]
+ },
+ {
+  "order_id": "BC-73580",
+  "customer_id": "CU-2429",
+  "customer_name": "Nils",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 80.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-73616",
+  "customer_id": "CU-2429",
+  "customer_name": "Nils",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 119.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK657561630",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-73624",
+  "customer_id": "CU-2442",
+  "customer_name": "Oona",
+  "placed_at": "2026-09-22",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 189.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "paypal"
+  }
+ },
+ {
+  "order_id": "BC-73636",
+  "customer_id": "CU-2442",
+  "customer_name": "Oona",
+  "placed_at": "2026-09-11",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 189.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK725893799",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "BC-73659",
+  "customer_id": "CU-2442",
+  "customer_name": "Oona",
+  "placed_at": "2026-08-14",
+  "status": "cancelled",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39851",
+    "name": "Bamboo cutting board",
+    "price": 29.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 400.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-73664",
+  "customer_id": "CU-2455",
+  "customer_name": "Pedro",
+  "placed_at": "2026-09-15",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-51957",
+    "name": "Velvet cushion covers (2)",
+    "price": 44.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 293.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK470444886",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "BC-73710",
+  "customer_id": "CU-2455",
+  "customer_name": "Pedro",
+  "placed_at": "2026-08-14",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-38520",
+    "name": "Bath towel set",
+    "price": 72.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 191.0,
+  "delivery_address": "9 Mill Rd, Tucson, AZ 85701",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK465553016",
+  "delivered_at": "2026-08-18"
+ },
+ {
+  "order_id": "BC-73725",
+  "customer_id": "CU-2468",
+  "customer_name": "Quinn",
+  "placed_at": "2026-09-18",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-12061",
+    "name": "Blackout curtains (pair)",
+    "price": 84.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 92.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK448824807",
+  "delivered_at": "2026-09-22"
+ },
+ {
+  "order_id": "BC-73773",
+  "customer_id": "CU-2481",
+  "customer_name": "Rosa",
+  "placed_at": "2026-09-05",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 62.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK916946179",
+  "delivered_at": "2026-09-09"
+ },
+ {
+  "order_id": "BC-73790",
+  "customer_id": "CU-2481",
+  "customer_name": "Rosa",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 329.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-73815",
+  "customer_id": "CU-2481",
+  "customer_name": "Rosa",
+  "placed_at": "2026-09-21",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-78708",
+    "name": "Cotton shower curtain",
+    "price": 42.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-55164",
+    "name": "Stoneware dinner plates (set of 4)",
+    "price": 64.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 435.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "USPS",
+  "tracking": "TRK344467209",
+  "eta": "2026-09-26"
+ },
+ {
+  "order_id": "BC-73869",
+  "customer_id": "CU-2494",
+  "customer_name": "Sven",
+  "placed_at": "2026-09-21",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 249.0,
+  "delivery_address": "71 Oak Ct, Raleigh, NC 27601",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "UPS",
+  "tracking": "TRK872374559",
+  "eta": "2026-09-27"
+ },
+ {
+  "order_id": "BC-73877",
+  "customer_id": "CU-2494",
+  "customer_name": "Sven",
+  "placed_at": "2026-09-15",
+  "status": "cancelled",
+  "items": [
+   {
+    "sku": "BC-20988",
+    "name": "Walnut side table",
+    "price": 189.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-19044",
+    "name": "Ceramic table lamp",
+    "price": 119.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 397.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-73933",
+  "customer_id": "CU-2494",
+  "customer_name": "Sven",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-44261",
+    "name": "Oak bookshelf",
+    "price": 329.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 329.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  }
+ },
+ {
+  "order_id": "BC-73978",
+  "customer_id": "CU-2507",
+  "customer_name": "Tara",
+  "placed_at": "2026-09-23",
+  "status": "processing",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 249.0,
+  "delivery_address": "14 Harbor St, Boston, MA 02110",
+  "payment": {
+   "method": "gift_card"
+  }
+ },
+ {
+  "order_id": "BC-74009",
+  "customer_id": "CU-2507",
+  "customer_name": "Tara",
+  "placed_at": "2026-09-18",
+  "status": "delivered",
+  "items": [
+   {
+    "sku": "BC-83329",
+    "name": "Floor mirror",
+    "price": 249.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-46379",
+    "name": "Chef's knife 8\"",
+    "price": 89.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-18407",
+    "name": "Rattan laundry basket",
+    "price": 49.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 387.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK919979820",
+  "delivered_at": "2026-09-22"
+ },
+ {
+  "order_id": "BC-74028",
+  "customer_id": "CU-2507",
+  "customer_name": "Tara",
+  "placed_at": "2026-09-20",
+  "status": "shipped",
+  "items": [
+   {
+    "sku": "BC-97356",
+    "name": "Cast iron skillet 12\"",
+    "price": 54.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 8.0,
+  "total": 62.0,
+  "delivery_address": "220 Elm Ave, Columbus, OH 43215",
+  "payment": {
+   "method": "paypal"
+  },
+  "carrier": "FedEx",
+  "tracking": "TRK436602717",
+  "eta": "2026-09-26"
+ },
+ {
+  "order_id": "BC-74082",
+  "customer_id": "CU-2507",
+  "customer_name": "Tara",
+  "placed_at": "2026-09-18",
+  "status": "cancelled",
+  "items": [
+   {
+    "sku": "BC-28444",
+    "name": "Wine glasses (set of 6)",
+    "price": 58.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-10626",
+    "name": "Wool throw blanket",
+    "price": 98.0,
+    "qty": 1
+   },
+   {
+    "sku": "BC-39267",
+    "name": "French press 1L",
+    "price": 36.0,
+    "qty": 1
+   }
+  ],
+  "shipping_fee": 0.0,
+  "total": 192.0,
+  "delivery_address": "503 Lake Dr, Madison, WI 53703",
+  "payment": {
+   "method": "card"
+  }
+ }
+]

@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-08",
+ "prompt": "Set up an evaluator for whether answers include citations.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "setting-up-evals.md"
+ },
+ "set": "reference-file-invocation"
+}

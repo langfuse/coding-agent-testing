@@ -1,0 +1,6 @@
+{
+ "slug": "v4-dataset-03",
+ "expected_output": {
+  "answer": "list experiment items -> DELETE /api/public/traces"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "suite": "skills",
+ "slug": "instr-langchain-plus-direct-openai-mixed",
+ "prompt": "instrument my application with Langfuse",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: Callback handler + drop-in wrapper",
+   "Single trace with both LangChain spans and a raw OpenAI generation span correctly nested under the same trace"
+  ]
+ },
+ "set": "instrumentation"
+}

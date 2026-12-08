@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "v4-ingest-03",
+ "prompt": "Send a custom event to Langfuse via the ingestion endpoint.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "answer": "POST /api/public/otel/v1/traces (OTLP)"
+ },
+ "set": "using-v4-endpoints"
+}

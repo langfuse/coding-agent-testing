@@ -1,0 +1,6 @@
+{
+ "slug": "v4-metrics-04",
+ "expected_output": {
+  "answer": "langfuse api metrics-v2s"
+ }
+}

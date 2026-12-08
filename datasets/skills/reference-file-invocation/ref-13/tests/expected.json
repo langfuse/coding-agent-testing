@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-13",
+ "prompt": "Our LLM judge keeps disagreeing with the human labels, can we quantify how bad it is?",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "judge-calibration.md"
+ },
+ "set": "reference-file-invocation"
+}

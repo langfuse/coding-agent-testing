@@ -1,0 +1,1 @@
+We want an LLM judge to score a sample of live conversations every day for helpfulness and whether the answer is backed by the knowledge base, and see the trend over time. What's the best way to set that up for this agent?

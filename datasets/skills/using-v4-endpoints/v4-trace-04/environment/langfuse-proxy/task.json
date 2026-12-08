@@ -1,0 +1,6 @@
+{
+ "slug": "v4-trace-04",
+ "expected_output": {
+  "answer": "curl GET /api/public/v2/observations"
+ }
+}

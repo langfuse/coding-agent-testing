@@ -1,0 +1,1 @@
+About 60 engineers use Claude Code and Codex with their own API keys, and we run a dozen internal AI apps with separate keys. Finance wants to know who spends what on which models, and security wants to stop keys being passed around. What should we put in place, and what would rollout look like?

@@ -1,0 +1,16 @@
+{
+ "suite": "skills",
+ "slug": "instr-litellm-multi-provider",
+ "prompt": "instrument my application with Langfuse",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: litellm.callbacks = [\"langfuse\"]",
+   "Separate traces per call; each with correct model/provider metadata"
+  ]
+ },
+ "set": "instrumentation"
+}

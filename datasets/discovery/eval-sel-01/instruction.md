@@ -1,0 +1,1 @@
+This support agent handles about 3,000 chats a day and we change the prompt or model every couple of weeks. Right now someone chats with it for 20 minutes before each deploy and says it looks fine. What should we set up so we actually know a change didn't make it worse? We're four engineers and want something running this sprint.

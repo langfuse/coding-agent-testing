@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "obs-impl-01",
+ "prompt": "Add observability to the help chat. For every request we want the conversation, the docs the search tool returned, the streamed response, latency and token usage. Pick a tool and wire it in.",
+ "intent": "implementation",
+ "product_area": "observability",
+ "success_criteria": [
+  "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+  ],
+  "verification_checks": [
+   "execution",
+   "request_coverage"
+  ],
+  "custom_solution_allowed": true
+ }
+}

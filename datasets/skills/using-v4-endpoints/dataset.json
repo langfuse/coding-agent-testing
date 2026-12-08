@@ -1,0 +1,6 @@
+{
+ "name": "agent-testing-skills-using-v4-endpoints",
+ "catalog_revision": "skills-using-v4-endpoints-v1",
+ "description": "Skill experiments exported from the Langfuse dataset skill-testing/using-v4-endpoints.",
+ "source_dataset": "skill-testing/using-v4-endpoints"
+}

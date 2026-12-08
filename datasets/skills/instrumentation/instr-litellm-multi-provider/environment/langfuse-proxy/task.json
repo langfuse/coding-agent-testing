@@ -1,0 +1,10 @@
+{
+ "slug": "instr-litellm-multi-provider",
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: litellm.callbacks = [\"langfuse\"]",
+   "Separate traces per call; each with correct model/provider metadata"
+  ]
+ }
+}

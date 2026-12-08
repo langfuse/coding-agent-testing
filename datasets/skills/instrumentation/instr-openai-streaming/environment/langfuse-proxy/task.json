@@ -1,0 +1,10 @@
+{
+ "slug": "instr-openai-streaming",
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: from langfuse.openai import openai (streaming)",
+   "One trace with one generation; tokens counted correctly despite streaming; latency = time to last chunk"
+  ]
+ }
+}

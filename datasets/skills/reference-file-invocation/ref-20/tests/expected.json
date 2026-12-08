@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-20",
+ "prompt": "Can you add Langfuse tracing to my FastAPI chatbot? It calls OpenAI in a few places.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "instrumentation.md"
+ },
+ "set": "reference-file-invocation"
+}

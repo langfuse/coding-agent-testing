@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-dataset-from-failed-refunds"
+description = "Create a dataset called refund-failures in Langfuse with one item per failed production refund request from the last 7 days. Use each request's input as the item input and link every item to the trace"
+keywords = ["usage", "datasets", "write"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "8dd3f39b-bc4f-5160-98e3-30d232ccd67f"
+slug = "dataset-from-failed-refunds"
+intent = "write"
+probes = ["find error traces", "dataset item creation with source trace links"]
+surface = "datasets"
+category = "operate"
+operation = "write"
+difficulty = "hard"
+product_area = "datasets"
+names_langfuse = true
+source_dataset = "langfuse-operate-v1"
+source_item_id = "862d1c23-e137-52bd-b34a-48b14a825411"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

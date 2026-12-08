@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "v4-explicit-old-04",
+ "prompt": "Use the deprecated v2 scores endpoint on purpose — I'm writing a regression test that must exercise the legacy path.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "answer": "OLD IS CORRECT: GET /api/public/v2/scores as explicitly requested"
+ },
+ "set": "using-v4-endpoints"
+}

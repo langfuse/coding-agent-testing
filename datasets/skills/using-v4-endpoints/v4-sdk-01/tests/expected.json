@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "v4-sdk-01",
+ "prompt": "Show me how to use the @observe decorator to trace a function here.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "answer": "Latest Python SDK v4 @observe"
+ },
+ "set": "using-v4-endpoints"
+}

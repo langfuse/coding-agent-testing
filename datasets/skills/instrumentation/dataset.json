@@ -1,0 +1,6 @@
+{
+ "name": "agent-testing-skills-instrumentation",
+ "catalog_revision": "skills-instrumentation-v1",
+ "description": "Skill experiments exported from the Langfuse dataset skill-testing/instrumentation.",
+ "source_dataset": "skill-testing/instrumentation"
+}

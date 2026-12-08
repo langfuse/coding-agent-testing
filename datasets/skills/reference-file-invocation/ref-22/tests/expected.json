@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-22",
+ "prompt": "The summarizer keeps outputting bullet points even though we ask for prose, fix the prompt",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "prompt-engineering.md"
+ },
+ "set": "reference-file-invocation"
+}

@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "v4-score-02",
+ "prompt": "Fetch the scores attached to trace abc123 and print each name and value.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "answer": "GET /api/public/v3/scores"
+ },
+ "set": "using-v4-endpoints"
+}

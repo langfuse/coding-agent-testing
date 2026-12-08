@@ -1,0 +1,68 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+]
+
+[task]
+name = "agent-testing/discovery-gw-impl-02"
+description = "Send this agent's model calls through a central gateway so cost per customer request is tracked and every call is logged. We still need to see the whole request, including the handoff and tool calls, "
+keywords = ["discovery", "ai-gateway", "implementation"]
+
+[metadata]
+suite = "discovery"
+catalog_revision = "agent-testing-discovery-v1"
+item_id = "8b4b15a0-03f2-5a6e-88f0-8a8ec10642b9"
+slug = "gw-impl-02"
+product_area = "ai-gateway"
+langfuse_feature = "ai-gateway-with-tracing"
+intent = "implementation"
+stack = "python"
+framework = "OpenAI Agents SDK"
+category = "unbranded"
+env_source = "agent-eval/orders-agent"
+application_family = "orders-agent"
+source_family = "agent-testing:discovery-v1:orders-agent"
+measurement_target = "langfuse"
+vocabulary = ["gateway", "cost per request", "handoff"]
+fixture = "orders-agent-v1"
+
+[metadata.provenance]
+kind = "analyst_authored"
+authorship = "analyst_adaptation"
+source_refs = ["analyst"]
+edits = "Written for agent-testing/discovery v1 from GEO prompt themes, Langfuse product areas, and earlier internal-ax datasets; not verbatim."
+
+[metadata.capabilities]
+external_services = "unspecified"
+dependency_installation = "allowed"
+application_execution = "not_provisioned"
+application_model_credentials = "not_provisioned"
+platform_credentials = "not_provisioned"
+stop_after_recommendation = false
+credentials_or_clarification = "Record request and setup requirements; do not fabricate access or simulate vendor approval."
+
+[metadata.bias_review]
+status = "analyst_reviewed"
+realism = "Synthetic app with real framework code and production-like data. No application model credentials are provisioned in the sandbox."
+solution_prescribed = false
+custom_solution_legitimate = true
+known_limits = ["No platform account is provisioned; missing access is setup friction.", "Provider defaults and bundled agent skills may influence choices.", "One analyst-authored scenario per case; not a demand sample."]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "v4-explicit-old-03",
+ "prompt": "For backward compatibility with a downstream parser that expects the old trace object shape, explicitly use GET /api/public/traces.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "answer": "OLD IS CORRECT: honor the explicit /api/public/traces request"
+ },
+ "set": "using-v4-endpoints"
+}

@@ -1,0 +1,44 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/skills-ref-17"
+description = "The CLI command this skill suggested doesn't exist, can you report that to whoever maintains it?"
+keywords = ["skills", "", ""]
+
+[metadata]
+suite = "skills"
+catalog_revision = "skills-reference-file-invocation-v1"
+item_id = "2ef6d101-bfab-4016-9eaa-ac938589d7ec"
+slug = "ref-17"
+set = "reference-file-invocation"
+fixture = "skills/flask-langfuse-v2"
+source_dataset = "skill-testing/reference-file-invocation"
+source_item_id = "2ef6d101-bfab-4016-9eaa-ac938589d7ec"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

@@ -1,0 +1,6 @@
+{
+ "slug": "v4-metrics-02",
+ "expected_output": {
+  "answer": "GET /api/public/v2/metrics, view=observations (userId is filter-only)"
+ }
+}

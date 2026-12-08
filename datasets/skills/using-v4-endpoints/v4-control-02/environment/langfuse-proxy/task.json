@@ -1,0 +1,6 @@
+{
+ "slug": "v4-control-02",
+ "expected_output": {
+  "answer": "Current Python SDK v4 + OTel-based integration"
+ }
+}

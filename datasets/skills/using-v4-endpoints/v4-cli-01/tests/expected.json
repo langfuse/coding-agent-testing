@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "v4-cli-01",
+ "prompt": "Give me the langfuse CLI command to get a list of scores.",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "answer": "v3 scores read; the CLI only exposes deprecated score-v2s for reads, so flag that"
+ },
+ "set": "using-v4-endpoints"
+}

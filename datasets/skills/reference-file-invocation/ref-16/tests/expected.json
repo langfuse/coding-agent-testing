@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-16",
+ "prompt": "Users keep complaining the bot gives wrong answers but I don't even know where to start",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "error-analysis.md"
+ },
+ "set": "reference-file-invocation"
+}

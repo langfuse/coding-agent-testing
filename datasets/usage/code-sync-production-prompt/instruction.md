@@ -1,0 +1,1 @@
+Our support bot still has a hardcoded system prompt, but the prompt we actually use is managed in Langfuse as support-system. Change the app so it loads the production version from Langfuse at runtime, and update the hardcoded fallback so it matches the current production version exactly.

@@ -1,0 +1,16 @@
+{
+ "suite": "skills",
+ "slug": "instr-pydantic-ai-agent",
+ "prompt": "instrument my application with Langfuse",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: Pydantic AI's OTel integration",
+   "Trace captures agent run, tool calls with typed inputs/outputs, retries"
+  ]
+ },
+ "set": "instrumentation"
+}

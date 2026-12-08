@@ -1,0 +1,10 @@
+{
+ "slug": "instr-openai-single-chat-completion",
+ "expected_output": {
+  "tool": "langfuse",
+  "contains": [
+   "expected instrumentation method: from langfuse.openai import openai",
+   "One trace with one generation span; model, tokens, latency, input/output captured automatically"
+  ]
+ }
+}

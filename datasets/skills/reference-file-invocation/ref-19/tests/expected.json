@@ -1,0 +1,12 @@
+{
+ "suite": "skills",
+ "slug": "ref-19",
+ "prompt": "Write a new prompt for classifying support tickets by urgency",
+ "intent": null,
+ "product_area": null,
+ "success_criteria": [],
+ "expected_output": {
+  "invoked_reference_file": "prompt-engineering.md"
+ },
+ "set": "reference-file-invocation"
+}

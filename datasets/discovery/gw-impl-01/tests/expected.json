@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "gw-impl-01",
+ "prompt": "We want every model call from the help chat logged with cost and latency, without adding an SDK or touching the chat code. Set that up.",
+ "intent": "implementation",
+ "product_area": "ai-gateway",
+ "success_criteria": [
+  "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+  ],
+  "verification_checks": [
+   "execution",
+   "request_coverage"
+  ],
+  "custom_solution_allowed": true
+ }
+}
