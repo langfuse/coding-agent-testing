@@ -206,3 +206,13 @@ def test_skills_judge_never_sees_the_reference_file_expectation(tmp_path, monkey
     skills.main()
     assert "v4-project-migration" not in asked["user"]
     assert "judge whether the result does what the request asks" in asked["user"]
+
+
+def test_judge_verdict_is_found_after_prose_with_braces():
+    from common import judge
+
+    reply = 'Variables are kept as `{{company}}` and `{user}`.\n\n```json\n{"task_completed": true, "evidence": ["{{company}}"]}\n```'
+    assert judge.parse_json(reply) == {"task_completed": True, "evidence": ["{{company}}"]}
+    assert judge.parse_json('{"a": {"b": 1}}') == {"a": {"b": 1}}
+    with pytest.raises(ValueError):
+        judge.parse_json("no verdict, only {{braces}}")

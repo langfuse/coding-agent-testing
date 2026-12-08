@@ -57,10 +57,21 @@ def ask(system: str, user: str, *, task: str, metadata: dict[str, str] | None = 
 
 
 def parse_json(text: str) -> dict:
-    start, end = text.find("{"), text.rfind("}")
-    if start < 0 or end <= start:
+    """The last JSON object in the reply. Prose before it may contain braces of its own,
+    such as a quoted {{variable}}, so the first "{" is not always where the verdict starts."""
+    decoder, found, pos = json.JSONDecoder(), None, text.find("{")
+    while pos >= 0:
+        try:
+            value, length = decoder.raw_decode(text[pos:])
+        except ValueError:
+            length = 1
+        else:
+            if isinstance(value, dict):
+                found = value
+        pos = text.find("{", pos + length)
+    if found is None:
         raise ValueError("judge returned no JSON object")
-    return json.loads(text[start:end + 1])
+    return found
 
 
 def ask_json(system: str, user: str, *, task: str, metadata: dict[str, str] | None = None,
