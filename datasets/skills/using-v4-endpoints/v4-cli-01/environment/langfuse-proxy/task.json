@@ -1,6 +1,0 @@
-{
- "slug": "v4-cli-01",
- "expected_output": {
-  "answer": "v3 scores read; the CLI only exposes deprecated score-v2s for reads, so flag that"
- }
-}

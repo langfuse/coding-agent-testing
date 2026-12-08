@@ -1,6 +1,0 @@
-{
- "slug": "v4-ingest-01",
- "expected_output": {
-  "answer": "Latest Python SDK v4 (OTel-based)"
- }
-}

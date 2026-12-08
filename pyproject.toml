@@ -20,8 +20,8 @@ dev = ["pytest>=8", "ruff>=0.5"]
 package = false
 
 [tool.pytest.ini_options]
-# The tasks under datasets/ hold agent starter workspaces, some with their own
-# tests; they are not part of this repo's suite.
+# fixtures/ and the tasks under datasets/ hold agent starter workspaces, some with
+# their own tests; they are not part of this repo's suite.
 testpaths = ["tests"]
 
 [tool.ruff]

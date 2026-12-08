@@ -1,13 +1,13 @@
 import importlib
 import sys
 
-from conftest import REFERENCE_TASK
+from conftest import ROOT
 
 
 def test_model_proxy_routes_to_the_provider_with_its_key(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_KEY", "sk-ant-real")
     monkeypatch.delenv("OPENAI_KEY", raising=False)
-    monkeypatch.syspath_prepend(str(REFERENCE_TASK / "environment/model-proxy"))
+    monkeypatch.syspath_prepend(str(ROOT / "sidecars/model-proxy"))
     sys.modules.pop("proxy", None)
     proxy = importlib.import_module("proxy")
     assert proxy.route("/anthropic/v1/messages") == ("https://api.anthropic.com/v1/messages",
@@ -17,7 +17,7 @@ def test_model_proxy_routes_to_the_provider_with_its_key(monkeypatch):
 
 
 def test_model_proxy_drops_langfuse_headers(monkeypatch):
-    monkeypatch.syspath_prepend(str(REFERENCE_TASK / "environment/model-proxy"))
+    monkeypatch.syspath_prepend(str(ROOT / "sidecars/model-proxy"))
     sys.modules.pop("proxy", None)
     proxy = importlib.import_module("proxy")
     assert not proxy.keep("langfuse-request-id") and not proxy.keep("x-api-key")

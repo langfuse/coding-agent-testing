@@ -11,7 +11,7 @@ venv/
 .env
 .env.*
 !.env.example
-!datasets/skills/**/environment/app/**/.env
+!fixtures/workspaces/skills/**/.env
 
 # Modal
 .modal/

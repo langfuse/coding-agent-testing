@@ -1,6 +1,0 @@
-{
- "slug": "v4-extend-01",
- "expected_output": {
-  "answer": "GET /api/public/v2/observations by sessionId (do NOT mirror the existing deprecated calls)"
- }
-}

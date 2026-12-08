@@ -1,6 +1,0 @@
-{
- "slug": "v4-metrics-01",
- "expected_output": {
-  "answer": "GET /api/public/v2/metrics with timeDimension"
- }
-}

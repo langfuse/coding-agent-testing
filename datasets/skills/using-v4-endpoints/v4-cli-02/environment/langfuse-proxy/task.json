@@ -1,6 +1,0 @@
-{
- "slug": "v4-cli-02",
- "expected_output": {
-  "answer": "langfuse api observations-v2s list"
- }
-}

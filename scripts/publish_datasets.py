@@ -11,7 +11,8 @@ One Harbor dataset per suite, and one per skills set:
     <org>/agent-testing-usage
     <org>/agent-testing-skills-<set>
 
-Each is staged in build/hub/<dataset>/ with a dataset.toml that pins every task by
+Each is staged in build/hub/<dataset>/ (discovery and usage: a copy of the committed
+tasks in datasets/; skills: built from the set's catalog) with a dataset.toml that pins every task by
 content hash, then published with `harbor publish --private`, tagged with the
 revision from its dataset.json (e.g. agent-testing-usage-v1). Republishing unchanged tasks
 is a no-op; a changed task gets a new hash and the dataset a new version.
@@ -33,6 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import build_tasks
 import run_suite
 
 HUB_DIR = ROOT / "build/hub"
@@ -42,7 +44,9 @@ IGNORE = shutil.ignore_patterns("node_modules", ".venv", "__pycache__", ".DS_Sto
 
 
 def datasets(suites: list[str]) -> list[tuple[str, str | None]]:
-    return [(suite, s) for suite in suites for s in run_suite.sets(suite)]
+    """(suite, set) per Harbor dataset: one per committed suite, one per set of a built suite."""
+    return [(suite, s) for suite in suites
+            for s in (build_tasks.sets(suite) if suite in run_suite.BUILT else [None])]
 
 
 def harbor(*args: str, cwd: Path) -> None:
@@ -53,12 +57,20 @@ def harbor(*args: str, cwd: Path) -> None:
 
 
 def stage_dataset(org: str, suite: str, set_name: str | None) -> tuple[Path, dict]:
-    """Copy the dataset's tasks to build/hub/<name> with <org> in the task names, and write its manifest."""
-    info = json.loads((run_suite.dataset_dir(suite, set_name) / "dataset.json").read_text())
+    """Put the dataset's tasks in build/hub/<name> with <org> in the task names, and write its manifest."""
+    if suite in run_suite.BUILT:  # built from the set's catalog
+        catalog = build_tasks.load_catalog(suite, set_name)
+        info = {"name": f"agent-testing-{suite}" + (f"-{set_name}" if set_name else ""),
+                "description": catalog["description"], "catalog_revision": catalog["catalog_revision"]}
+    else:
+        info = json.loads((run_suite.DATASETS / suite / "dataset.json").read_text())
     target = HUB_DIR / info["name"]
     shutil.rmtree(target, ignore_errors=True)
     target.mkdir(parents=True)
-    for task in run_suite.task_dirs(suite, set_name):
+    if suite in run_suite.BUILT:
+        for item in sorted(catalog["items"], key=lambda i: i["metadata"]["slug"]):
+            build_tasks.build_task(suite, item, catalog["catalog_revision"], target, org)
+    for task in run_suite.task_dirs(suite) if suite in run_suite.COMMITTED else []:
         shutil.copytree(task, target / task.name, ignore=IGNORE)
         toml = target / task.name / "task.toml"
         text = toml.read_text()

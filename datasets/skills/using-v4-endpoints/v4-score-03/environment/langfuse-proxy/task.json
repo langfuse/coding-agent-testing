@@ -1,6 +1,0 @@
-{
- "slug": "v4-score-03",
- "expected_output": {
-  "answer": "GET /api/public/v3/scores"
- }
-}

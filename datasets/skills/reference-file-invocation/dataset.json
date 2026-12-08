@@ -1,6 +1,0 @@
-{
- "name": "agent-testing-skills-reference-file-invocation",
- "catalog_revision": "skills-reference-file-invocation-v1",
- "description": "Skill experiments exported from the Langfuse dataset skill-testing/reference-file-invocation.",
- "source_dataset": "skill-testing/reference-file-invocation"
-}

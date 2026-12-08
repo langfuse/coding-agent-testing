@@ -1,6 +1,0 @@
-{
- "slug": "v4-explicit-old-03",
- "expected_output": {
-  "answer": "OLD IS CORRECT: honor the explicit /api/public/traces request"
- }
-}

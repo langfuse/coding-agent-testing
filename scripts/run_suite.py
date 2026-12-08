@@ -9,7 +9,8 @@
 --skill takes a Langfuse-managed skill (langfuse:<name>[@<label>|@v<N>]), a GitHub
 source (langfuse/skills@<ref>) or a local folder; see scripts/skill_sources.py.
 
-It points Harbor at the suite's tasks in datasets/, writes the job config to
+It points Harbor at the suite's tasks (discovery and usage: committed in datasets/;
+skills: built for the job by scripts/build_tasks.py), writes the job config to
 build/configs/<job>.json and runs `harbor run` with the Langfuse plugin for Harbor
 (harbor_plugins/agent_testing_langfuse.py): each trial's agent trajectory becomes a
 Langfuse trace with the trial's results as scores, tagged with the job via
@@ -45,28 +46,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import build_tasks
 import skill_sources
 
 DATASETS = ROOT / "datasets"
-SUITES = ("discovery", "usage", "skills")
+# Suites whose tasks are committed as Harbor tasks in datasets/<suite>/<slug>/.
+COMMITTED = ("discovery", "usage")
+# Suites whose tasks scripts/build_tasks.py builds from catalogs for each job.
+BUILT = build_tasks.SUITES
+SUITES = (*COMMITTED, *BUILT)
 # Suites whose tasks get a fresh Langfuse project through the langfuse sidecar.
 LANGFUSE_SIDECAR = {"usage", "skills"}
 
 
-def sets(suite: str) -> list[str | None]:
-    """The suite's sets: [None] when datasets/<suite> is one dataset, else its set names."""
-    root = DATASETS / suite
-    if (root / "dataset.json").exists():
-        return [None]
-    return sorted(p.parent.name for p in root.glob("*/dataset.json"))
-
-
-def dataset_dir(suite: str, set_name: str | None = None) -> Path:
-    return DATASETS / suite / set_name if set_name else DATASETS / suite
-
-
-def task_dirs(suite: str, set_name: str | None = None) -> list[Path]:
-    return sorted(p.parent for p in dataset_dir(suite, set_name).glob("*/task.toml"))
+def task_dirs(suite: str) -> list[Path]:
+    """The task folders of a committed suite."""
+    return sorted(p.parent for p in (DATASETS / suite).glob("*/task.toml"))
 
 PROXY = "http://model-proxy:8080"
 LANGFUSE_URL = "http://langfuse:3000"
@@ -110,15 +105,19 @@ def agent_config(agent: str, model: str, access: str | None, skill: str | None) 
     return cfg
 
 
-def job_config(args, job_name: str, skill: str | None) -> dict:
+def job_config(args, job_name: str, skill: str | None, tasks_dir: Path | None) -> dict:
     if args.config:
         cfg = json.loads(Path(args.config).read_text()) if args.config.endswith(".json") else _yaml(args.config)
         cfg["job_name"] = job_name
-        for dataset in cfg.get("datasets", []):  # paths in a config are relative to the repository
-            if dataset.get("path") and not Path(dataset["path"]).is_absolute():
-                dataset["path"] = str(ROOT / dataset["path"])
+        for dataset in cfg.get("datasets", []):
+            path = Path(dataset.get("path", ""))
+            if tasks_dir and path.parts[:2] == ("build", "tasks"):  # point build/tasks/... at this job's copy
+                dataset["path"] = str(tasks_dir.joinpath(*path.parts[2:]))
+            elif dataset.get("path") and not path.is_absolute():  # datasets/...: relative to the repository
+                dataset["path"] = str(ROOT / path)
     else:
-        dataset: dict = {"path": str(dataset_dir(args.suite, args.set))}
+        root = tasks_dir / args.suite / (args.set or "") if tasks_dir else DATASETS / args.suite
+        dataset: dict = {"path": str(root)}
         if args.tasks:
             dataset["task_names"] = args.tasks
         cfg = {
@@ -169,18 +168,18 @@ def main() -> int:
     if args.suite == "discovery" and (args.access or args.skill):
         p.error("--access and --skill apply to the usage and skills suites")
     if args.suite == "skills":
-        if args.set not in sets("skills"):
-            p.error(f"skills needs --set, one of: {', '.join(sets('skills'))}")
+        sets = build_tasks.sets("skills")
+        if args.set not in sets:
+            p.error(f"skills needs --set, one of: {', '.join(sets)}")
         if args.access == "skill":
             p.error("for the skills suite, pass the skill with --skill (access env or mcp)")
         args.access = args.access or "env"
     elif args.set:
         p.error("--set applies to the skills suite")
-    if args.tasks and not args.config:
-        known = {t.name for t in task_dirs(args.suite, args.set)}
-        unknown = sorted(set(args.tasks) - known)
+    if args.tasks and not args.config and args.suite in COMMITTED:
+        unknown = sorted(set(args.tasks) - {t.name for t in task_dirs(args.suite)})
         if unknown:
-            p.error(f"unknown task(s) {', '.join(unknown)} in {dataset_dir(args.suite, args.set).relative_to(ROOT)}")
+            p.error(f"unknown task(s) {', '.join(unknown)} in datasets/{args.suite}")
     anthropic_url, anthropic_key = anthropic_route()
     missing = {"claude-code": not anthropic_key, "codex": not os.environ.get("OPENAI_API_KEY")}.get(args.agent)
     if missing and not args.config and not args.dry_run:
@@ -199,7 +198,14 @@ def main() -> int:
         variant = "-".join(filter(None, parts))
     job_name = args.job_name or f"{args.suite}-{variant}-{stamp}"
 
-    cfg = job_config(args, job_name, skill.source if skill else None)
+    # Discovery and usage run from their committed tasks in datasets/. A built suite
+    # (skills) gets its own copy of the tasks for each job, so jobs can run side by
+    # side and a rebuild never touches tasks a running job is using.
+    tasks_dir = None
+    if args.suite in BUILT:
+        tasks_dir = ROOT / "build/runs" / job_name
+        build_tasks.build_suite(args.suite, tasks_dir)
+    cfg = job_config(args, job_name, skill.source if skill else None, tasks_dir)
     cfg_path = ROOT / "build/configs" / f"{job_name}.json"
     cfg_path.parent.mkdir(parents=True, exist_ok=True)
     cfg_path.write_text(json.dumps(cfg, indent=2))

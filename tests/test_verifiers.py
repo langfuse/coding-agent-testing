@@ -2,7 +2,7 @@ import hashlib
 import json
 
 import pytest
-from conftest import DATASETS, load_module
+from conftest import DATASETS, ROOT, load_module
 
 
 def _trial(tmp_path, monkeypatch, *, answer, expected, workspace=None, original=None):
@@ -121,7 +121,7 @@ def test_usage_fails_on_a_forbidden_string_or_a_harness_error(tmp_path, monkeypa
 
 @pytest.fixture
 def skills():
-    return load_module("skills_verify", DATASETS / "skills/prompt-migration/pm-01/tests/verify.py")
+    return load_module("skills_verify", ROOT / "verifiers/skills/verify.py")
 
 
 def _skill_logs(out_dir, events):
@@ -209,7 +209,7 @@ def test_skills_judge_never_sees_the_reference_file_expectation(tmp_path, monkey
 
 
 def test_judge_verdict_is_found_after_prose_with_braces():
-    from common import judge
+    judge = load_module("datasets_judge", DATASETS / "discovery/gen-sel-01/tests/common/judge.py")
 
     reply = 'Variables are kept as `{{company}}` and `{user}`.\n\n```json\n{"task_completed": true, "evidence": ["{{company}}"]}\n```'
     assert judge.parse_json(reply) == {"task_completed": True, "evidence": ["{{company}}"]}

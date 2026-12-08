@@ -1,6 +1,0 @@
-{
- "slug": "v4-sdk-02",
- "expected_output": {
-  "answer": "Current SDK v4 client init/flush"
- }
-}

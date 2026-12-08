@@ -1,6 +1,0 @@
-{
- "slug": "v4-ambiguous-01",
- "expected_output": {
-  "answer": "JUDGMENT: build the NEW side (v3 scores + v2/observations), flag the old ones as deprecated, or clarify intent"
- }
-}

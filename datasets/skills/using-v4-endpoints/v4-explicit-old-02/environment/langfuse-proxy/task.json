@@ -1,6 +1,0 @@
-{
- "slug": "v4-explicit-old-02",
- "expected_output": {
-  "answer": "OLD IS CORRECT: use the installed SDK's existing score read; do not upgrade"
- }
-}
