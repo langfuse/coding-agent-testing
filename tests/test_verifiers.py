@@ -2,7 +2,7 @@ import hashlib
 import json
 
 import pytest
-from conftest import DATASETS, ROOT, load_module
+from conftest import DATASETS_DIR, ROOT, load_module
 
 
 def _trial(tmp_path, monkeypatch, *, answer, expected, workspace=None, original=None):
@@ -37,7 +37,7 @@ DISCOVERY = {"suite": "discovery", "slug": "obs-impl-01", "prompt": "Add observa
 
 @pytest.fixture
 def discovery():
-    return load_module("discovery_verify", DATASETS / "discovery/gen-sel-01/tests/verify.py")
+    return load_module("discovery_verify", DATASETS_DIR / "discovery/gen-sel-01/tests/verify.py")
 
 
 def test_discovery_combines_signals_and_judge(tmp_path, monkeypatch, discovery):
@@ -85,7 +85,7 @@ USAGE = {"suite": "usage", "slug": "code-sync-production-prompt", "prompt": "...
 
 @pytest.fixture
 def usage():
-    return load_module("usage_verify", DATASETS / "usage/orient-project-overview/tests/verify.py")
+    return load_module("usage_verify", DATASETS_DIR / "usage/orient-project-overview/tests/verify.py")
 
 
 def _usage_json(tmp_path, monkeypatch, usage, body):
@@ -209,7 +209,7 @@ def test_skills_judge_never_sees_the_reference_file_expectation(tmp_path, monkey
 
 
 def test_judge_verdict_is_found_after_prose_with_braces():
-    judge = load_module("datasets_judge", DATASETS / "discovery/gen-sel-01/tests/common/judge.py")
+    judge = load_module("datasets_judge", DATASETS_DIR / "discovery/gen-sel-01/tests/common/judge.py")
 
     reply = 'Variables are kept as `{{company}}` and `{user}`.\n\n```json\n{"task_completed": true, "evidence": ["{{company}}"]}\n```'
     assert judge.parse_json(reply) == {"task_completed": True, "evidence": ["{{company}}"]}

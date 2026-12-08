@@ -1,15 +1,15 @@
 # coding-agent-testing
 
-Harbor suites that test how coding agents discover and use Langfuse and agent skills.
+Harbor datasets that test how coding agents discover and use Langfuse and agent skills.
 
-| Suite | Question | Tasks |
+| Dataset | Question | Tasks |
 |---|---|---|
 | [`discovery`](datasets/discovery/) | Do agents find and choose Langfuse when nobody names it? | 25 unbranded prompts on vendor-free fixtures |
-| [`skills`](suites/skills/) | Does a skill version change what agents do? | 93 items in 4 sets, run with and without a skill |
+| [`skills`](suites/skills/) | Does a skill version change what agents do? | 93 items in 4 datasets (one per set), run with and without a skill |
 | [`usage`](datasets/usage/) | How well do agents operate a real Langfuse project? | 12 read, write and code tasks on a seeded project |
 
 Every trial runs in a [Harbor](https://github.com/harbor-framework/harbor) sandbox on Modal (or Docker) and is graded by the task's own verifier.
-After each trial, the [Langfuse plugin for Harbor](https://github.com/langfuse/harbor-observability-plugin), set up for these suites in [`harbor_plugins/agent_testing_langfuse.py`](harbor_plugins/agent_testing_langfuse.py), sends the agent's trajectory to Langfuse as one trace with the trial's results as scores. Each job becomes an experiment run on the dataset `agent-testing/<suite>`, so jobs compare task by task.
+After each trial, the [Langfuse plugin for Harbor](https://github.com/langfuse/harbor-observability-plugin), set up for these datasets in [`harbor_plugins/agent_testing_langfuse.py`](harbor_plugins/agent_testing_langfuse.py), sends the agent's trajectory to Langfuse as one trace with the trial's results as scores. Each job becomes an experiment run on the Langfuse dataset `agent-testing/<dataset>`, so jobs compare task by task.
 
 ## How a trial works
 
@@ -96,7 +96,7 @@ python scripts/run_suite.py usage --agent claude-code --access mcp --tasks debug
 python scripts/run_suite.py usage --agent claude-code --access skill
 ```
 
-One job runs one agent (and one access mode or skill), so jobs stay comparable by name. `run_suite.py` points Harbor at the suite's tasks (discovery and usage: the committed tasks in `datasets/`; skills: built into `build/runs/<job>/` for each job), writes the Harbor job config to `build/configs/` and runs `harbor run` with the Langfuse plugin, which tags every trace with the job name. Options: `--model`, `--tasks`, `--attempts`, `-n` (concurrency), `--env docker`, `--job-name`, `--dry-run`.
+One job runs one agent (and one access mode or skill), so jobs stay comparable by name. `run_suite.py` points Harbor at the dataset's tasks (discovery and usage: the committed tasks in `datasets/`; skills: built into `build/runs/<job>/` for each job), writes the Harbor job config to `build/configs/` and runs `harbor run` with the Langfuse plugin, which tags every trace with the job name. Options: `--model`, `--tasks`, `--attempts`, `-n` (concurrency), `--env docker`, `--job-name`, `--dry-run`.
 
 `--skill` installs a skill for the agent: a version managed in [Langfuse skill management](https://langfuse.com/docs/skill-management/overview) (`langfuse:<name>@<label>` or `@v<N>`), a GitHub source (`langfuse/skills@<ref>`) or a local folder. See [`suites/skills`](suites/skills/).
 
@@ -173,7 +173,7 @@ Calls are counted from the sidecar's log, so they mean the same for every agent.
 
 ### Discovery and usage: committed Harbor tasks
 
-Every discovery and usage task is a complete [Harbor task](https://harborframework.com/docs) in `datasets/<suite>/<slug>/`, committed as is. Nothing is generated:
+Every discovery and usage task is a complete [Harbor task](https://harborframework.com/docs) in `datasets/<dataset>/<slug>/`, committed as is. Nothing is generated:
 
 ```
 task.toml               name, metadata (item id, slug, intent, fixture, ...), verifier and environment settings
@@ -188,14 +188,14 @@ tests/                  verifier image: never enters the agent's container
   verify.py, common/, judge_prompt.md, expected.json, fixture_manifest.json, Dockerfile, test.sh
 ```
 
-`datasets/<suite>/dataset.json` holds the dataset's name, description and revision, used when publishing.
+`datasets/<dataset>/dataset.json` holds the dataset's name, description and revision, used when publishing.
 
-These tasks deliberately repeat what they share: the model-proxy and `tests/common/` are the same in every task, `tests/verify.py` and the langfuse sidecar are the same within a suite, and tasks with the same `metadata.fixture` start from the same `environment/app/`. So a change to shared code is a bulk edit across the task folders. `pytest` ([`tests/test_datasets.py`](tests/test_datasets.py)) fails when the copies drift apart.
+These tasks deliberately repeat what they share: the model-proxy and `tests/common/` are the same in every task, `tests/verify.py` and the langfuse sidecar are the same within a dataset, and tasks with the same `metadata.fixture` start from the same `environment/app/`. So a change to shared code is a bulk edit across the task folders. `pytest` ([`tests/test_datasets.py`](tests/test_datasets.py)) fails when the copies drift apart.
 
 To add or change a task:
 
 1. Copy the closest task folder to a new slug and edit it:
-   - `task.toml`: `[task] name` (`agent-testing/<suite>-<slug>`), `description`, and under `[metadata]` the `slug`, a new `item_id` (a UUID), `intent`, `product_area` and `fixture`.
+   - `task.toml`: `[task] name` (`agent-testing/<dataset>-<slug>`), `description`, and under `[metadata]` the `slug`, a new `item_id` (a UUID), `intent`, `product_area` and `fixture`.
    - `instruction.md` and the same text as `prompt` in `tests/expected.json`, where `slug` changes too.
    - `tests/expected.json` `expected_output`: discovery tasks list `success_criteria` for the judge; usage tasks list `contains` (answer substrings) and `state_checks` ([check types](datasets/usage/orient-project-overview/environment/langfuse-proxy/checks.py), plus `artifact_contains`).
    - usage: `environment/langfuse-proxy/task.json` repeats the slug and `expected_output`.
@@ -222,7 +222,7 @@ The example runs three usage tasks with Claude Code and Codex over MCP, three at
 
 ## Publish to Harbor Hub
 
-The suites can be published to [Harbor Hub](https://hub.harborframework.com) as private, versioned datasets: `<org>/agent-testing-discovery`, `<org>/agent-testing-usage` and one `<org>/agent-testing-skills-<set>` per skills set.
+The datasets can be published to [Harbor Hub](https://hub.harborframework.com), private and versioned: `<org>/agent-testing-discovery`, `<org>/agent-testing-usage` and one `<org>/agent-testing-skills-<set>` per skills set.
 
 ```bash
 harbor auth login                                    # GitHub sign-in, once per machine (or set HARBOR_API_KEY)
@@ -235,15 +235,15 @@ The script stages each dataset in `build/hub/` with your organization in the tas
 ## Layout
 
 ```
-datasets/<suite>/<slug>/      discovery and usage: the committed Harbor tasks, each self-contained
-datasets/<suite>/README.md    what the suite measures and how it is graded
+datasets/<dataset>/<slug>/    discovery and usage: the committed Harbor tasks, each self-contained
+datasets/<dataset>/README.md  what the dataset measures and how it is graded
 suites/skills/<set>/          skills: task definitions (catalog.json per set)
 fixtures/workspaces/          skills: starting workspaces, copied to /app
 fixtures/langfuse/            skills: seed module the langfuse sidecar loads (skills projects start empty)
 sidecars/model-proxy/         skills: agent -> AI Gateway (or provider API); holds the key
 sidecars/langfuse-proxy/      skills: agent -> fresh, empty Langfuse project
 verifiers/                    skills: graders that run in the verifier container
-harbor_plugins/               agent_testing_langfuse: the Langfuse plugin for Harbor, set up for these suites
+harbor_plugins/               agent_testing_langfuse: the Langfuse plugin for Harbor, set up for these datasets
 scripts/                      run_suite, build_tasks (skills), summarize, skill_sources, publish_datasets
 configs/examples/             job configs to copy
 rubrics/                      harbor analyze rubrics

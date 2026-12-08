@@ -1,4 +1,4 @@
-"""Run a suite with Harbor: one job per agent (and access mode, or skill).
+"""Run a dataset with Harbor: one job per agent (and access mode, or skill).
 
     python scripts/run_suite.py discovery --agent claude-code
     python scripts/run_suite.py skills --set prompt-migration                         # baseline
@@ -9,12 +9,12 @@
 --skill takes a Langfuse-managed skill (langfuse:<name>[@<label>|@v<N>]), a GitHub
 source (langfuse/skills@<ref>) or a local folder; see scripts/skill_sources.py.
 
-It points Harbor at the suite's tasks (discovery and usage: committed in datasets/;
-skills: built for the job by scripts/build_tasks.py), writes the job config to
+It points Harbor at the dataset's tasks (discovery and usage: committed in datasets/;
+skills, a group of datasets picked with --set: built for the job by scripts/build_tasks.py), writes the job config to
 build/configs/<job>.json and runs `harbor run` with the Langfuse plugin for Harbor
 (harbor_plugins/agent_testing_langfuse.py): each trial's agent trajectory becomes a
 Langfuse trace with the trial's results as scores, tagged with the job via
-HARBOR_TRACE_METADATA, and each job an experiment run on agent-testing/<suite>.
+HARBOR_TRACE_METADATA, and each job an experiment run on agent-testing/<dataset>.
 Results land in jobs/<job>/ and, with RESULTS_LANGFUSE_* or LANGFUSE_* set, in Langfuse.
 
 Host environment:
@@ -49,19 +49,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_tasks
 import skill_sources
 
-DATASETS = ROOT / "datasets"
-# Suites whose tasks are committed as Harbor tasks in datasets/<suite>/<slug>/.
+DATASETS_DIR = ROOT / "datasets"
+# Datasets whose tasks are committed as Harbor tasks in datasets/<dataset>/<slug>/.
 COMMITTED = ("discovery", "usage")
-# Suites whose tasks scripts/build_tasks.py builds from catalogs for each job.
+# Datasets whose tasks scripts/build_tasks.py builds from catalogs for each job.
 BUILT = build_tasks.SUITES
-SUITES = (*COMMITTED, *BUILT)
-# Suites whose tasks get a fresh Langfuse project through the langfuse sidecar.
+DATASETS = (*COMMITTED, *BUILT)
+# Datasets whose tasks get a fresh Langfuse project through the langfuse sidecar.
 LANGFUSE_SIDECAR = {"usage", "skills"}
 
 
-def task_dirs(suite: str) -> list[Path]:
-    """The task folders of a committed suite."""
-    return sorted(p.parent for p in (DATASETS / suite).glob("*/task.toml"))
+def task_dirs(dataset: str) -> list[Path]:
+    """The task folders of a committed dataset."""
+    return sorted(p.parent for p in (DATASETS_DIR / dataset).glob("*/task.toml"))
 
 PROXY = "http://model-proxy:8080"
 LANGFUSE_URL = "http://langfuse:3000"
@@ -116,21 +116,21 @@ def job_config(args, job_name: str, skill: str | None, tasks_dir: Path | None) -
             elif dataset.get("path") and not path.is_absolute():  # datasets/...: relative to the repository
                 dataset["path"] = str(ROOT / path)
     else:
-        root = tasks_dir / args.suite / (args.set or "") if tasks_dir else DATASETS / args.suite
-        dataset: dict = {"path": str(root)}
+        root = tasks_dir / args.dataset / (args.set or "") if tasks_dir else DATASETS_DIR / args.dataset
+        entry: dict = {"path": str(root)}
         if args.tasks:
-            dataset["task_names"] = args.tasks
+            entry["task_names"] = args.tasks
         cfg = {
             "job_name": job_name,
             "n_attempts": args.attempts,
             "n_concurrent_trials": args.concurrency,
-            "datasets": [dataset],
+            "datasets": [entry],
             "agents": [agent_config(args.agent, args.model or DEFAULT_MODELS[args.agent], args.access, skill)],
         }
     cfg.setdefault("jobs_dir", str(ROOT / "jobs"))
     env = cfg.setdefault("environment", {})
     env.setdefault("type", args.env)
-    if args.suite in LANGFUSE_SIDECAR and env["type"] == "modal" and args.modal_secret:
+    if args.dataset in LANGFUSE_SIDECAR and env["type"] == "modal" and args.modal_secret:
         secrets = env.setdefault("kwargs", {}).setdefault("secrets", [])
         if args.modal_secret not in secrets:
             secrets.append(args.modal_secret)
@@ -145,7 +145,7 @@ def _yaml(path: str) -> dict:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("suite", choices=SUITES)
+    p.add_argument("dataset", choices=DATASETS)
     p.add_argument("--agent", choices=sorted(DEFAULT_MODELS), default="claude-code")
     p.add_argument("--model", help="Harbor model name, e.g. anthropic/claude-sonnet-5-5")
     p.add_argument("--access", choices=ACCESS_MODES,
@@ -163,23 +163,23 @@ def main() -> int:
     p.add_argument("--dry-run", action="store_true", help="write the job config and print the command only")
     args = p.parse_args()
 
-    if args.suite == "usage" and not (args.access or args.config):
+    if args.dataset == "usage" and not (args.access or args.config):
         p.error("usage needs --access env|mcp|skill (or --config)")
-    if args.suite == "discovery" and (args.access or args.skill):
-        p.error("--access and --skill apply to the usage and skills suites")
-    if args.suite == "skills":
+    if args.dataset == "discovery" and (args.access or args.skill):
+        p.error("--access and --skill apply to the usage and skills datasets")
+    if args.dataset == "skills":
         sets = build_tasks.sets("skills")
         if args.set not in sets:
             p.error(f"skills needs --set, one of: {', '.join(sets)}")
         if args.access == "skill":
-            p.error("for the skills suite, pass the skill with --skill (access env or mcp)")
+            p.error("for the skills dataset, pass the skill with --skill (access env or mcp)")
         args.access = args.access or "env"
     elif args.set:
-        p.error("--set applies to the skills suite")
-    if args.tasks and not args.config and args.suite in COMMITTED:
-        unknown = sorted(set(args.tasks) - {t.name for t in task_dirs(args.suite)})
+        p.error("--set applies to the skills dataset")
+    if args.tasks and not args.config and args.dataset in COMMITTED:
+        unknown = sorted(set(args.tasks) - {t.name for t in task_dirs(args.dataset)})
         if unknown:
-            p.error(f"unknown task(s) {', '.join(unknown)} in datasets/{args.suite}")
+            p.error(f"unknown task(s) {', '.join(unknown)} in datasets/{args.dataset}")
     anthropic_url, anthropic_key = anthropic_route()
     missing = {"claude-code": not anthropic_key, "codex": not os.environ.get("OPENAI_API_KEY")}.get(args.agent)
     if missing and not args.config and not args.dry_run:
@@ -192,19 +192,19 @@ def main() -> int:
     if args.config:
         variant = Path(args.config).stem
     else:
-        parts = [args.set, args.agent, args.access if args.suite != "skills" else None]
-        if args.suite == "skills":
+        parts = [args.set, args.agent, args.access if args.dataset != "skills" else None]
+        if args.dataset == "skills":
             parts.append(skill_sources.tag_slug(skill.tag) if skill else "baseline")
         variant = "-".join(filter(None, parts))
-    job_name = args.job_name or f"{args.suite}-{variant}-{stamp}"
+    job_name = args.job_name or f"{args.dataset}-{variant}-{stamp}"
 
-    # Discovery and usage run from their committed tasks in datasets/. A built suite
+    # Discovery and usage run from their committed tasks in datasets/. A built dataset
     # (skills) gets its own copy of the tasks for each job, so jobs can run side by
     # side and a rebuild never touches tasks a running job is using.
     tasks_dir = None
-    if args.suite in BUILT:
+    if args.dataset in BUILT:
         tasks_dir = ROOT / "build/runs" / job_name
-        build_tasks.build_suite(args.suite, tasks_dir)
+        build_tasks.build_suite(args.dataset, tasks_dir)
     cfg = job_config(args, job_name, skill.source if skill else None, tasks_dir)
     cfg_path = ROOT / "build/configs" / f"{job_name}.json"
     cfg_path.parent.mkdir(parents=True, exist_ok=True)
@@ -214,9 +214,9 @@ def main() -> int:
         print(f"skill {skill.tag}")
 
     agents = ";".join(a["name"] for a in cfg.get("agents", []))
-    metadata = {"harbor_job": job_name, "harbor_suite": args.suite, "harbor_set": args.set or "",
+    metadata = {"harbor_job": job_name, "harbor_suite": args.dataset, "harbor_set": args.set or "",
                 "harbor_agent": agents, "harbor_access": args.access or "",
-                "harbor_skill": skill.tag if skill else ("none" if args.suite == "skills" else "")}
+                "harbor_skill": skill.tag if skill else ("none" if args.dataset == "skills" else "")}
     # Provider keys reach only model-proxy (as MODEL_PROXY_*_KEY) and the judge, never an agent's environment.
     env = {k: v for k, v in os.environ.items() if k not in PROVIDER_VARS}
     env = {

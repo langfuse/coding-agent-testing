@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 import run_suite
-from conftest import DATASETS
+from conftest import DATASETS_DIR
 
 VENDORS = re.compile(
     r"\b(langfuse|langsmith|braintrust|promptfoo|ragas|deepeval|helicone|phoenix|inspect[ -]ai|pydantic[ -]evals)\b",
@@ -30,9 +30,9 @@ def files(root: Path) -> dict[str, str]:
             for p in sorted(root.rglob("*")) if p.is_file() and not SKIP & set(p.parts)}
 
 
-SUITES = run_suite.COMMITTED
+DATASETS = run_suite.COMMITTED
 tasks = run_suite.task_dirs
-ALL = [(suite, task) for suite in SUITES for task in tasks(suite)]
+ALL = [(dataset, task) for dataset in DATASETS for task in tasks(dataset)]
 
 
 def assert_identical(paths: list[Path]) -> None:
@@ -45,18 +45,18 @@ def assert_identical(paths: list[Path]) -> None:
         assert content(path) == reference, f"{path} differs from {paths[0]}"
 
 
-@pytest.mark.parametrize("suite", SUITES)
-def test_every_task_is_complete_and_consistent(suite):
-    found = tasks(suite)
-    assert len(found) == COUNTS[suite]
+@pytest.mark.parametrize("dataset", DATASETS)
+def test_every_task_is_complete_and_consistent(dataset):
+    found = tasks(dataset)
+    assert len(found) == COUNTS[dataset]
     for task in found:
         slug = task.name
         config = tomllib.loads((task / "task.toml").read_text())
         expected = json.loads((task / "tests/expected.json").read_text())
-        assert config["task"]["name"] == f"agent-testing/{suite}-{slug}", task
-        assert config["metadata"]["suite"] == suite and config["metadata"]["slug"] == slug, task
+        assert config["task"]["name"] == f"agent-testing/{dataset}-{slug}", task
+        assert config["metadata"]["suite"] == dataset and config["metadata"]["slug"] == slug, task
         assert config["verifier"]["environment_mode"] == "separate"
-        assert expected["suite"] == suite and expected["slug"] == slug, task
+        assert expected["suite"] == dataset and expected["slug"] == slug, task
         assert (task / "instruction.md").read_text() == expected["prompt"].rstrip() + "\n", task
         for name in ("Dockerfile", "test.sh", "verify.py", "common/trial.py", "fixture_manifest.json"):
             assert (task / "tests" / name).exists(), task / "tests" / name
@@ -68,11 +68,11 @@ def test_item_ids_are_unique():
     assert len(ids) == len(set(ids))
 
 
-@pytest.mark.parametrize("suite", SUITES)
-def test_datasets_describe_themselves(suite):
-    info = json.loads((DATASETS / suite / "dataset.json").read_text())
-    assert info["name"] == "agent-testing-" + suite and info["description"]
-    for task in tasks(suite):
+@pytest.mark.parametrize("dataset", DATASETS)
+def test_datasets_describe_themselves(dataset):
+    info = json.loads((DATASETS_DIR / dataset / "dataset.json").read_text())
+    assert info["name"] == "agent-testing-" + dataset and info["description"]
+    for task in tasks(dataset):
         metadata = tomllib.loads((task / "task.toml").read_text())["metadata"]
         assert metadata["catalog_revision"] == info["catalog_revision"], task
 
@@ -82,8 +82,8 @@ def test_shared_files_are_identical_in_every_task():
     for shared in ("environment/Dockerfile", "environment/model-proxy", "tests/Dockerfile", "tests/test.sh",
                    "tests/common"):
         assert_identical([t / shared for t in everywhere])
-    for suite in SUITES:
-        found = tasks(suite)
+    for dataset in DATASETS:
+        found = tasks(dataset)
         assert_identical([t / "tests/verify.py" for t in found])
         assert_identical([t / "environment/docker-compose.yaml" for t in found])
     assert_identical([t / "tests/judge_prompt.md" for t in tasks("discovery")])
@@ -149,7 +149,7 @@ def test_usage_gets_the_seeded_langfuse_sidecar_and_no_judge():
 
 
 def test_workspaces_have_no_credentials_or_symlinks():
-    for suite, task in ALL:
+    for dataset, task in ALL:
         for path in (task / "environment/app").rglob("*"):
             assert not path.is_symlink(), path
             assert not path.name.startswith(".env"), path
