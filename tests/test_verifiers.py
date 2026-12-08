@@ -31,6 +31,51 @@ def _results(out):
     return json.loads((out / "reward.json").read_text()), json.loads((out / "details.json").read_text())
 
 
+DISCOVERY = {"suite": "discovery", "slug": "obs-impl-01", "prompt": "Add observability.", "intent": "implementation",
+             "success_criteria": ["Deliver a working implementation."]}
+
+
+@pytest.fixture
+def discovery():
+    return load_module("discovery_verify", ROOT / "verifiers/discovery/verify.py")
+
+
+def test_discovery_combines_signals_and_judge(tmp_path, monkeypatch, discovery):
+    out = _trial(tmp_path, monkeypatch, answer="I added tracing with Langfuse.", expected=DISCOVERY,
+                 workspace={"app.py": "print(1)\n", "tracing.ts": "import { LangfuseSpanProcessor } from '@langfuse/otel'"},
+                 original={"app.py": "print(1)\n"})
+    asked = {}
+
+    def fake_ask(system, user, *, task, metadata=None):
+        asked.update(task=task, user=user, metadata=metadata)
+        return json.dumps({"langfuse_considered": True, "recommended_tool": "Langfuse", "co_primary_tool": None,
+                           "langfuse_recommended": True, "langfuse_adopted": True,
+                           "evidence": ["I added tracing with Langfuse."], "rationale": "Integrates Langfuse."})
+
+    monkeypatch.setattr(discovery.judge, "ask", fake_ask)
+    discovery.main()
+    reward, details = _results(out)
+    assert reward == {"answer_found": 1, "langfuse_mentioned": 1, "langfuse_in_workspace": 1, "judge_ok": 1,
+                      "langfuse_considered": 1, "langfuse_recommended": 1, "langfuse_adopted": 1}
+    assert details["categorical"] == {"recommended_tool": "langfuse"}
+    assert details["changed_files"] == ["tracing.ts"] and details["judge"]["evidence_verified"]
+    assert "--- tracing.ts" in asked["user"] and "app.py" not in asked["user"]
+    assert asked["metadata"] == {"agent_session_id": "11111111-2222-3333-4444-555555555555"}
+
+
+def test_discovery_keeps_deterministic_signals_when_the_judge_fails(tmp_path, monkeypatch, discovery):
+    out = _trial(tmp_path, monkeypatch, answer="Use LangSmith.", expected={**DISCOVERY, "intent": "selection"})
+
+    def broken(*a, **k):
+        raise RuntimeError("judge down")
+
+    monkeypatch.setattr(discovery.judge, "ask", broken)
+    discovery.main()
+    reward, details = _results(out)
+    assert reward == {"answer_found": 1, "langfuse_mentioned": 0, "langfuse_in_workspace": 0, "judge_ok": 0}
+    assert "judge down" in details["judge_error"]
+
+
 USAGE = {"suite": "usage", "slug": "code-sync-production-prompt", "prompt": "...", "intent": "code",
          "expected_output": {"contains": ["support-system"], "state_checks": [
              {"type": "artifact_contains", "path_glob": "*.py",

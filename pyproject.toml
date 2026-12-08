@@ -1,7 +1,7 @@
 [project]
 name = "agent-testing"
 version = "0.2.0"
-description = "Harbor suites that test how coding agents use Langfuse and agent skills."
+description = "Harbor suites that test how coding agents discover and use Langfuse and agent skills."
 requires-python = ">=3.12"
 dependencies = [
     "harbor[modal]==0.26.0",

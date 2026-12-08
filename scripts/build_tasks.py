@@ -14,9 +14,9 @@ One task per catalog item:
       environment/
         Dockerfile          neutral base image; copies the fixture to /app
         app/                copy of fixtures/workspaces/<fixture>
-        docker-compose.yaml model-proxy + langfuse sidecar
+        docker-compose.yaml model-proxy (+ langfuse sidecar for usage and skills)
         model-proxy/        sidecars/model-proxy
-        langfuse-proxy/     sidecars/langfuse-proxy + seed fixture + the item's checks
+        langfuse-proxy/     usage and skills: sidecars/langfuse-proxy + seed fixture + the item's checks
       tests/                verifier image: never enters the agent's container
         Dockerfile, test.sh, verify.py, common/, expected.json, fixture_manifest.json
 
@@ -35,12 +35,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ("skills", "usage")
+SUITES = ("discovery", "usage", "skills")
 # Suites whose tasks get a fresh Langfuse project through the langfuse sidecar,
 # and the fixture it is seeded with ("none": an empty project).
 LANGFUSE_SEED = {"usage": "support-desk-v1", "skills": "none"}
 # Suites whose verifier calls the judge model.
-JUDGED = {"skills"}
+JUDGED = {"discovery", "skills"}
 OUT = ROOT / "build/tasks"
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 FIXTURE_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
@@ -243,8 +243,9 @@ def expected(suite: str, item: dict) -> dict:
         "intent": meta.get("intent"),
         "product_area": meta.get("product_area"),
         "success_criteria": (item.get("expected_output") or {}).get("success_criteria") or [],
-        "expected_output": item.get("expected_output") or {},
     }
+    if suite in LANGFUSE_SEED:
+        out["expected_output"] = item.get("expected_output") or {}
     if meta.get("set"):
         out["set"] = meta["set"]
     return out

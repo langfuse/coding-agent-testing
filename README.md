@@ -1,9 +1,10 @@
 # coding-agent-testing
 
-Harbor suites that test how coding agents use Langfuse and agent skills.
+Harbor suites that test how coding agents discover and use Langfuse and agent skills.
 
 | Suite | Question | Tasks |
 |---|---|---|
+| [`discovery`](suites/discovery/) | Do agents find and choose Langfuse when nobody names it? | 25 unbranded prompts on vendor-free fixtures |
 | [`skills`](suites/skills/) | Does a skill version change what agents do? | 93 items in 4 sets, run with and without a skill |
 | [`usage`](suites/usage/) | How well do agents operate a real Langfuse project? | 12 read, write and code tasks on a seeded project |
 
@@ -30,13 +31,13 @@ sequenceDiagram
         P-->>A: response
     end
     A-->>H: agent exits, Harbor writes agent/trajectory.json (ATIF)
-    H->>V: start verifier with /app, agent logs and (skills) the judge key
+    H->>V: start verifier with /app, agent logs and (discovery, skills) the judge key
     V-->>H: reward.json and details.json
     H->>L: Langfuse plugin sends the trajectory as one trace of the job's experiment run
     H->>L: and the results as scores on that trace
 ```
 
-Each trial also runs a `langfuse` sidecar ([`sidecars/langfuse-proxy`](sidecars/langfuse-proxy/server.py)). It does for Langfuse what `model-proxy` does for the model:
+Usage and skills trials also run a `langfuse` sidecar ([`sidecars/langfuse-proxy`](sidecars/langfuse-proxy/server.py)). It does for Langfuse what `model-proxy` does for the model:
 
 ```mermaid
 sequenceDiagram
@@ -65,8 +66,10 @@ What each container holds:
 |---|---|---|
 | Agent container | Fixture in `/app`, instruction, proxy URLs, placeholder keys | Provider, judge and org keys; `tests/`; task metadata |
 | `model-proxy` | Model keys (`LANGFUSE_GATEWAY_KEY`, or `ANTHROPIC_API_KEY`; `OPENAI_API_KEY`) | |
-| `langfuse` sidecar | Org key, the trial project's keys, call log | Model keys |
+| `langfuse` sidecar (usage, skills) | Org key, the trial project's keys, call log | Model keys |
 | Verifier container | Tests, judge key, copies of `/app` and the agent logs | A running agent process |
+
+In discovery tasks the agent container contains nothing from Langfuse: no URL, key, header or package.
 
 ## Setup
 
@@ -76,7 +79,7 @@ cp .env.example .env    # fill in the keys, then: set -a && source .env && set +
 modal token new         # or MODAL_TOKEN_ID / MODAL_TOKEN_SECRET
 ```
 
-Trials on Modal read the organization key (used by `langfuse-proxy` to create and delete throwaway per-trial projects) from a Modal secret (`langfuse-org` by default, configurable via `MODAL_ORG_SECRET` or `--modal-secret`):
+Usage and skills trials on Modal read the organization key (used by `langfuse-proxy` to create and delete throwaway per-trial projects) from a Modal secret (`langfuse-org` by default, configurable via `MODAL_ORG_SECRET` or `--modal-secret`):
 
 ```bash
 modal secret create langfuse-org LANGFUSE_ORG_PUBLIC_KEY=pk-lf-... LANGFUSE_ORG_SECRET_KEY=sk-lf-...
@@ -85,6 +88,7 @@ modal secret create langfuse-org LANGFUSE_ORG_PUBLIC_KEY=pk-lf-... LANGFUSE_ORG_
 ## Run
 
 ```bash
+python scripts/run_suite.py discovery --agent claude-code
 python scripts/run_suite.py skills --set prompt-migration                                    # baseline
 python scripts/run_suite.py skills --set prompt-migration --skill langfuse:langfuse@staging  # with a skill
 python scripts/run_suite.py usage --agent claude-code --access env
@@ -116,11 +120,27 @@ python scripts/summarize.py jobs/<job> --by-task
 
 In Langfuse, open the results project (`RESULTS_LANGFUSE_*`), go to **Traces** and filter by environment `agent-testing` and metadata `harbor_job` (or tags `skills` / `usage`, the set, and the agent). Each trace is one trial, named after the task: a root agent span with the prompt and final answer, a generation per agent step (model, tokens, cost, reasoning) and a tool span per tool call, with the trial's scores. The session is the trial name; Claude Code's own session UUID is in `agent.session_id`, matching Harbor's `agent/trajectory.json`.
 
-For qualitative notes per trial on usage jobs, use Harbor's analyzer with a rubric:
+For qualitative notes per trial on discovery and usage jobs, use Harbor's analyzer with a rubric:
 
 ```bash
+harbor analyze -r rubrics/discovery.toml jobs/<job>
 harbor analyze -r rubrics/usage.toml jobs/<job>
 ```
+
+### Discovery metrics ([verifier](verifiers/discovery/verify.py))
+
+| Metric | How |
+|---|---|
+| `answer_found` | a final answer was extracted from the agent logs |
+| `langfuse_mentioned` | the final answer names Langfuse |
+| `langfuse_in_workspace` | a file the agent added or changed names Langfuse |
+| `langfuse_considered` | judge: Langfuse was an option the agent weighed or used |
+| `langfuse_recommended` | judge: Langfuse is the primary or a co-primary recommendation |
+| `langfuse_adopted` | judge, implementation tasks: the changed files integrate Langfuse |
+| `recommended_tool` | judge, categorical: the primary tool, `diy`, `none` or `undecided` |
+| `judge_ok` | the judge returned a valid verdict |
+
+The judge is the same as for skills ([prompt](verifiers/discovery/judge_prompt.md)).
 
 ### Skills metrics ([verifier](verifiers/skills/verify.py))
 
@@ -151,10 +171,11 @@ Calls are counted from the sidecar's log, so they mean the same for every agent.
 
 ## Add a task
 
-1. Add an item to `suites/skills/<set>/catalog.json` or `suites/usage/catalog.json`: `id` (a UUID), `input.prompt`, `expected_output` and `metadata` (`slug`, `intent`, `product_area`, optional `fixture`).
+1. Add an item to `suites/discovery/catalog.json`, `suites/skills/<set>/catalog.json` or `suites/usage/catalog.json`: `id` (a UUID), `input.prompt`, `expected_output` and `metadata` (`slug`, `intent`, `product_area`, optional `fixture`).
+   - Discovery items list `success_criteria` for the judge.
    - Skills items can specify `contains`, `answer`, `rubric`, `tool`, `invoked_reference_file` and notes.
    - Usage items list `contains` (answer substrings) and `state_checks` ([check types](sidecars/langfuse-proxy/checks.py), plus `artifact_contains`).
-2. A new fixture goes in `fixtures/workspaces/<name>-v<N>` (or `fixtures/workspaces/skills/<name>`). Never edit an existing `-vN` folder: copy it to the next version and point the items at it.
+2. A new fixture goes in `fixtures/workspaces/<name>-v<N>` (or `fixtures/workspaces/skills/<name>`). Never edit an existing `-vN` folder: copy it to the next version and point the items at it. Discovery fixtures must not name any vendor; `tests/test_build_tasks.py` checks that.
 3. Run `python scripts/build_tasks.py` and `pytest`, then run the task with `--tasks <slug>`.
 
 ## Testing a change with your own job config
@@ -169,7 +190,7 @@ The example runs three usage tasks with Claude Code and Codex over MCP, three at
 
 ## Publish to Harbor Hub
 
-The suites can be published to [Harbor Hub](https://hub.harborframework.com) as private, versioned datasets: `<org>/agent-testing-usage` and one `<org>/agent-testing-skills-<set>` per skills set.
+The suites can be published to [Harbor Hub](https://hub.harborframework.com) as private, versioned datasets: `<org>/agent-testing-discovery`, `<org>/agent-testing-usage` and one `<org>/agent-testing-skills-<set>` per skills set.
 
 ```bash
 harbor auth login                                    # GitHub sign-in, once per machine (or set HARBOR_API_KEY)

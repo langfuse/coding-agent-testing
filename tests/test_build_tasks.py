@@ -6,6 +6,11 @@ import build_tasks
 import pytest
 from conftest import ROOT
 
+VENDORS = re.compile(
+    r"\b(langfuse|langsmith|braintrust|promptfoo|ragas|deepeval|helicone|phoenix|inspect[ -]ai|pydantic[ -]evals)\b",
+    re.IGNORECASE,
+)
+
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
@@ -39,6 +44,26 @@ def test_trial_names_stay_unique_across_skill_sets():
         for i in build_tasks.load_catalog("skills", s)["items"]
     ]
     assert len(slugs) == len(set(slugs)) == 93
+
+
+def test_discovery_containers_are_vendor_neutral(built):
+    for task in (built / "discovery").iterdir():
+        assert not VENDORS.search((task / "environment/Dockerfile").read_text())
+        assert not VENDORS.search((task / "instruction.md").read_text())
+        for path in (task / "environment/app").rglob("*"):
+            if path.is_file():
+                assert not VENDORS.search(path.read_text(errors="ignore")), path
+
+
+def test_discovery_gets_the_judge_and_no_langfuse_sidecar(built):
+    task = built / "discovery/gen-sel-01"
+    cfg = tomllib.loads((task / "task.toml").read_text())
+    assert cfg["verifier"]["env"]["JUDGE_API_KEY"] == "${JUDGE_API_KEY}"
+    assert "collect" not in cfg["verifier"]
+    assert "langfuse:" not in (task / "environment/docker-compose.yaml").read_text()
+    assert not (task / "environment/langfuse-proxy").exists()
+    expected = json.loads((task / "tests/expected.json").read_text())
+    assert expected["success_criteria"] and "expected_output" not in expected
 
 
 def test_fixtures_have_no_credentials_or_symlinks():

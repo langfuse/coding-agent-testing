@@ -7,6 +7,7 @@
 
 One Harbor dataset per suite, and one per skills set:
 
+    <org>/agent-testing-discovery
     <org>/agent-testing-usage
     <org>/agent-testing-skills-<set>
 

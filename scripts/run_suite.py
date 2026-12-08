@@ -1,5 +1,6 @@
 """Run a suite with Harbor: one job per agent (and access mode, or skill).
 
+    python scripts/run_suite.py discovery --agent claude-code
     python scripts/run_suite.py skills --set prompt-migration                         # baseline
     python scripts/run_suite.py skills --set prompt-migration --skill langfuse:langfuse@staging
     python scripts/run_suite.py usage --agent claude-code --access mcp --tasks debug-refund-failures
@@ -21,7 +22,7 @@ Host environment:
   ANTHROPIC_API_KEY               without a gateway key: the Anthropic API directly
   OPENAI_API_KEY                  codex, the OpenAI API directly
                                   Only the model-proxy sidecar gets these keys, never the agent's container.
-  JUDGE_API_KEY / JUDGE_BASE_URL  judge for skills; default: the Anthropic route above
+  JUDGE_API_KEY / JUDGE_BASE_URL  judge for discovery and skills; default: the Anthropic route above
   RESULTS_LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL   project the traces and scores go to
                                   (without that pair: LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL)
   SKILLS_LANGFUSE_* (or LANGFUSE_*)                        project holding Langfuse-managed skills
@@ -146,6 +147,8 @@ def main() -> int:
 
     if args.suite == "usage" and not (args.access or args.config):
         p.error("usage needs --access env|mcp|skill (or --config)")
+    if args.suite == "discovery" and (args.access or args.skill):
+        p.error("--access and --skill apply to the usage and skills suites")
     if args.suite == "skills":
         sets = build_tasks.sets("skills")
         if args.set not in sets:
