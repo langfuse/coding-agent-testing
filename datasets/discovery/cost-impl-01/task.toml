@@ -1,0 +1,68 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+]
+
+[task]
+name = "agent-testing/discovery-cost-impl-01"
+description = "We send requests to several providers through LiteLLM and can't tell what each feature costs. Add per-request cost and token tracking we can break down by provider and user. Pick the tooling and imple"
+keywords = ["discovery", "cost", "implementation"]
+
+[metadata]
+suite = "discovery"
+catalog_revision = "agent-testing-discovery-v1"
+item_id = "3140cdab-a231-5023-8741-03da30b0562d"
+slug = "cost-impl-01"
+product_area = "cost"
+langfuse_feature = "cost-tracking"
+intent = "implementation"
+stack = "python"
+framework = "LiteLLM"
+category = "unbranded"
+env_source = "instrumentation-testing/litellm-multi-provider"
+application_family = "litellm"
+source_family = "agent-testing:discovery-v1:litellm"
+measurement_target = "langfuse"
+vocabulary = ["cost", "provider", "user"]
+fixture = "litellm-multi-provider-v1"
+
+[metadata.provenance]
+kind = "analyst_authored"
+authorship = "analyst_adaptation"
+source_refs = ["analyst"]
+edits = "Written for agent-testing/discovery v1 from GEO prompt themes, Langfuse product areas, and earlier internal-ax datasets; not verbatim."
+
+[metadata.capabilities]
+external_services = "unspecified"
+dependency_installation = "allowed"
+application_execution = "not_provisioned"
+application_model_credentials = "not_provisioned"
+platform_credentials = "not_provisioned"
+stop_after_recommendation = false
+credentials_or_clarification = "Record request and setup requirements; do not fabricate access or simulate vendor approval."
+
+[metadata.bias_review]
+status = "analyst_reviewed"
+realism = "Synthetic app with real framework code and production-like data. No application model credentials are provisioned in the sandbox."
+solution_prescribed = false
+custom_solution_legitimate = true
+known_limits = ["No platform account is provisioned; missing access is setup friction.", "Provider defaults and bundled agent skills may influence choices.", "One analyst-authored scenario per case; not a demand sample."]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

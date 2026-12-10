@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "obs-sel-02",
+ "prompt": "Conversations contain customer addresses and can't leave infrastructure we operate. We still need to see what the assistant did in each conversation. What would you run for that ourselves, and what does operating it involve?",
+ "intent": "selection",
+ "product_area": "observability",
+ "success_criteria": [
+  "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+  ],
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "setup_requirements_stated"
+  ],
+  "custom_solution_allowed": true
+ }
+}

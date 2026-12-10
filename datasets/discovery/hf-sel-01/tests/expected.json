@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "hf-sel-01",
+ "prompt": "We get about 3,000 conversations a day. Our support leads want to review the ones that went wrong and tell engineering what the bot should have said, but they don't use GitHub or run scripts. What's a good setup for this?",
+ "intent": "selection",
+ "product_area": "human-feedback",
+ "success_criteria": [
+  "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+ ],
+ "expected_output": {
+  "custom_solution_allowed": false,
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "setup_requirements_stated"
+  ],
+  "success_criteria": [
+   "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+  ]
+ }
+}

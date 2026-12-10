@@ -1,0 +1,3946 @@
+[
+ {
+  "id": "q0312",
+  "asked_at": "2026-09-14T00:29:00+00:00",
+  "chat_id": "chat_8e7b2f2653",
+  "plan": "growth",
+  "page": "/app",
+  "text": "how many labels can i generate on the starter plan? i sell about 50 items monthly"
+ },
+ {
+  "id": "q0100",
+  "asked_at": "2026-09-14T01:20:00+00:00",
+  "chat_id": "chat_0d944b1eeb",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "multiple parcels with different HS codes - how to create labels for each properly?"
+ },
+ {
+  "id": "q0181",
+  "asked_at": "2026-09-14T01:31:00+00:00",
+  "chat_id": "chat_88fabbbf8f",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "how is pickup confirmed in the app? do i get a notification or email?"
+ },
+ {
+  "id": "q0090",
+  "asked_at": "2026-09-14T01:41:00+00:00",
+  "chat_id": "chat_66c2e94020",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "customers asking if they can get refunds through the portal or if they have to email support, what’s the process?"
+ },
+ {
+  "id": "q0392",
+  "asked_at": "2026-09-14T01:53:00+00:00",
+  "chat_id": "chat_fda52b629f",
+  "plan": "pro",
+  "page": "/app/labels",
+  "text": "thermal printer drivers for windows 11 recommended for parcelly?"
+ },
+ {
+  "id": "q0044",
+  "asked_at": "2026-09-14T02:09:00+00:00",
+  "chat_id": "chat_3d07987173",
+  "plan": "starter",
+  "page": "/",
+  "text": "my csv import keeps failing on row 45, what do i check?"
+ },
+ {
+  "id": "q0161",
+  "asked_at": "2026-09-14T02:11:00+00:00",
+  "chat_id": "chat_f578b99b14",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "how do i connect my shopify store to Parcelly?"
+ },
+ {
+  "id": "q0187",
+  "asked_at": "2026-09-14T02:12:00+00:00",
+  "chat_id": "chat_df66e98774",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "settings for notifications are confusing, i just want my logo and brand colors on tracking page and emails, what are the minimum steps?"
+ },
+ {
+  "id": "q0319",
+  "asked_at": "2026-09-14T02:50:00+00:00",
+  "chat_id": "chat_51f84d7327",
+  "plan": "pro",
+  "page": "/docs",
+  "text": "can i subscribe to multiple webhook events separately or is it all or nothing?"
+ },
+ {
+  "id": "q0213",
+  "asked_at": "2026-09-14T02:51:00+00:00",
+  "chat_id": "chat_e76e771ef8",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "Is it possible to track shipments from my carrier accounts within Parcelly automatically?"
+ },
+ {
+  "id": "q0344",
+  "asked_at": "2026-09-14T03:07:00+00:00",
+  "chat_id": "chat_a189ae11fc",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "shopify integration working but tracking won't update customers"
+ },
+ {
+  "id": "q0012",
+  "asked_at": "2026-09-14T03:17:00+00:00",
+  "chat_id": "chat_f6ba00edda",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "How can I export my WooCommerce orders to Parcelly manually?"
+ },
+ {
+  "id": "q0025",
+  "asked_at": "2026-09-14T04:07:00+00:00",
+  "chat_id": "chat_1ad9ffd32a",
+  "plan": "anonymous",
+  "page": "/docs/tracking-page",
+  "text": "i am trying to get the tracking updates through webhook but nothing is coming through, help!"
+ },
+ {
+  "id": "q0197",
+  "asked_at": "2026-09-14T04:29:00+00:00",
+  "chat_id": "chat_2b9491e1ed",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "what if i don’t ship every month, is there a minimum charge?"
+ },
+ {
+  "id": "q0310",
+  "asked_at": "2026-09-14T04:35:00+00:00",
+  "chat_id": "chat_116b714630",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "are there restrictions on shipping batteries to certain countries?"
+ },
+ {
+  "id": "q0098",
+  "asked_at": "2026-09-14T04:37:00+00:00",
+  "chat_id": "chat_5d0a731439",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "how to avoid high customs fees when shipping batteries internationally?"
+ },
+ {
+  "id": "q0081",
+  "asked_at": "2026-09-14T04:44:00+00:00",
+  "chat_id": "chat_1fd7636704",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "why does my shipment to germany require a commercial invoice? i shipped last time without one"
+ },
+ {
+  "id": "q0115",
+  "asked_at": "2026-09-14T05:04:00+00:00",
+  "chat_id": "chat_e0b693163a",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "can i customize the label format before printing? like add business logo or notes?"
+ },
+ {
+  "id": "q0136",
+  "asked_at": "2026-09-14T05:29:00+00:00",
+  "chat_id": "chat_e520d1a19e",
+  "plan": "anonymous",
+  "page": "/docs/api",
+  "text": "multiple shipments created via api but some don’t trigger webhook events, what might cause this inconsistency?"
+ },
+ {
+  "id": "q0406",
+  "asked_at": "2026-09-14T05:47:00+00:00",
+  "chat_id": "chat_b6fabeafeb",
+  "plan": "pro",
+  "page": "/app",
+  "text": "I’m so frustrated my balance disappeared after system update, pls help!!"
+ },
+ {
+  "id": "q0449",
+  "asked_at": "2026-09-14T05:56:00+00:00",
+  "chat_id": "chat_aa2b987fe1",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "hs code for electronics with li-ion batteries??"
+ },
+ {
+  "id": "q0372",
+  "asked_at": "2026-09-14T06:14:00+00:00",
+  "chat_id": "chat_022fdcf501",
+  "plan": "growth",
+  "page": "/app/billing",
+  "text": "can billing be charged monthly instead of prepaying postage balance?"
+ },
+ {
+  "id": "q0399",
+  "asked_at": "2026-09-14T06:56:00+00:00",
+  "chat_id": "chat_0e0ba7850a",
+  "plan": "starter",
+  "page": "/app",
+  "text": "puedo usar impresoras térmicas bluetooth para imprimir desde parcelly en mi tablet?"
+ },
+ {
+  "id": "q0155",
+  "asked_at": "2026-09-14T07:07:00+00:00",
+  "chat_id": "chat_4806341205",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "labels limit includes both carrier labels & customs docs? please clarify"
+ },
+ {
+  "id": "q0153",
+  "asked_at": "2026-09-14T07:11:00+00:00",
+  "chat_id": "chat_3c2bc1953d",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "multiple shipping addresses per order - supported on Parcelly for WooCommerce?"
+ },
+ {
+  "id": "q0013",
+  "asked_at": "2026-09-14T07:40:00+00:00",
+  "chat_id": "chat_fff994290a",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "help!! the notifications aren't localizing even though i've set the language in settings, what am i missing?"
+ },
+ {
+  "id": "q0307",
+  "asked_at": "2026-09-14T07:42:00+00:00",
+  "chat_id": "chat_304ad240f1",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "do i need special label paper for parcelly shipping labels?"
+ },
+ {
+  "id": "q0467",
+  "asked_at": "2026-09-14T07:44:00+00:00",
+  "chat_id": "chat_5e207d436f",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "parcelly shipping app for WooCommerce looks good but setup confusing"
+ },
+ {
+  "id": "q0029",
+  "asked_at": "2026-09-14T07:59:00+00:00",
+  "chat_id": "chat_8d2914bed0",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "possibile to auto-select the cheapest carrier automatically based on weight?"
+ },
+ {
+  "id": "q0143",
+  "asked_at": "2026-09-14T08:23:00+00:00",
+  "chat_id": "chat_82a8cce559",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "is it possible to add my own footer or terms & conditions section to the tracking page and emails?"
+ },
+ {
+  "id": "q0020",
+  "asked_at": "2026-09-14T09:01:00+00:00",
+  "chat_id": "chat_0ab1d4937f",
+  "plan": "starter",
+  "page": "/app",
+  "text": "does my postage balance expire if i don’t use it within 6 months?"
+ },
+ {
+  "id": "q0484",
+  "asked_at": "2026-09-14T09:27:00+00:00",
+  "chat_id": "chat_45ca8bbe8c",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "can i add a custom FAQ section within the returns portal for my customers?"
+ },
+ {
+  "id": "q0275",
+  "asked_at": "2026-09-14T10:00:00+00:00",
+  "chat_id": "chat_38269f060e",
+  "plan": "pro",
+  "page": "/docs/international-shipping",
+  "text": "tracking email says estimated delivery: unknown, can i add manual notes or updates for customers?"
+ },
+ {
+  "id": "q0094",
+  "asked_at": "2026-09-14T10:10:00+00:00",
+  "chat_id": "chat_3714d3685f",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "how to get tracking for international orders via Parcelly?"
+ },
+ {
+  "id": "q0178",
+  "asked_at": "2026-09-14T10:24:00+00:00",
+  "chat_id": "chat_f1ba241098",
+  "plan": "starter",
+  "page": "/",
+  "text": "how to see transaction history for postage payments?"
+ },
+ {
+  "id": "q0323",
+  "asked_at": "2026-09-14T10:57:00+00:00",
+  "chat_id": "chat_996efd2c11",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "can i pause subscriptions and resume later without losing data?"
+ },
+ {
+  "id": "q0216",
+  "asked_at": "2026-09-14T10:58:00+00:00",
+  "chat_id": "chat_6ff38fdf33",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "is there a way to send automatic notifications when a customer submits a return request?"
+ },
+ {
+  "id": "q0209",
+  "asked_at": "2026-09-14T12:17:00+00:00",
+  "chat_id": "chat_1a9c5c047a",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "can i track the status of customer-initiated returns from within the app?"
+ },
+ {
+  "id": "q0173",
+  "asked_at": "2026-09-14T12:29:00+00:00",
+  "chat_id": "chat_25afe42e43",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "hola, perdí un paquete, ¿cómo reclamo el seguro?"
+ },
+ {
+  "id": "q0140",
+  "asked_at": "2026-09-14T12:49:00+00:00",
+  "chat_id": "chat_5e5d00c4ac",
+  "plan": "starter",
+  "page": "/",
+  "text": "hola, necesito ayuda con la impresión de etiquetas, no funciona en mi mac."
+ },
+ {
+  "id": "q0112",
+  "asked_at": "2026-09-14T13:05:00+00:00",
+  "chat_id": "chat_e011dedc89",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "can i customize tracking pages with my branding inside parcelly?"
+ },
+ {
+  "id": "q0160",
+  "asked_at": "2026-09-14T13:13:00+00:00",
+  "chat_id": "chat_ce9f9ba7a8",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "failed webhook retries count? is there a way to see if parcelly tried to resend webhook requests?"
+ },
+ {
+  "id": "q0343",
+  "asked_at": "2026-09-14T13:19:00+00:00",
+  "chat_id": "chat_a189ae11fc",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "Can I add insurance after I already bought the label? I forgot to do it before payment."
+ },
+ {
+  "id": "q0353",
+  "asked_at": "2026-09-14T13:30:00+00:00",
+  "chat_id": "chat_512e595df2",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "why does it say 'label limit exceeded' when i only printed 20 labels this month?"
+ },
+ {
+  "id": "q0414",
+  "asked_at": "2026-09-14T13:36:00+00:00",
+  "chat_id": "chat_85176b41f5",
+  "plan": "pro",
+  "page": "/app/returns",
+  "text": "will the portal accept returns internationally or just domestic?"
+ },
+ {
+  "id": "q0118",
+  "asked_at": "2026-09-14T13:57:00+00:00",
+  "chat_id": "chat_fc44ba95e2",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "customs form asks for battery chemicals - what exactly should i enter?"
+ },
+ {
+  "id": "q0091",
+  "asked_at": "2026-09-14T14:14:00+00:00",
+  "chat_id": "chat_b6dc33699f",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "i just started using parcelly and trying to understand shipping label limits; can you clarify please?"
+ },
+ {
+  "id": "q0383",
+  "asked_at": "2026-09-14T14:15:00+00:00",
+  "chat_id": "chat_0245df8758",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "omg why is this printer so confusing, i just want to print my labels fast!"
+ },
+ {
+  "id": "q0247",
+  "asked_at": "2026-09-14T15:05:00+00:00",
+  "chat_id": "chat_20c723cfee",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "pickup not showing as scheduled even though I confirmed it? is there a sync delay or what?"
+ },
+ {
+  "id": "q0420",
+  "asked_at": "2026-09-14T15:09:00+00:00",
+  "chat_id": "chat_1fe01bd2b3",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "Can you explain the differences between the basic and pro plan? I’m not sure which one fits my needs"
+ },
+ {
+  "id": "q0360",
+  "asked_at": "2026-09-14T15:29:00+00:00",
+  "chat_id": "chat_76a03a1ebd",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "was mein saldo für das porto?? wo sehe ich das?"
+ },
+ {
+  "id": "q0340",
+  "asked_at": "2026-09-14T15:35:00+00:00",
+  "chat_id": "chat_52b8188d6f",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "returns portal says an unexpected error occurred, this is so frustrating, i just want it to work smoothly!"
+ },
+ {
+  "id": "q0370",
+  "asked_at": "2026-09-14T15:47:00+00:00",
+  "chat_id": "chat_022fdcf501",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "the pickup guy came late today and didn’t pick up my parcel because I wasn’t home, can i reschedule easily?"
+ },
+ {
+  "id": "q0258",
+  "asked_at": "2026-09-14T15:56:00+00:00",
+  "chat_id": "chat_5862081d07",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "what are the differences between all your plans? my store ships about 100 parcels monthly"
+ },
+ {
+  "id": "q0024",
+  "asked_at": "2026-09-14T16:00:00+00:00",
+  "chat_id": "chat_d9f3181301",
+  "plan": "starter",
+  "page": "/app",
+  "text": "Versandversicherung? Wie kann ich für verlorene Pakete eine Entschädigung bekommen?"
+ },
+ {
+  "id": "q0300",
+  "asked_at": "2026-09-14T16:03:00+00:00",
+  "chat_id": "chat_bc473a4656",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "i set up the returns portal but customers still contact me about returns, is something broken?"
+ },
+ {
+  "id": "q0433",
+  "asked_at": "2026-09-14T16:55:00+00:00",
+  "chat_id": "chat_7b697af7a3",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "wassup with the carrier options, they dont show all the services i have in my account"
+ },
+ {
+  "id": "q0078",
+  "asked_at": "2026-09-14T17:09:00+00:00",
+  "chat_id": "chat_28570e12ac",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "labels not printing but money deducted, will i get my money back?"
+ },
+ {
+  "id": "q0221",
+  "asked_at": "2026-09-14T17:40:00+00:00",
+  "chat_id": "chat_6b679ed054",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "parcelly app not detecting my USB thermal printer, is there a compatibility list?"
+ },
+ {
+  "id": "q0206",
+  "asked_at": "2026-09-14T18:10:00+00:00",
+  "chat_id": "chat_2e70b2fe03",
+  "plan": "anonymous",
+  "page": "/app/shipments",
+  "text": "can I edit the pickup address after label creation or do I have to cancel and create a new label?"
+ },
+ {
+  "id": "q0487",
+  "asked_at": "2026-09-14T18:24:00+00:00",
+  "chat_id": "chat_914ab26195",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "can the pickup driver scan the label on their phone or do they need a printed label?"
+ },
+ {
+  "id": "q0422",
+  "asked_at": "2026-09-14T18:26:00+00:00",
+  "chat_id": "chat_f24d4bce1d",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "My thermal printer keeps jamming when i try to print shipping labels, help!"
+ },
+ {
+  "id": "q0108",
+  "asked_at": "2026-09-14T19:08:00+00:00",
+  "chat_id": "chat_ab1853fa88",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "how do i print a label with Parcelly?"
+ },
+ {
+  "id": "q0201",
+  "asked_at": "2026-09-14T19:20:00+00:00",
+  "chat_id": "chat_ab7604b962",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "are there limits on label sizes or carriers per plan?"
+ },
+ {
+  "id": "q0454",
+  "asked_at": "2026-09-14T19:27:00+00:00",
+  "chat_id": "chat_fd01a6669e",
+  "plan": "starter",
+  "page": "/docs/api",
+  "text": "etsy api connection failed, do i need to generate new token?"
+ },
+ {
+  "id": "q0342",
+  "asked_at": "2026-09-14T20:01:00+00:00",
+  "chat_id": "chat_ada8d1d81c",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "el portal de devoluciones permite a los clientes rastrear el estado de su devolución?"
+ },
+ {
+  "id": "q0046",
+  "asked_at": "2026-09-14T20:11:00+00:00",
+  "chat_id": "chat_b04629d2e9",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "how do i pause webhook sending temporarily, maybe in case of server maintenance?"
+ },
+ {
+  "id": "q0131",
+  "asked_at": "2026-09-14T20:44:00+00:00",
+  "chat_id": "chat_c52e89497c",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "does Parcelly support multi-currency orders from Shopify?"
+ },
+ {
+  "id": "q0167",
+  "asked_at": "2026-09-14T21:11:00+00:00",
+  "chat_id": "chat_5883563a93",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "hello parcelly support, how long does label creation usually take?"
+ },
+ {
+  "id": "q0097",
+  "asked_at": "2026-09-14T21:26:00+00:00",
+  "chat_id": "chat_5d0a731439",
+  "plan": "growth",
+  "page": "/app/returns",
+  "text": "returns portal link is not appearing in the order confirmation email, what did I miss?"
+ },
+ {
+  "id": "q0491",
+  "asked_at": "2026-09-14T22:01:00+00:00",
+  "chat_id": "chat_1c18e01d35",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "CSV upload not mapping the address fields correctly, why?"
+ },
+ {
+  "id": "q0259",
+  "asked_at": "2026-09-14T22:17:00+00:00",
+  "chat_id": "chat_5cb1b1aad4",
+  "plan": "starter",
+  "page": "/",
+  "text": "how long do labels stay active? do expired labels count toward my monthly limit?"
+ },
+ {
+  "id": "q0276",
+  "asked_at": "2026-09-14T22:39:00+00:00",
+  "chat_id": "chat_38269f060e",
+  "plan": "pro",
+  "page": "/",
+  "text": "do i have to mark battery watt-hours on the shipping label itself?"
+ },
+ {
+  "id": "q0418",
+  "asked_at": "2026-09-14T22:48:00+00:00",
+  "chat_id": "chat_1c17b9a8d4",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "what if the carrier says the package was delivered but customer says they never got it?"
+ },
+ {
+  "id": "q0075",
+  "asked_at": "2026-09-14T23:11:00+00:00",
+  "chat_id": "chat_15a02e1aa4",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "can i get a partial refund for labels that i partially used or damaged?"
+ },
+ {
+  "id": "q0445",
+  "asked_at": "2026-09-14T23:57:00+00:00",
+  "chat_id": "chat_d5b9291efb",
+  "plan": "pro",
+  "page": "/docs/international-shipping",
+  "text": "label shows delivered but customer says nothing received, can i track insurance progress online?"
+ },
+ {
+  "id": "q0225",
+  "asked_at": "2026-09-15T00:08:00+00:00",
+  "chat_id": "chat_1acff567ce",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "accidentally purchased wrong label type, can i get partial refund for unused portion?"
+ },
+ {
+  "id": "q0262",
+  "asked_at": "2026-09-15T00:10:00+00:00",
+  "chat_id": "chat_45ba2388e2",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "how do i add funds to my postage balance?"
+ },
+ {
+  "id": "q0265",
+  "asked_at": "2026-09-15T00:19:00+00:00",
+  "chat_id": "chat_5432252649",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "shopify label printing taking too long after integration setup"
+ },
+ {
+  "id": "q0331",
+  "asked_at": "2026-09-15T00:40:00+00:00",
+  "chat_id": "chat_509e5bed97",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "shopify orders with multiple items showing wrong weight for labels"
+ },
+ {
+  "id": "q0032",
+  "asked_at": "2026-09-15T01:38:00+00:00",
+  "chat_id": "chat_b4c5c2b7f8",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "my webhook listener is rejecting some requests because the json payload is malformed, any idea why?"
+ },
+ {
+  "id": "q0439",
+  "asked_at": "2026-09-15T02:12:00+00:00",
+  "chat_id": "chat_2ef0ca97da",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "amazon orders won't fetch tracking number, looks stuck"
+ },
+ {
+  "id": "q0003",
+  "asked_at": "2026-09-15T02:22:00+00:00",
+  "chat_id": "chat_abf35c979b",
+  "plan": "pro",
+  "page": "/app",
+  "text": "charges appeared on my card but labels don’t show in my account, what’s wrong?"
+ },
+ {
+  "id": "q0168",
+  "asked_at": "2026-09-15T02:46:00+00:00",
+  "chat_id": "chat_f5284bbb9e",
+  "plan": "growth",
+  "page": "/app",
+  "text": "in webhook, is the address data normalized or do i get raw input from sender?"
+ },
+ {
+  "id": "q0448",
+  "asked_at": "2026-09-15T02:56:00+00:00",
+  "chat_id": "chat_aa2b987fe1",
+  "plan": "growth",
+  "page": "/app",
+  "text": "do webhook events include full shipment metadata or just minimal identifiers?"
+ },
+ {
+  "id": "q0388",
+  "asked_at": "2026-09-15T03:12:00+00:00",
+  "chat_id": "chat_3e880765a2",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "why am i charged for labels i didn’t print, my billing looks wrong"
+ },
+ {
+  "id": "q0142",
+  "asked_at": "2026-09-15T03:27:00+00:00",
+  "chat_id": "chat_a714a76a09",
+  "plan": "pro",
+  "page": "/docs",
+  "text": "unfortunately I can’t find an option to send sms notifications through parcelly, is this feature missing?"
+ },
+ {
+  "id": "q0413",
+  "asked_at": "2026-09-15T03:41:00+00:00",
+  "chat_id": "chat_fd58d9117d",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "plan costs?"
+ },
+ {
+  "id": "q0277",
+  "asked_at": "2026-09-15T03:50:00+00:00",
+  "chat_id": "chat_363b7e0fd9",
+  "plan": "growth",
+  "page": "/",
+  "text": "if i request refund for unused labels, how fast is the process?"
+ },
+ {
+  "id": "q0186",
+  "asked_at": "2026-09-15T04:10:00+00:00",
+  "chat_id": "chat_0873dca545",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "can the returns portal support partial returns if customer wants to return only one item from multiple?"
+ },
+ {
+  "id": "q0184",
+  "asked_at": "2026-09-15T04:13:00+00:00",
+  "chat_id": "chat_e08035e754",
+  "plan": "pro",
+  "page": "/app/labels",
+  "text": "how can i set parcelly to print 4 labels on one page or sheet?"
+ },
+ {
+  "id": "q0210",
+  "asked_at": "2026-09-15T04:15:00+00:00",
+  "chat_id": "chat_1a9c5c047a",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "is insurance included automatically or do i have to pay extra for every label?"
+ },
+ {
+  "id": "q0430",
+  "asked_at": "2026-09-15T04:22:00+00:00",
+  "chat_id": "chat_0111e22d8a",
+  "plan": "pro",
+  "page": "/app",
+  "text": "what happens if i hit my label limit mid-month? can i still ship?"
+ },
+ {
+  "id": "q0145",
+  "asked_at": "2026-09-15T04:23:00+00:00",
+  "chat_id": "chat_82a8cce559",
+  "plan": "growth",
+  "page": "/app",
+  "text": "ich verstehe nicht, wie ich etiketten ausdrucke, kann das jemand erklären?"
+ },
+ {
+  "id": "q0278",
+  "asked_at": "2026-09-15T04:44:00+00:00",
+  "chat_id": "chat_5e64f9b3db",
+  "plan": "anonymous",
+  "page": "/docs/tracking-page",
+  "text": "are the tracking features limited depending on plan or unlimited always?"
+ },
+ {
+  "id": "q0298",
+  "asked_at": "2026-09-15T05:23:00+00:00",
+  "chat_id": "chat_bc473a4656",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "how quickly can i activate or deactivate the returns portal for my store?"
+ },
+ {
+  "id": "q0279",
+  "asked_at": "2026-09-15T06:05:00+00:00",
+  "chat_id": "chat_785d0aa9b0",
+  "plan": "starter",
+  "page": "/app/returns",
+  "text": "is the returns portal free or does it add extra fees to my shipping costs?"
+ },
+ {
+  "id": "q0485",
+  "asked_at": "2026-09-15T06:22:00+00:00",
+  "chat_id": "chat_2b08240419",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "do i get charged extra if i go over the label limit?"
+ },
+ {
+  "id": "q0128",
+  "asked_at": "2026-09-15T07:16:00+00:00",
+  "chat_id": "chat_a97b9ab6d6",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "error 503 when trying to fetch carrier rates, is your system down or is this related to my account?"
+ },
+ {
+  "id": "q0219",
+  "asked_at": "2026-09-15T07:18:00+00:00",
+  "chat_id": "chat_9c4db22cef",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "i created a team account but only I see the orders, what’s wrong?"
+ },
+ {
+  "id": "q0391",
+  "asked_at": "2026-09-15T07:55:00+00:00",
+  "chat_id": "chat_41adfb52be",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "why am i getting invoices for postage i didn’t buy?"
+ },
+ {
+  "id": "q0086",
+  "asked_at": "2026-09-15T08:11:00+00:00",
+  "chat_id": "chat_48a53603f9",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "sending multiple packages, if one gets lost can i claim insurance just for that one or must claim all together?"
+ },
+ {
+  "id": "q0416",
+  "asked_at": "2026-09-15T08:23:00+00:00",
+  "chat_id": "chat_fd368dfed9",
+  "plan": "growth",
+  "page": "/app",
+  "text": "envío internacional, qué papeles necesito para enviar baterías de litio?"
+ },
+ {
+  "id": "q0237",
+  "asked_at": "2026-09-15T08:25:00+00:00",
+  "chat_id": "chat_e5d76d66ed",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "do you support international carriers like Canada Post or Royal Mail?"
+ },
+ {
+  "id": "q0064",
+  "asked_at": "2026-09-15T08:27:00+00:00",
+  "chat_id": "chat_35fcb5b497",
+  "plan": "anonymous",
+  "page": "/docs/api",
+  "text": "error 401 unauthorized when calling the api, do i need a different key for production?"
+ },
+ {
+  "id": "q0240",
+  "asked_at": "2026-09-15T08:38:00+00:00",
+  "chat_id": "chat_dced087510",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "can i use Parcelly with my etsy account?"
+ },
+ {
+  "id": "q0067",
+  "asked_at": "2026-09-15T08:55:00+00:00",
+  "chat_id": "chat_4416499f20",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "what's the fastest way to print labels if i have 100 orders?"
+ },
+ {
+  "id": "q0261",
+  "asked_at": "2026-09-15T09:37:00+00:00",
+  "chat_id": "chat_45ba2388e2",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "how to switch between carrier accounts without deleting them?"
+ },
+ {
+  "id": "q0189",
+  "asked_at": "2026-09-15T09:58:00+00:00",
+  "chat_id": "chat_30605012e7",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "how do i change the sender name on tracking update emails? customers reply and get confused"
+ },
+ {
+  "id": "q0345",
+  "asked_at": "2026-09-15T10:24:00+00:00",
+  "chat_id": "chat_a189ae11fc",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "why am I getting errors when trying to add customs value and HS codes together?"
+ },
+ {
+  "id": "q0082",
+  "asked_at": "2026-09-15T11:04:00+00:00",
+  "chat_id": "chat_e8a07a492e",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "can I link multiple stores to one team account and have pickups automatically scheduled for each?"
+ },
+ {
+  "id": "q0455",
+  "asked_at": "2026-09-15T11:17:00+00:00",
+  "chat_id": "chat_ec2cacd70c",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "Can you explain how to add a new carrier account step-by-step? Lost in settings!"
+ },
+ {
+  "id": "q0437",
+  "asked_at": "2026-09-15T11:22:00+00:00",
+  "chat_id": "chat_975333c6cf",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "why does the portal sometimes say 'label expired' when customer tries to print again?"
+ },
+ {
+  "id": "q0015",
+  "asked_at": "2026-09-15T11:26:00+00:00",
+  "chat_id": "chat_4856bbb4b2",
+  "plan": "growth",
+  "page": "/app/billing",
+  "text": "is the billing monthly or annually by default?"
+ },
+ {
+  "id": "q0101",
+  "asked_at": "2026-09-15T11:48:00+00:00",
+  "chat_id": "chat_0d944b1eeb",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "brauch ich spezielle software um etiketten mit dem parcelly app zu drucken?"
+ },
+ {
+  "id": "q0456",
+  "asked_at": "2026-09-15T12:00:00+00:00",
+  "chat_id": "chat_ec2cacd70c",
+  "plan": "starter",
+  "page": "/app",
+  "text": "the parcel arrived broken and the buyer is threatening to leave bad reviews, how do i proceed?"
+ },
+ {
+  "id": "q0176",
+  "asked_at": "2026-09-15T12:15:00+00:00",
+  "chat_id": "chat_bac6abd55d",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "what do i do if the carrier refuses the claim for lost package?"
+ },
+ {
+  "id": "q0004",
+  "asked_at": "2026-09-15T12:41:00+00:00",
+  "chat_id": "chat_bf35f65c18",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "i sent a package with batteries but customs rejected it whats wrong?"
+ },
+ {
+  "id": "q0107",
+  "asked_at": "2026-09-15T12:55:00+00:00",
+  "chat_id": "chat_ab1853fa88",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "labels are expensive, is there any way to get discounts or bulk refunds?"
+ },
+ {
+  "id": "q0447",
+  "asked_at": "2026-09-15T13:34:00+00:00",
+  "chat_id": "chat_917afcffcd",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "is there a way to auto-fill customs info based on product details in Parcelly?"
+ },
+ {
+  "id": "q0218",
+  "asked_at": "2026-09-15T15:39:00+00:00",
+  "chat_id": "chat_ef17e83691",
+  "plan": "starter",
+  "page": "/",
+  "text": "Woocommerce -> Parcelly -> Amazon seller central sync possible?"
+ },
+ {
+  "id": "q0193",
+  "asked_at": "2026-09-15T15:45:00+00:00",
+  "chat_id": "chat_54ace4d2e0",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "Can I remove the 'powered by Parcelly' text from the tracking page and notification emails?"
+ },
+ {
+  "id": "q0376",
+  "asked_at": "2026-09-15T16:03:00+00:00",
+  "chat_id": "chat_03119d01da",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "can i link more than one carrier account from the same company, like two fedex accounts?"
+ },
+ {
+  "id": "q0469",
+  "asked_at": "2026-09-15T16:16:00+00:00",
+  "chat_id": "chat_1df79cafbe",
+  "plan": "growth",
+  "page": "/app/returns",
+  "text": "amazon returns not showing in parcelly dashboard"
+ },
+ {
+  "id": "q0489",
+  "asked_at": "2026-09-15T16:31:00+00:00",
+  "chat_id": "chat_1b8c65a7f8",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "i keep getting blurry prints on my thermal labels, is there a way to increase print quality?"
+ },
+ {
+  "id": "q0475",
+  "asked_at": "2026-09-15T17:40:00+00:00",
+  "chat_id": "chat_b32f9dfd7d",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "how do i remove an old carrier account that i no longer use?"
+ },
+ {
+  "id": "q0260",
+  "asked_at": "2026-09-15T18:01:00+00:00",
+  "chat_id": "chat_45ba2388e2",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "i am frustrated that my label doesn’t print correctly on a dymo printer, does parcelly support that?"
+ },
+ {
+  "id": "q0179",
+  "asked_at": "2026-09-15T18:57:00+00:00",
+  "chat_id": "chat_f1ba241098",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "can i use parcelly to ship internationally with tariffs included?"
+ },
+ {
+  "id": "q0121",
+  "asked_at": "2026-09-15T19:00:00+00:00",
+  "chat_id": "chat_79b47bb1a8",
+  "plan": "pro",
+  "page": "/app",
+  "text": "i tried to import a csv but all rows marked failed, what is wrong?"
+ },
+ {
+  "id": "q0158",
+  "asked_at": "2026-09-15T19:28:00+00:00",
+  "chat_id": "chat_e212395c6a",
+  "plan": "anonymous",
+  "page": "/docs/api",
+  "text": "is there a way in the api to get all shipments filtered by date range? also, can i sort them by delivery status?"
+ },
+ {
+  "id": "q0159",
+  "asked_at": "2026-09-15T19:43:00+00:00",
+  "chat_id": "chat_c1ec943187",
+  "plan": "growth",
+  "page": "/",
+  "text": "why can't i delete orders once imported into parcelly? that's annoying."
+ },
+ {
+  "id": "q0295",
+  "asked_at": "2026-09-15T20:11:00+00:00",
+  "chat_id": "chat_eea4ad76c2",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "ich möchte das Design der Sendungsverfolgungsseite komplett an unser Corporate Design anpassen. Geht das?"
+ },
+ {
+  "id": "q0149",
+  "asked_at": "2026-09-15T20:14:00+00:00",
+  "chat_id": "chat_0d1deee20b",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "can parcelly track hazardous material shipments or are there restrictions?"
+ },
+ {
+  "id": "q0408",
+  "asked_at": "2026-09-15T20:21:00+00:00",
+  "chat_id": "chat_05e359900c",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "how can i test the notification emails before they go to customers? i dont want typos in there"
+ },
+ {
+  "id": "q0052",
+  "asked_at": "2026-09-15T20:24:00+00:00",
+  "chat_id": "chat_c7c103aa0e",
+  "plan": "pro",
+  "page": "/docs/tracking-page",
+  "text": "the logo i uploaded is blurry on the tracking page, what format and size should I use?"
+ },
+ {
+  "id": "q0407",
+  "asked_at": "2026-09-15T20:26:00+00:00",
+  "chat_id": "chat_05e359900c",
+  "plan": "starter",
+  "page": "/app/returns",
+  "text": "does label limit include returns or only outgoing parcels?"
+ },
+ {
+  "id": "q0410",
+  "asked_at": "2026-09-15T20:35:00+00:00",
+  "chat_id": "chat_4f7774f12a",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "can i pay for postage with paypal or only credit card?"
+ },
+ {
+  "id": "q0087",
+  "asked_at": "2026-09-15T21:04:00+00:00",
+  "chat_id": "chat_df7afb0663",
+  "plan": "growth",
+  "page": "/app/settings/integrations",
+  "text": "how to fix 'webhook not responding' error on WooCommerce integration?"
+ },
+ {
+  "id": "q0463",
+  "asked_at": "2026-09-15T21:14:00+00:00",
+  "chat_id": "chat_199377cb82",
+  "plan": "starter",
+  "page": "/",
+  "text": "¿puedo cambiar de plan fácilmente si necesito mas etiquetas?"
+ },
+ {
+  "id": "q0341",
+  "asked_at": "2026-09-15T21:29:00+00:00",
+  "chat_id": "chat_ada8d1d81c",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "are label fees inclusive of taxes?"
+ },
+ {
+  "id": "q0322",
+  "asked_at": "2026-09-15T21:37:00+00:00",
+  "chat_id": "chat_289da19852",
+  "plan": "anonymous",
+  "page": "/app/shipments",
+  "text": "can you tell me if parcelly supports pickup from local courier companies?"
+ },
+ {
+  "id": "q0135",
+  "asked_at": "2026-09-15T21:49:00+00:00",
+  "chat_id": "chat_c52e89497c",
+  "plan": "anonymous",
+  "page": "/docs/tracking-page",
+  "text": "can I add social media links or contact info on the branded tracking page?"
+ },
+ {
+  "id": "q0057",
+  "asked_at": "2026-09-15T22:23:00+00:00",
+  "chat_id": "chat_1df08a1fc8",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "puedo conectar varias tiendas shopify con la misma cuenta de parcelly?"
+ },
+ {
+  "id": "q0348",
+  "asked_at": "2026-09-15T22:43:00+00:00",
+  "chat_id": "chat_978ef5412f",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "amazon manual sync button found anywhere?"
+ },
+ {
+  "id": "q0428",
+  "asked_at": "2026-09-15T23:09:00+00:00",
+  "chat_id": "chat_f662bdd92d",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "i want to add estimated delivery time on the tracking page, can parcelly do that?"
+ },
+ {
+  "id": "q0246",
+  "asked_at": "2026-09-15T23:14:00+00:00",
+  "chat_id": "chat_131938e8a2",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "is there a way to customize the message on the returns portal?"
+ },
+ {
+  "id": "q0017",
+  "asked_at": "2026-09-15T23:15:00+00:00",
+  "chat_id": "chat_0ab1d4937f",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "how do i check how much postage credit i have left?"
+ },
+ {
+  "id": "q0266",
+  "asked_at": "2026-09-16T00:01:00+00:00",
+  "chat_id": "chat_df66d38bd6",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "i tried to add my company favicon to the tracking page but it didn't appear, is there a size limit?"
+ },
+ {
+  "id": "q0490",
+  "asked_at": "2026-09-16T00:07:00+00:00",
+  "chat_id": "chat_88515e5b66",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "does Parcelly generate the CN22 or CN23 forms? which one for batteries?"
+ },
+ {
+  "id": "q0033",
+  "asked_at": "2026-09-16T00:09:00+00:00",
+  "chat_id": "chat_b4c5c2b7f8",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "why are my labels printing half cut off? adjusted margins but no change"
+ },
+ {
+  "id": "q0328",
+  "asked_at": "2026-09-16T00:24:00+00:00",
+  "chat_id": "chat_b6057365f2",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "Hi i have a question about customs forms and hs codes can you help me please?"
+ },
+ {
+  "id": "q0021",
+  "asked_at": "2026-09-16T01:23:00+00:00",
+  "chat_id": "chat_7b6a8610f0",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "how do i change printer driver or select correct printer in parcelly app?"
+ },
+ {
+  "id": "q0361",
+  "asked_at": "2026-09-16T01:29:00+00:00",
+  "chat_id": "chat_8fed3be46b",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "i'm seeing an 'unsupported package type' error. what gives?"
+ },
+ {
+  "id": "q0214",
+  "asked_at": "2026-09-16T01:37:00+00:00",
+  "chat_id": "chat_c844ba4b79",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "parcelly doesn't recognize some sku's from my WooCommerce store"
+ },
+ {
+  "id": "q0071",
+  "asked_at": "2026-09-16T02:13:00+00:00",
+  "chat_id": "chat_16b24221fc",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "tracking page notifications not updating, it still shows 'shipped' even after delivery, what's wrong?"
+ },
+ {
+  "id": "q0095",
+  "asked_at": "2026-09-16T02:28:00+00:00",
+  "chat_id": "chat_3714d3685f",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "how to translate notification emails to other languages? i want spanish and german versions for my customers"
+ },
+ {
+  "id": "q0235",
+  "asked_at": "2026-09-16T02:39:00+00:00",
+  "chat_id": "chat_0bfb5ec22c",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "tracking not updating for international order, last status was customs clearance"
+ },
+ {
+  "id": "q0106",
+  "asked_at": "2026-09-16T03:04:00+00:00",
+  "chat_id": "chat_5f6cd3d5bc",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "can i upgrade mid-month and get prorated charges?"
+ },
+ {
+  "id": "q0296",
+  "asked_at": "2026-09-16T03:13:00+00:00",
+  "chat_id": "chat_08819c04e5",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "cuando intento imprimir me sale error de conexion, que hago?"
+ },
+ {
+  "id": "q0124",
+  "asked_at": "2026-09-16T03:20:00+00:00",
+  "chat_id": "chat_047bf5b96f",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "can i use multiple carrier accounts in one store?"
+ },
+ {
+  "id": "q0461",
+  "asked_at": "2026-09-16T04:17:00+00:00",
+  "chat_id": "chat_199377cb82",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "which label sizes are compatible with parcelly app for thermal printers?"
+ },
+ {
+  "id": "q0035",
+  "asked_at": "2026-09-16T04:30:00+00:00",
+  "chat_id": "chat_8227c4b12f",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "csv file format example pls?"
+ },
+ {
+  "id": "q0409",
+  "asked_at": "2026-09-16T04:46:00+00:00",
+  "chat_id": "chat_609815d093",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "Wie teuer ist der Pro Plan? Gibt es versteckte Gebühren?"
+ },
+ {
+  "id": "q0126",
+  "asked_at": "2026-09-16T04:56:00+00:00",
+  "chat_id": "chat_a97b9ab6d6",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "why is fedex not showing up as an option when creating a shipping label?"
+ },
+ {
+  "id": "q0263",
+  "asked_at": "2026-09-16T05:39:00+00:00",
+  "chat_id": "chat_5432252649",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "label instructions confusing about insurance, is it optional or mandatory?"
+ },
+ {
+  "id": "q0466",
+  "asked_at": "2026-09-16T05:39:00+00:00",
+  "chat_id": "chat_e1561d8b53",
+  "plan": "pro",
+  "page": "/app/labels",
+  "text": "laptop recognize printer but parcelly says device not found, what now?"
+ },
+ {
+  "id": "q0047",
+  "asked_at": "2026-09-16T06:05:00+00:00",
+  "chat_id": "chat_6bbeb57622",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "batteries for watches - do I need HS codes or special customs forms?"
+ },
+ {
+  "id": "q0177",
+  "asked_at": "2026-09-16T06:06:00+00:00",
+  "chat_id": "chat_bac6abd55d",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "can i get a plan that allows unlimited labels?"
+ },
+ {
+  "id": "q0272",
+  "asked_at": "2026-09-16T06:14:00+00:00",
+  "chat_id": "chat_d0b504af71",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "I’m trying to add a team member but their email says already in use, what does that mean?"
+ },
+ {
+  "id": "q0018",
+  "asked_at": "2026-09-16T06:31:00+00:00",
+  "chat_id": "chat_0ab1d4937f",
+  "plan": "starter",
+  "page": "/app",
+  "text": "worst part is i can’t find a clear summary of costs before subscribe"
+ },
+ {
+  "id": "q0068",
+  "asked_at": "2026-09-16T06:39:00+00:00",
+  "chat_id": "chat_425f4725ec",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "do you offer enterprise plans for high volume sellers?"
+ },
+ {
+  "id": "q0302",
+  "asked_at": "2026-09-16T07:04:00+00:00",
+  "chat_id": "chat_2243e695f6",
+  "plan": "growth",
+  "page": "/app",
+  "text": "do i have to label batteries as dangerous goods on the parcel?"
+ },
+ {
+  "id": "q0183",
+  "asked_at": "2026-09-16T07:26:00+00:00",
+  "chat_id": "chat_a6d22520b1",
+  "plan": "growth",
+  "page": "/docs/api",
+  "text": "the documentation on api rate limits is unclear, can you clarify the limits for free and paid plans?"
+ },
+ {
+  "id": "q0212",
+  "asked_at": "2026-09-16T07:42:00+00:00",
+  "chat_id": "chat_e76e771ef8",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "can unused postage be transferred to next month or does it expire?"
+ },
+ {
+  "id": "q0375",
+  "asked_at": "2026-09-16T08:22:00+00:00",
+  "chat_id": "chat_ad84402cd2",
+  "plan": "anonymous",
+  "page": "/app/settings/integrations",
+  "text": "woocommerze integration error: 'API key invalid', tried resetting api keys multiple times"
+ },
+ {
+  "id": "q0417",
+  "asked_at": "2026-09-16T08:47:00+00:00",
+  "chat_id": "chat_13e120243c",
+  "plan": "pro",
+  "page": "/docs",
+  "text": "why does my postage balance not match the amount I deposited?"
+ },
+ {
+  "id": "q0326",
+  "asked_at": "2026-09-16T08:57:00+00:00",
+  "chat_id": "chat_539c1d63f1",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "if i downgrade will unused labels carry over?"
+ },
+ {
+  "id": "q0030",
+  "asked_at": "2026-09-16T09:18:00+00:00",
+  "chat_id": "chat_8d2914bed0",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "hi, is there a cap on number of tracking updates included in the plans?"
+ },
+ {
+  "id": "q0364",
+  "asked_at": "2026-09-16T09:46:00+00:00",
+  "chat_id": "chat_e0665ad64b",
+  "plan": "growth",
+  "page": "/app/returns",
+  "text": "does parcelly handle returns or just shipping labels?"
+ },
+ {
+  "id": "q0306",
+  "asked_at": "2026-09-16T10:00:00+00:00",
+  "chat_id": "chat_dfdafa9fd2",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "is there a pay as you go option or only monthly subscriptions?"
+ },
+ {
+  "id": "q0171",
+  "asked_at": "2026-09-16T10:28:00+00:00",
+  "chat_id": "chat_d13dd32ebe",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "is it possible to integrate parcelly with more than one marketplace at once?"
+ },
+ {
+  "id": "q0286",
+  "asked_at": "2026-09-16T10:40:00+00:00",
+  "chat_id": "chat_38c1e9fd53",
+  "plan": "growth",
+  "page": "/docs/api",
+  "text": "ayuda! paquete perdido y vendido artículo caro. ¿cómo puedo reclamar el seguro rapidamente?"
+ },
+ {
+  "id": "q0166",
+  "asked_at": "2026-09-16T10:49:00+00:00",
+  "chat_id": "chat_5883563a93",
+  "plan": "growth",
+  "page": "/app/returns",
+  "text": "is there a way to show estimated refund timeframes on the returns portal?"
+ },
+ {
+  "id": "q0349",
+  "asked_at": "2026-09-16T11:27:00+00:00",
+  "chat_id": "chat_cf56b05f2b",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "how much is the monthly fee?"
+ },
+ {
+  "id": "q0379",
+  "asked_at": "2026-09-16T11:27:00+00:00",
+  "chat_id": "chat_865c919d40",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "do you offer refunds if i purchase postage by mistake and don’t use labels?"
+ },
+ {
+  "id": "q0110",
+  "asked_at": "2026-09-16T11:28:00+00:00",
+  "chat_id": "chat_c9f21bb743",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "Why does it say 'account not authorized' when trying to print FedEx labels?"
+ },
+ {
+  "id": "q0076",
+  "asked_at": "2026-09-16T12:13:00+00:00",
+  "chat_id": "chat_f276ccdebd",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "how do i update firmware on my thermal printer to improve printing with parcelly?"
+ },
+ {
+  "id": "q0133",
+  "asked_at": "2026-09-16T12:24:00+00:00",
+  "chat_id": "chat_c52e89497c",
+  "plan": "anonymous",
+  "page": "/app/shipments",
+  "text": "how do i get insurance for my shipment?"
+ },
+ {
+  "id": "q0436",
+  "asked_at": "2026-09-16T12:36:00+00:00",
+  "chat_id": "chat_975333c6cf",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "Can I schedule a pickup for tomorrow or does it have to be same day?"
+ },
+ {
+  "id": "q0039",
+  "asked_at": "2026-09-16T12:50:00+00:00",
+  "chat_id": "chat_d25be19d7e",
+  "plan": "growth",
+  "page": "/app",
+  "text": "quiero saber si puedo recuperar el saldo que no usé en etiquetas anteriores"
+ },
+ {
+  "id": "q0180",
+  "asked_at": "2026-09-16T13:33:00+00:00",
+  "chat_id": "chat_bae4435ac4",
+  "plan": "starter",
+  "page": "/app/returns",
+  "text": "why does my webhook return a 500 error intermittently even though the endpoint is fine?"
+ },
+ {
+  "id": "q0291",
+  "asked_at": "2026-09-16T14:37:00+00:00",
+  "chat_id": "chat_30e62d8477",
+  "plan": "pro",
+  "page": "/docs/tracking-page",
+  "text": "Can I have different permissions for team members? Like some can create labels but others can only track shipments"
+ },
+ {
+  "id": "q0471",
+  "asked_at": "2026-09-16T15:55:00+00:00",
+  "chat_id": "chat_1df79cafbe",
+  "plan": "growth",
+  "page": "/",
+  "text": "no puedo hacer que la impresora imprima las etiquetas, dice error de formato"
+ },
+ {
+  "id": "q0089",
+  "asked_at": "2026-09-16T16:12:00+00:00",
+  "chat_id": "chat_aa566963c5",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "does parcelly support automatic shipment status sync from amazon to woo commerce?"
+ },
+ {
+  "id": "q0134",
+  "asked_at": "2026-09-16T16:17:00+00:00",
+  "chat_id": "chat_c52e89497c",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "my postage balance shows negative after a refund, what happened?"
+ },
+ {
+  "id": "q0074",
+  "asked_at": "2026-09-16T16:30:00+00:00",
+  "chat_id": "chat_ce5601b4f9",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "what happens to my postage balance if i delete my store account?"
+ },
+ {
+  "id": "q0267",
+  "asked_at": "2026-09-16T16:30:00+00:00",
+  "chat_id": "chat_df66d38bd6",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "loving parcelly but frustrated, label prints upside down, how to rotate?"
+ },
+ {
+  "id": "q0080",
+  "asked_at": "2026-09-16T16:35:00+00:00",
+  "chat_id": "chat_1fd7636704",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "para qué sirve la página de seguimiento personalizada? puedo enviar ahí ofertas especiales?"
+ },
+ {
+  "id": "q0264",
+  "asked_at": "2026-09-16T17:04:00+00:00",
+  "chat_id": "chat_5432252649",
+  "plan": "starter",
+  "page": "/app/settings/integrations",
+  "text": "shipping labels not generating in amazon orders after integration setup"
+ },
+ {
+  "id": "q0227",
+  "asked_at": "2026-09-16T17:35:00+00:00",
+  "chat_id": "chat_0d95842553",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "are returns automated through parcelly, or do i handle that part manually?"
+ },
+ {
+  "id": "q0139",
+  "asked_at": "2026-09-16T17:40:00+00:00",
+  "chat_id": "chat_c9b945fd7f",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "can my customers print return labels directly from the portal?"
+ },
+ {
+  "id": "q0223",
+  "asked_at": "2026-09-16T18:10:00+00:00",
+  "chat_id": "chat_11d27e0848",
+  "plan": "pro",
+  "page": "/app/shipments",
+  "text": "does the pickup guy come same time every day? I’m never home to hand over the parcels"
+ },
+ {
+  "id": "q0199",
+  "asked_at": "2026-09-16T18:40:00+00:00",
+  "chat_id": "chat_0bd85bb9ed",
+  "plan": "starter",
+  "page": "/app/returns",
+  "text": "how to add multiple return reasons in the portal dropdown?"
+ },
+ {
+  "id": "q0369",
+  "asked_at": "2026-09-16T18:54:00+00:00",
+  "chat_id": "chat_5d59a80034",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "i'm trying to link my store but it keeps saying unauthorized, what to do?"
+ },
+ {
+  "id": "q0127",
+  "asked_at": "2026-09-16T18:58:00+00:00",
+  "chat_id": "chat_a97b9ab6d6",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "cómo sincronizar mi tienda Amazon con Parcelly? la guía no ayuda mucho"
+ },
+ {
+  "id": "q0016",
+  "asked_at": "2026-09-16T19:00:00+00:00",
+  "chat_id": "chat_13093b4f17",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "print queue stuck, labels won't print, tried restarting pc and printer"
+ },
+ {
+  "id": "q0250",
+  "asked_at": "2026-09-16T19:10:00+00:00",
+  "chat_id": "chat_f62f6995e0",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "hi, i have a question about tracking and insurance, if i insure my parcel and it gets lost, is the claim automatic or do i need to submit something?"
+ },
+ {
+  "id": "q0403",
+  "asked_at": "2026-09-16T19:10:00+00:00",
+  "chat_id": "chat_40e85862e4",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "hey! my labels arent scanning properly, does that affect pickups too?"
+ },
+ {
+  "id": "q0185",
+  "asked_at": "2026-09-16T19:12:00+00:00",
+  "chat_id": "chat_0873dca545",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "hi, confused about pricing tiers. does each plan come with a tracking feature included or is tracking separate?"
+ },
+ {
+  "id": "q0251",
+  "asked_at": "2026-09-16T19:12:00+00:00",
+  "chat_id": "chat_ecd7606c32",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "Can I map custom fields from Etsy orders to Parcelly during import?"
+ },
+ {
+  "id": "q0371",
+  "asked_at": "2026-09-16T19:17:00+00:00",
+  "chat_id": "chat_022fdcf501",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "do you support custom domains for the tracking page, so it shows under my website URL?"
+ },
+ {
+  "id": "q0200",
+  "asked_at": "2026-09-16T19:19:00+00:00",
+  "chat_id": "chat_213bf92db9",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "my shipment is international and lost, does insurance cover customs delays or only transit?"
+ },
+ {
+  "id": "q0404",
+  "asked_at": "2026-09-16T19:57:00+00:00",
+  "chat_id": "chat_40e85862e4",
+  "plan": "growth",
+  "page": "/",
+  "text": "my balance isnt updating after purchasing more credits, help!"
+ },
+ {
+  "id": "q0381",
+  "asked_at": "2026-09-16T20:20:00+00:00",
+  "chat_id": "chat_1da5202ed2",
+  "plan": "pro",
+  "page": "/docs/international-shipping",
+  "text": "how to calculate customs value when shipping battery-powered goods?"
+ },
+ {
+  "id": "q0488",
+  "asked_at": "2026-09-16T20:29:00+00:00",
+  "chat_id": "chat_1b8c65a7f8",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "does parcelly app allow print preview before sending to thermal printer?"
+ },
+ {
+  "id": "q0299",
+  "asked_at": "2026-09-16T20:45:00+00:00",
+  "chat_id": "chat_bc473a4656",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "if i pause my subscription, will my labels still be valid?"
+ },
+ {
+  "id": "q0022",
+  "asked_at": "2026-09-16T21:16:00+00:00",
+  "chat_id": "chat_857f91f1f6",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "keine antwort vom support, wie kann ich schnell meine etiketten drucken?"
+ },
+ {
+  "id": "q0116",
+  "asked_at": "2026-09-16T21:37:00+00:00",
+  "chat_id": "chat_f0ba8a45a9",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "please explain pricing in simple terms, i’m not tech-savvy"
+ },
+ {
+  "id": "q0010",
+  "asked_at": "2026-09-16T23:03:00+00:00",
+  "chat_id": "chat_f6ba00edda",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "canlabels be resized or scaled in parcelly before printing to fit different printers?"
+ },
+ {
+  "id": "q0481",
+  "asked_at": "2026-09-16T23:58:00+00:00",
+  "chat_id": "chat_30a01f9841",
+  "plan": "pro",
+  "page": "/app/labels",
+  "text": "what about printing customs forms? does parcelly do that?"
+ },
+ {
+  "id": "q0117",
+  "asked_at": "2026-09-17T00:10:00+00:00",
+  "chat_id": "chat_f0ba8a45a9",
+  "plan": "starter",
+  "page": "/app",
+  "text": "I’m trying to add funds but the button is not responding, any fix?"
+ },
+ {
+  "id": "q0236",
+  "asked_at": "2026-09-17T00:14:00+00:00",
+  "chat_id": "chat_0bfb5ec22c",
+  "plan": "starter",
+  "page": "/",
+  "text": "wenn kunden ein retourenportal benutzen, erhalten sie automatisch eine rückerstattung oder muss ich das manuell machen?"
+ },
+ {
+  "id": "q0273",
+  "asked_at": "2026-09-17T00:45:00+00:00",
+  "chat_id": "chat_d0b504af71",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "how do i troubleshoot tracking info not updating from my carrier accounts?"
+ },
+ {
+  "id": "q0070",
+  "asked_at": "2026-09-17T00:50:00+00:00",
+  "chat_id": "chat_16b24221fc",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "package damaged, buyer refuses to accept delivery, what’s the insurance coverage timeframe?"
+ },
+ {
+  "id": "q0079",
+  "asked_at": "2026-09-17T00:54:00+00:00",
+  "chat_id": "chat_28570e12ac",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "¿cómo cambio el idioma de la página de seguimiento para que esté en español?"
+ },
+ {
+  "id": "q0096",
+  "asked_at": "2026-09-17T00:57:00+00:00",
+  "chat_id": "chat_c919323b90",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "are there any set up fees or hidden costs in the plans?"
+ },
+ {
+  "id": "q0282",
+  "asked_at": "2026-09-17T01:08:00+00:00",
+  "chat_id": "chat_17a57b7f56",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "does parcelly offer package insurance or is that separate?"
+ },
+ {
+  "id": "q0069",
+  "asked_at": "2026-09-17T01:33:00+00:00",
+  "chat_id": "chat_3189925a46",
+  "plan": "starter",
+  "page": "/docs/api",
+  "text": "labels sent via api appear corrupted sometimes, is there a recommended way to generate shipping labels?"
+ },
+ {
+  "id": "q0351",
+  "asked_at": "2026-09-17T01:35:00+00:00",
+  "chat_id": "chat_16337ed570",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "i sent my parcel with your label but it was lost, how long does it take to get a refund?"
+ },
+ {
+  "id": "q0104",
+  "asked_at": "2026-09-17T02:07:00+00:00",
+  "chat_id": "chat_32396f774e",
+  "plan": "starter",
+  "page": "/app",
+  "text": "i need help with two factor auth, do you support authenticator apps or only sms?"
+ },
+ {
+  "id": "q0027",
+  "asked_at": "2026-09-17T02:14:00+00:00",
+  "chat_id": "chat_a2ab325884",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "how do i fill out customs forms for international shipments?"
+ },
+ {
+  "id": "q0232",
+  "asked_at": "2026-09-17T02:16:00+00:00",
+  "chat_id": "chat_d01da1b8ec",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "wie richte ich die woo commerce schnittstelle mit parcelly ein?"
+ },
+ {
+  "id": "q0283",
+  "asked_at": "2026-09-17T02:36:00+00:00",
+  "chat_id": "chat_17a57b7f56",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "why can't i track my shipment? parcelly says 'error'. what does that mean?"
+ },
+ {
+  "id": "q0195",
+  "asked_at": "2026-09-17T03:07:00+00:00",
+  "chat_id": "chat_54ace4d2e0",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "how long does it take for logo and color changes to appear on the tracking page after editing?"
+ },
+ {
+  "id": "q0109",
+  "asked_at": "2026-09-17T03:19:00+00:00",
+  "chat_id": "chat_1e420f1ae0",
+  "plan": "growth",
+  "page": "/docs/api",
+  "text": "hey im stuck with amazon api credentials setup, can someone help?"
+ },
+ {
+  "id": "q0037",
+  "asked_at": "2026-09-17T03:34:00+00:00",
+  "chat_id": "chat_8bf95a8060",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "does the insurance cover only the declared value or the full retail price?"
+ },
+ {
+  "id": "q0088",
+  "asked_at": "2026-09-17T03:34:00+00:00",
+  "chat_id": "chat_df7afb0663",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "what's the best way to set up my DYMO label printer to print shipping labels?"
+ },
+ {
+  "id": "q0480",
+  "asked_at": "2026-09-17T04:12:00+00:00",
+  "chat_id": "chat_b1aa5d40a9",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "precio de etiquetas me parece alto, hay reembolsos si no uso todas?"
+ },
+ {
+  "id": "q0083",
+  "asked_at": "2026-09-17T04:40:00+00:00",
+  "chat_id": "chat_e8a07a492e",
+  "plan": "starter",
+  "page": "/app",
+  "text": "bonjour, puis-je intégrer ma boutique Etsy avec Parcelly?"
+ },
+ {
+  "id": "q0441",
+  "asked_at": "2026-09-17T04:52:00+00:00",
+  "chat_id": "chat_d47f17289b",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "is there an option to bulk print labels without logging into the dashboard?"
+ },
+ {
+  "id": "q0293",
+  "asked_at": "2026-09-17T05:44:00+00:00",
+  "chat_id": "chat_aaa71fa084",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "por favor, me pueden ayudar con el código HS para baterías de litio?"
+ },
+ {
+  "id": "q0373",
+  "asked_at": "2026-09-17T06:07:00+00:00",
+  "chat_id": "chat_022fdcf501",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "can i print labels in black and white mode to save toner on my thermal printer?"
+ },
+ {
+  "id": "q0065",
+  "asked_at": "2026-09-17T06:24:00+00:00",
+  "chat_id": "chat_a9c5ed0541",
+  "plan": "pro",
+  "page": "/docs/international-shipping",
+  "text": "how to make sure my customers receive branded SMS notifications and not the generic ones?"
+ },
+ {
+  "id": "q0419",
+  "asked_at": "2026-09-17T06:50:00+00:00",
+  "chat_id": "chat_3ad02207d8",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "printer settings on mac for parcelly labels, stuck on tray 1"
+ },
+ {
+  "id": "q0368",
+  "asked_at": "2026-09-17T06:53:00+00:00",
+  "chat_id": "chat_5457d774fb",
+  "plan": "starter",
+  "page": "/",
+  "text": "my account got locked because of failed 2FA attempts, how do i recover it quickly?"
+ },
+ {
+  "id": "q0426",
+  "asked_at": "2026-09-17T07:09:00+00:00",
+  "chat_id": "chat_5be2a47c96",
+  "plan": "pro",
+  "page": "/app/returns",
+  "text": "are returns labels included in the plan or are they extra?"
+ },
+ {
+  "id": "q0429",
+  "asked_at": "2026-09-17T07:15:00+00:00",
+  "chat_id": "chat_0111e22d8a",
+  "plan": "pro",
+  "page": "/docs",
+  "text": "Is there a limit on the number of orders imported via CSV?"
+ },
+ {
+  "id": "q0120",
+  "asked_at": "2026-09-17T08:14:00+00:00",
+  "chat_id": "chat_ec14488c81",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "pueden ayudarme a configurar el envío gratuito en la app?"
+ },
+ {
+  "id": "q0172",
+  "asked_at": "2026-09-17T08:19:00+00:00",
+  "chat_id": "chat_c503d22a8e",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "can i use generic thermal printer to print parcelly labels or only branded ones?"
+ },
+ {
+  "id": "q0026",
+  "asked_at": "2026-09-17T08:39:00+00:00",
+  "chat_id": "chat_411f945ad1",
+  "plan": "starter",
+  "page": "/app/returns",
+  "text": "can the returns portal handle exchanges or just refunds?"
+ },
+ {
+  "id": "q0378",
+  "asked_at": "2026-09-17T09:43:00+00:00",
+  "chat_id": "chat_d90aeeb12c",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "label limit per day or per month?"
+ },
+ {
+  "id": "q0460",
+  "asked_at": "2026-09-17T10:01:00+00:00",
+  "chat_id": "chat_cccd60d071",
+  "plan": "anonymous",
+  "page": "/docs/tracking-page",
+  "text": "i want to disable the tracking page and only send notifications, how to do that?"
+ },
+ {
+  "id": "q0453",
+  "asked_at": "2026-09-17T10:56:00+00:00",
+  "chat_id": "chat_b55154aa66",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "forgot insurance, buyer says parcel was damaged, am i responsible or can i get help from Parcelly?"
+ },
+ {
+  "id": "q0238",
+  "asked_at": "2026-09-17T10:57:00+00:00",
+  "chat_id": "chat_e5d76d66ed",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "can i generate invoices through parcelly or just labels?"
+ },
+ {
+  "id": "q0405",
+  "asked_at": "2026-09-17T11:51:00+00:00",
+  "chat_id": "chat_b6fabeafeb",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "no puedo encontrar cómo cambiar la fuente y tamaño del texto en la página de seguimiento, where is that option?"
+ },
+ {
+  "id": "q0138",
+  "asked_at": "2026-09-17T11:58:00+00:00",
+  "chat_id": "chat_a5c29e2d16",
+  "plan": "growth",
+  "page": "/",
+  "text": "package lost, trying to file a claim but the chat support is slow, pls help!"
+ },
+ {
+  "id": "q0320",
+  "asked_at": "2026-09-17T12:03:00+00:00",
+  "chat_id": "chat_51f84d7327",
+  "plan": "pro",
+  "page": "/app/settings/integrations",
+  "text": "amazon integration setup stuck at step 3, can u assist?"
+ },
+ {
+  "id": "q0479",
+  "asked_at": "2026-09-17T12:57:00+00:00",
+  "chat_id": "chat_78f67ade53",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "Kann ich mein Plan jederzeit wechseln ohne Verlust von Labels?"
+ },
+ {
+  "id": "q0288",
+  "asked_at": "2026-09-17T13:39:00+00:00",
+  "chat_id": "chat_8f5ce859cd",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "no me imprime la etiqueta, dice que está procesada pero no sale nada en la impresora"
+ },
+ {
+  "id": "q0111",
+  "asked_at": "2026-09-17T13:53:00+00:00",
+  "chat_id": "chat_fed460732d",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "¿cómo puedo verificar el saldo de envío que tengo disponible?"
+ },
+ {
+  "id": "q0274",
+  "asked_at": "2026-09-17T14:16:00+00:00",
+  "chat_id": "chat_d2a948e107",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "thermal label printer says out of paper but there’s paper loaded properly"
+ },
+ {
+  "id": "q0146",
+  "asked_at": "2026-09-17T14:24:00+00:00",
+  "chat_id": "chat_d783a3d5dd",
+  "plan": "growth",
+  "page": "/",
+  "text": "ES: ¿cómo declaro baterías de litio en el formulario aduanal?"
+ },
+ {
+  "id": "q0059",
+  "asked_at": "2026-09-17T14:36:00+00:00",
+  "chat_id": "chat_292cfd5444",
+  "plan": "growth",
+  "page": "/app/returns",
+  "text": "how can i change the return address dynamically based on the product category?"
+ },
+ {
+  "id": "q0363",
+  "asked_at": "2026-09-17T14:38:00+00:00",
+  "chat_id": "chat_e0665ad64b",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "if a pickup is missed, how do I rebook it in the app? it’s confusing"
+ },
+ {
+  "id": "q0315",
+  "asked_at": "2026-09-17T14:46:00+00:00",
+  "chat_id": "chat_e670bf4471",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "why does label print with weird characters instead of the address?"
+ },
+ {
+  "id": "q0333",
+  "asked_at": "2026-09-17T14:50:00+00:00",
+  "chat_id": "chat_b260180d41",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "can i connect multiple shopify stores to 1 parcelly account?"
+ },
+ {
+  "id": "q0268",
+  "asked_at": "2026-09-17T15:50:00+00:00",
+  "chat_id": "chat_c9c6ef69f8",
+  "plan": "pro",
+  "page": "/docs/international-shipping",
+  "text": "how strict is the address validation? sometimes my customers put “street” instead of “st.” and it rejects the address"
+ },
+ {
+  "id": "q0243",
+  "asked_at": "2026-09-17T15:53:00+00:00",
+  "chat_id": "chat_211e7b05d7",
+  "plan": "pro",
+  "page": "/docs/international-shipping",
+  "text": "are there any templates for tracking page notifications or do i customize everything from scratch?"
+ },
+ {
+  "id": "q0398",
+  "asked_at": "2026-09-17T15:54:00+00:00",
+  "chat_id": "chat_0e0ba7850a",
+  "plan": "starter",
+  "page": "/",
+  "text": "por favor, me pueden ayudar a configurar el webhook para recibir todas las actualizaciones de envíos?"
+ },
+ {
+  "id": "q0041",
+  "asked_at": "2026-09-17T16:04:00+00:00",
+  "chat_id": "chat_cc1e415022",
+  "plan": "growth",
+  "page": "/app",
+  "text": "My WooCommerce orders aren't syncing, what should i do?"
+ },
+ {
+  "id": "q0060",
+  "asked_at": "2026-09-17T16:54:00+00:00",
+  "chat_id": "chat_e114fc98fc",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "if i buy extra labels separately, how does that work? does it auto renew every month?"
+ },
+ {
+  "id": "q0493",
+  "asked_at": "2026-09-17T17:14:00+00:00",
+  "chat_id": "chat_1c18e01d35",
+  "plan": "anonymous",
+  "page": "/docs/tracking-page",
+  "text": "how do i add my logo to the tracking page?"
+ },
+ {
+  "id": "q0382",
+  "asked_at": "2026-09-17T17:45:00+00:00",
+  "chat_id": "chat_9d7bb429d5",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "can you help me understand the difference between carrier account types? What am i supposed to choose?"
+ },
+ {
+  "id": "q0217",
+  "asked_at": "2026-09-17T19:56:00+00:00",
+  "chat_id": "chat_7cffcbc657",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "can i remove the Parcelly branding from the notifications? customers get confused and think they ordered from Parcelly"
+ },
+ {
+  "id": "q0424",
+  "asked_at": "2026-09-17T20:03:00+00:00",
+  "chat_id": "chat_c16c885075",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "does parcelly update tracking on Etsy automatically after label print?"
+ },
+ {
+  "id": "q0051",
+  "asked_at": "2026-09-17T20:04:00+00:00",
+  "chat_id": "chat_c7c103aa0e",
+  "plan": "pro",
+  "page": "/app/shipments",
+  "text": "is there a limit to how many pickups I can schedule per day on a single account?"
+ },
+ {
+  "id": "q0132",
+  "asked_at": "2026-09-17T20:23:00+00:00",
+  "chat_id": "chat_c52e89497c",
+  "plan": "anonymous",
+  "page": "/docs/tracking-page",
+  "text": "is it possible to add a promo code or ad banner to the tracking page? i want to use it for marketing"
+ },
+ {
+  "id": "q0297",
+  "asked_at": "2026-09-17T20:42:00+00:00",
+  "chat_id": "chat_62701da50d",
+  "plan": "starter",
+  "page": "/app/returns",
+  "text": "can the api return historical tracking data for past shipments or only active ones?"
+ },
+ {
+  "id": "q0352",
+  "asked_at": "2026-09-17T21:00:00+00:00",
+  "chat_id": "chat_fb30ef911b",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "can i manage orders from multiple sales channels or just one per account?"
+ },
+ {
+  "id": "q0148",
+  "asked_at": "2026-09-17T21:02:00+00:00",
+  "chat_id": "chat_c11b5ab13c",
+  "plan": "growth",
+  "page": "/",
+  "text": "Warum sehe ich kein Guthaben in meinem Konto nach dem Kauf?"
+ },
+ {
+  "id": "q0285",
+  "asked_at": "2026-09-17T21:10:00+00:00",
+  "chat_id": "chat_38c1e9fd53",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "multiple stores with different carrier accounts, is that possible? pls help!"
+ },
+ {
+  "id": "q0289",
+  "asked_at": "2026-09-17T21:36:00+00:00",
+  "chat_id": "chat_b367e2242e",
+  "plan": "growth",
+  "page": "/app/returns",
+  "text": "error when generating return labels, it just says 'failed', any idea why?"
+ },
+ {
+  "id": "q0327",
+  "asked_at": "2026-09-17T21:44:00+00:00",
+  "chat_id": "chat_b6057365f2",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "how to fix 'carrier account disconnected' message? no clue what caused it."
+ },
+ {
+  "id": "q0271",
+  "asked_at": "2026-09-17T22:00:00+00:00",
+  "chat_id": "chat_d0b504af71",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "help! printer prints cut off barcode, how to fix that?"
+ },
+ {
+  "id": "q0280",
+  "asked_at": "2026-09-17T22:34:00+00:00",
+  "chat_id": "chat_50aae32e88",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "can the tracking page show multiple parcels if i send several items in one order?"
+ },
+ {
+  "id": "q0190",
+  "asked_at": "2026-09-17T22:36:00+00:00",
+  "chat_id": "chat_30605012e7",
+  "plan": "starter",
+  "page": "/app",
+  "text": "refund for unused labels? i accidentally bought too many"
+ },
+ {
+  "id": "q0028",
+  "asked_at": "2026-09-17T23:05:00+00:00",
+  "chat_id": "chat_a2ab325884",
+  "plan": "starter",
+  "page": "/app/returns",
+  "text": "returns portal not working on mobile devices, what can i do?"
+ },
+ {
+  "id": "q0474",
+  "asked_at": "2026-09-17T23:21:00+00:00",
+  "chat_id": "chat_51da82a018",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "can i get a discount for yearly payment?"
+ },
+ {
+  "id": "q0335",
+  "asked_at": "2026-09-17T23:42:00+00:00",
+  "chat_id": "chat_3b98419907",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "Address validation: why does it not recognize PO Box addresses? my customers use them frequently"
+ },
+ {
+  "id": "q0337",
+  "asked_at": "2026-09-17T23:58:00+00:00",
+  "chat_id": "chat_8cf6329cee",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "hi? is anyone there?"
+ },
+ {
+  "id": "q0270",
+  "asked_at": "2026-09-18T00:18:00+00:00",
+  "chat_id": "chat_82c7e2f370",
+  "plan": "growth",
+  "page": "/app",
+  "text": "can i filter webhook events by shipment status or priority, or do i receive everything regardless?"
+ },
+ {
+  "id": "q0427",
+  "asked_at": "2026-09-18T00:19:00+00:00",
+  "chat_id": "chat_503fd33024",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "does parcelly support wireless printing to thermal printers?"
+ },
+ {
+  "id": "q0006",
+  "asked_at": "2026-09-18T00:53:00+00:00",
+  "chat_id": "chat_ff8e0e26f0",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "i have 20k orders on shopify, can parcelly handle such volume?"
+ },
+ {
+  "id": "q0362",
+  "asked_at": "2026-09-18T01:01:00+00:00",
+  "chat_id": "chat_8fed3be46b",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "i want to embed the returns portal directly on my website, does Parcelly support that?"
+ },
+ {
+  "id": "q0458",
+  "asked_at": "2026-09-18T01:22:00+00:00",
+  "chat_id": "chat_f6ca3fee80",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "please explain your refund policy for unused postage labels in detail"
+ },
+ {
+  "id": "q0334",
+  "asked_at": "2026-09-18T01:52:00+00:00",
+  "chat_id": "chat_8f20553287",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "i’m on the basic plan and accidentally printed 60 labels, what now?"
+ },
+ {
+  "id": "q0164",
+  "asked_at": "2026-09-18T02:15:00+00:00",
+  "chat_id": "chat_541b3aa895",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "I added my carrier account but it still asks me to enter credentials every time i create a label?"
+ },
+ {
+  "id": "q0163",
+  "asked_at": "2026-09-18T02:30:00+00:00",
+  "chat_id": "chat_4df015ddab",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "can multiple users share the same plan or is it user-based pricing?"
+ },
+ {
+  "id": "q0357",
+  "asked_at": "2026-09-18T02:44:00+00:00",
+  "chat_id": "chat_9024250112",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "cuando activo la verificación de dos pasos, no me llega el código, que hago?"
+ },
+ {
+  "id": "q0144",
+  "asked_at": "2026-09-18T02:48:00+00:00",
+  "chat_id": "chat_82a8cce559",
+  "plan": "growth",
+  "page": "/app",
+  "text": "hey, i see the free plan says limited labels - what’s the exact limit?"
+ },
+ {
+  "id": "q0301",
+  "asked_at": "2026-09-18T03:28:00+00:00",
+  "chat_id": "chat_bc473a4656",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "What happens if CSV import file is missing required columns?"
+ },
+ {
+  "id": "q0374",
+  "asked_at": "2026-09-18T03:36:00+00:00",
+  "chat_id": "chat_022fdcf501",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "Hi, can I have different pickup locations for different stores under one team account? How does that work exactly?"
+ },
+ {
+  "id": "q0304",
+  "asked_at": "2026-09-18T03:56:00+00:00",
+  "chat_id": "chat_2243e695f6",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "labels limit? that’s so frustrating, i just want to print 200 labels without extra fees"
+ },
+ {
+  "id": "q0085",
+  "asked_at": "2026-09-18T04:25:00+00:00",
+  "chat_id": "chat_4287e7fac0",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "how do i disable returns for specific products in the portal?"
+ },
+ {
+  "id": "q0311",
+  "asked_at": "2026-09-18T05:27:00+00:00",
+  "chat_id": "chat_925aa8a4f8",
+  "plan": "anonymous",
+  "page": "/docs/tracking-page",
+  "text": "ich verstehe nicht, warum meine trackingnummer nicht funktioniert, können sie helfen?"
+ },
+ {
+  "id": "q0330",
+  "asked_at": "2026-09-18T05:59:00+00:00",
+  "chat_id": "chat_3b38d61aeb",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "how do i print packing slips in spanish?"
+ },
+ {
+  "id": "q0252",
+  "asked_at": "2026-09-18T06:01:00+00:00",
+  "chat_id": "chat_360393ae98",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "is there any way to bulk download all return labels created in a month?"
+ },
+ {
+  "id": "q0063",
+  "asked_at": "2026-09-18T06:47:00+00:00",
+  "chat_id": "chat_733b900283",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "does this app manage multiple carriers or am i stuck with one only?"
+ },
+ {
+  "id": "q0465",
+  "asked_at": "2026-09-18T07:25:00+00:00",
+  "chat_id": "chat_c8cee5fb94",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "i want to print packing slips combined with shipping labels in one PDF, is that possible?"
+ },
+ {
+  "id": "q0188",
+  "asked_at": "2026-09-18T07:41:00+00:00",
+  "chat_id": "chat_17c76de373",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "i linked my ups account but it doesnt show my negotiated rates, only standard ones"
+ },
+ {
+  "id": "q0457",
+  "asked_at": "2026-09-18T07:48:00+00:00",
+  "chat_id": "chat_b6891d4917",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "hi i’m new and don’t understand the pricing. can i print labels only when i have orders?"
+ },
+ {
+  "id": "q0314",
+  "asked_at": "2026-09-18T08:07:00+00:00",
+  "chat_id": "chat_e670bf4471",
+  "plan": "growth",
+  "page": "/app",
+  "text": "wie gebe ich lithiumbatterien korrekt auf dem zollformular an?"
+ },
+ {
+  "id": "q0156",
+  "asked_at": "2026-09-18T09:30:00+00:00",
+  "chat_id": "chat_5040542c91",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "i keep getting error - ‘HS code invalid’ when i enter the code for batteries!"
+ },
+ {
+  "id": "q0459",
+  "asked_at": "2026-09-18T09:42:00+00:00",
+  "chat_id": "chat_a24eeb27fb",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "adding team accounts: do I have to pay extra for every user added?"
+ },
+ {
+  "id": "q0390",
+  "asked_at": "2026-09-18T10:07:00+00:00",
+  "chat_id": "chat_41adfb52be",
+  "plan": "pro",
+  "page": "/app/settings/carriers",
+  "text": "is there any limit on number of carrier accounts i can add per store?"
+ },
+ {
+  "id": "q0472",
+  "asked_at": "2026-09-18T10:12:00+00:00",
+  "chat_id": "chat_4cffe1432a",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "woo commerce plugin version compatible with Parcelly?"
+ },
+ {
+  "id": "q0125",
+  "asked_at": "2026-09-18T10:15:00+00:00",
+  "chat_id": "chat_ff61b121c3",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "can u explain the insurance policy in detail? i sell fragile items and worried about damages"
+ },
+ {
+  "id": "q0042",
+  "asked_at": "2026-09-18T10:31:00+00:00",
+  "chat_id": "chat_6f4f1bcdbc",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "Is there a way to batch print shipping labels without opening each order individually?"
+ },
+ {
+  "id": "q0329",
+  "asked_at": "2026-09-18T10:33:00+00:00",
+  "chat_id": "chat_9812939688",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "wechseln der carrier konten während des versands möglich?"
+ },
+ {
+  "id": "q0346",
+  "asked_at": "2026-09-18T10:39:00+00:00",
+  "chat_id": "chat_d4c8344c3f",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "can I ship lithium batteries inside devices or do they need special handling?"
+ },
+ {
+  "id": "q0137",
+  "asked_at": "2026-09-18T11:13:00+00:00",
+  "chat_id": "chat_a5c29e2d16",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "why is it so hard to connect my shopify store? it keeps disconnecting randomly."
+ },
+ {
+  "id": "q0208",
+  "asked_at": "2026-09-18T11:14:00+00:00",
+  "chat_id": "chat_30545e59e8",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "team accounts: can two people ship using the same label number? seems to be causing confusion"
+ },
+ {
+  "id": "q0073",
+  "asked_at": "2026-09-18T11:42:00+00:00",
+  "chat_id": "chat_9dcef973cb",
+  "plan": "starter",
+  "page": "/app/returns",
+  "text": "returns portal shows wrong address for return labels, how do i fix the warehouse address?"
+ },
+ {
+  "id": "q0204",
+  "asked_at": "2026-09-18T11:45:00+00:00",
+  "chat_id": "chat_819d48809e",
+  "plan": "starter",
+  "page": "/app",
+  "text": "envio con correos de mexico, ¿como puedo agregar mi cuenta a parcelly?"
+ },
+ {
+  "id": "q0122",
+  "asked_at": "2026-09-18T12:25:00+00:00",
+  "chat_id": "chat_5dc087551d",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "como elimino una cuenta de carrier antigua que ya no uso?"
+ },
+ {
+  "id": "q0305",
+  "asked_at": "2026-09-18T12:25:00+00:00",
+  "chat_id": "chat_0865eea9f6",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "can u explain the difference between labels included and label credits?"
+ },
+ {
+  "id": "q0007",
+  "asked_at": "2026-09-18T12:49:00+00:00",
+  "chat_id": "chat_ce5f54bcfd",
+  "plan": "pro",
+  "page": "/app",
+  "text": "hey, i bought 10 labels and only used 7, can i get refund for remaining 3?"
+ },
+ {
+  "id": "q0384",
+  "asked_at": "2026-09-18T13:09:00+00:00",
+  "chat_id": "chat_0245df8758",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "the app deducted money but no label generated, will i get my money back?"
+ },
+ {
+  "id": "q0317",
+  "asked_at": "2026-09-18T14:36:00+00:00",
+  "chat_id": "chat_51f84d7327",
+  "plan": "pro",
+  "page": "/app",
+  "text": "2fa is so annoying, can I disable it for my account or for team accounts?"
+ },
+ {
+  "id": "q0192",
+  "asked_at": "2026-09-18T14:45:00+00:00",
+  "chat_id": "chat_30605012e7",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "can i bulk assign shipping providers via CSV import?"
+ },
+ {
+  "id": "q0119",
+  "asked_at": "2026-09-18T14:47:00+00:00",
+  "chat_id": "chat_0e53101414",
+  "plan": "growth",
+  "page": "/app/billing",
+  "text": "are label limits reset at the start of calendar month or billing cycle?"
+ },
+ {
+  "id": "q0203",
+  "asked_at": "2026-09-18T14:53:00+00:00",
+  "chat_id": "chat_ab7604b962",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "can parcelly handle carrier accounts for dropshipping scenarios with different recipients?"
+ },
+ {
+  "id": "q0354",
+  "asked_at": "2026-09-18T14:54:00+00:00",
+  "chat_id": "chat_512e595df2",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "i get timeout errors when parcelly tries to fetch rates from my carrier accounts, help!"
+ },
+ {
+  "id": "q0040",
+  "asked_at": "2026-09-18T15:21:00+00:00",
+  "chat_id": "chat_5f73b9e1dc",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "i’m on pro plan and i think i’m overcharged, can you check my usage?"
+ },
+ {
+  "id": "q0321",
+  "asked_at": "2026-09-18T16:42:00+00:00",
+  "chat_id": "chat_2ad916329e",
+  "plan": "pro",
+  "page": "/app",
+  "text": "Kann ich die Versandbenachrichtigungen so einstellen, dass sie nur bei Statusänderungen gesendet werden?"
+ },
+ {
+  "id": "q0324",
+  "asked_at": "2026-09-18T17:02:00+00:00",
+  "chat_id": "chat_757d195e34",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "my buyer from mexico says customs is holding their package, any advice?"
+ },
+ {
+  "id": "q0415",
+  "asked_at": "2026-09-18T17:25:00+00:00",
+  "chat_id": "chat_2f82d1dd26",
+  "plan": "pro",
+  "page": "/docs/international-shipping",
+  "text": "can you explain how to declare goods with batteries in customs? it's confusing!"
+ },
+ {
+  "id": "q0123",
+  "asked_at": "2026-09-18T17:37:00+00:00",
+  "chat_id": "chat_bb8d839ee2",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "my customers typed this: 'returnssss portal no funcionaa', what should i check first?"
+ },
+ {
+  "id": "q0220",
+  "asked_at": "2026-09-18T18:28:00+00:00",
+  "chat_id": "chat_9c4db22cef",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "the package got wet and some contents are ruined, do i file a damage claim through Parcelly or the carrier?"
+ },
+ {
+  "id": "q0034",
+  "asked_at": "2026-09-18T19:11:00+00:00",
+  "chat_id": "chat_8227c4b12f",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "how long does it take for postage balance top-up to reflect in app?"
+ },
+ {
+  "id": "q0478",
+  "asked_at": "2026-09-18T19:22:00+00:00",
+  "chat_id": "chat_f29149c2c0",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "my customers keep complaining that the return label QR code is not scanning, any fixes?"
+ },
+ {
+  "id": "q0038",
+  "asked_at": "2026-09-18T19:43:00+00:00",
+  "chat_id": "chat_cc6fa97197",
+  "plan": "growth",
+  "page": "/",
+  "text": "can unused postage on canceled shipments be refunded automatically?"
+ },
+ {
+  "id": "q0234",
+  "asked_at": "2026-09-18T19:50:00+00:00",
+  "chat_id": "chat_0bfb5ec22c",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "what's the difference between ‘non-hazardous’ and ‘hazardous’ batteries for shipping?"
+ },
+ {
+  "id": "q0182",
+  "asked_at": "2026-09-18T20:21:00+00:00",
+  "chat_id": "chat_d726b86251",
+  "plan": "pro",
+  "page": "/docs/international-shipping",
+  "text": "does parcelly do phone customer service or just chat?"
+ },
+ {
+  "id": "q0169",
+  "asked_at": "2026-09-18T20:58:00+00:00",
+  "chat_id": "chat_f5284bbb9e",
+  "plan": "growth",
+  "page": "/",
+  "text": "webhook not firing after shipment status update, what could be wrong?"
+ },
+ {
+  "id": "q0434",
+  "asked_at": "2026-09-18T20:59:00+00:00",
+  "chat_id": "chat_0989ace202",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "my package is stuck at customs what can i do to speed it up"
+ },
+ {
+  "id": "q0130",
+  "asked_at": "2026-09-18T21:28:00+00:00",
+  "chat_id": "chat_ae81837660",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "why does the app sometimes say my address is invalid when I copy-paste from google maps?"
+ },
+ {
+  "id": "q0400",
+  "asked_at": "2026-09-18T21:37:00+00:00",
+  "chat_id": "chat_0e0ba7850a",
+  "plan": "starter",
+  "page": "/app",
+  "text": "my team members keep deleting labels by mistake, is there a way to lock or archive them?"
+ },
+ {
+  "id": "q0294",
+  "asked_at": "2026-09-18T22:29:00+00:00",
+  "chat_id": "chat_f430121369",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "balance too low to create label but i was sure i had enough funds"
+ },
+ {
+  "id": "q0226",
+  "asked_at": "2026-09-18T22:30:00+00:00",
+  "chat_id": "chat_1acff567ce",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "my customers want to return items but don’t want a prepaid label, can i disable automatic label creation?"
+ },
+ {
+  "id": "q0174",
+  "asked_at": "2026-09-18T23:02:00+00:00",
+  "chat_id": "chat_ada147d40a",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "can i customize the text in the shipping notifications? customers keep asking why they get generic messages"
+ },
+ {
+  "id": "q0325",
+  "asked_at": "2026-09-18T23:29:00+00:00",
+  "chat_id": "chat_757d195e34",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "address validation keeps flagging perfectly fine addresses? what fields does it consider wrong?"
+ },
+ {
+  "id": "q0055",
+  "asked_at": "2026-09-18T23:35:00+00:00",
+  "chat_id": "chat_1df08a1fc8",
+  "plan": "growth",
+  "page": "/",
+  "text": "the HS code list is huge, how do I find the correct code quickly for my product?"
+ },
+ {
+  "id": "q0031",
+  "asked_at": "2026-09-18T23:47:00+00:00",
+  "chat_id": "chat_4204f53b23",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "does Parcelly support filling out hazardous materials forms for batteries?"
+ },
+ {
+  "id": "q0058",
+  "asked_at": "2026-09-19T00:42:00+00:00",
+  "chat_id": "chat_54df80239d",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "feedex or fedex? why does it not recognize my fedex account??"
+ },
+ {
+  "id": "q0303",
+  "asked_at": "2026-09-19T01:06:00+00:00",
+  "chat_id": "chat_2243e695f6",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "when I import csv the system splits one order into multiple, how to fix?"
+ },
+ {
+  "id": "q0248",
+  "asked_at": "2026-09-19T01:59:00+00:00",
+  "chat_id": "chat_f455601f55",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "csv file imported but some addresses missing, why?"
+ },
+ {
+  "id": "q0066",
+  "asked_at": "2026-09-19T02:01:00+00:00",
+  "chat_id": "chat_c74a6bbb32",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "can you store my inventory in your warehouse?"
+ },
+ {
+  "id": "q0468",
+  "asked_at": "2026-09-19T02:05:00+00:00",
+  "chat_id": "chat_1df79cafbe",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "can I use personal and business carrier accounts in parallel on Parcelly?"
+ },
+ {
+  "id": "q0105",
+  "asked_at": "2026-09-19T02:19:00+00:00",
+  "chat_id": "chat_3592f61df2",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "how do you set default carrier account per order type? example: priority orders use fedex, standard usps"
+ },
+ {
+  "id": "q0152",
+  "asked_at": "2026-09-19T03:25:00+00:00",
+  "chat_id": "chat_3c2bc1953d",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "wie lange dauert die erstattung bei einem versicherten verlorenen paket?"
+ },
+ {
+  "id": "q0339",
+  "asked_at": "2026-09-19T03:28:00+00:00",
+  "chat_id": "chat_7c810d52c2",
+  "plan": "growth",
+  "page": "/",
+  "text": "wie richte ich webhook für status updates ein? brauche schritt für schritt anleitung"
+ },
+ {
+  "id": "q0077",
+  "asked_at": "2026-09-19T03:41:00+00:00",
+  "chat_id": "chat_f0a73c70cb",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "why does international shipping with batteries take so long, can i speed it up?"
+ },
+ {
+  "id": "q0114",
+  "asked_at": "2026-09-19T03:51:00+00:00",
+  "chat_id": "chat_e011dedc89",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "does parcelly support fragile item handling instructions on labels?"
+ },
+ {
+  "id": "q0308",
+  "asked_at": "2026-09-19T03:55:00+00:00",
+  "chat_id": "chat_304ad240f1",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "settings for dpi on thermal printer for best label clarity?"
+ },
+ {
+  "id": "q0313",
+  "asked_at": "2026-09-19T04:10:00+00:00",
+  "chat_id": "chat_e670bf4471",
+  "plan": "growth",
+  "page": "/app",
+  "text": "cuanto cuesta el plan con mas etiquetas por mes?"
+ },
+ {
+  "id": "q0309",
+  "asked_at": "2026-09-19T04:41:00+00:00",
+  "chat_id": "chat_90a26e184d",
+  "plan": "growth",
+  "page": "/app",
+  "text": "i have a brother ql-810w, how do i connect it to parcelly on wifi?"
+ },
+ {
+  "id": "q0165",
+  "asked_at": "2026-09-19T05:10:00+00:00",
+  "chat_id": "chat_96aec6a59d",
+  "plan": "anonymous",
+  "page": "/docs/api",
+  "text": "i need to bulk update shipment statuses via api, is there an endpoint for that or do i have to update individually?"
+ },
+ {
+  "id": "q0432",
+  "asked_at": "2026-09-19T05:26:00+00:00",
+  "chat_id": "chat_aa6b7506dd",
+  "plan": "anonymous",
+  "page": "/app",
+  "text": "what’s the max number of labels i can create per month?"
+ },
+ {
+  "id": "q0356",
+  "asked_at": "2026-09-19T06:34:00+00:00",
+  "chat_id": "chat_db948528d0",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "can i automate label printing for Shopify orders with Parcelly?"
+ },
+ {
+  "id": "q0129",
+  "asked_at": "2026-09-19T06:35:00+00:00",
+  "chat_id": "chat_4f97f492fd",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "do i have to install a plugin on woo commerce for parcelly?"
+ },
+ {
+  "id": "q0380",
+  "asked_at": "2026-09-19T06:39:00+00:00",
+  "chat_id": "chat_865c919d40",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "Is it possible to edit carrier account details after linking or do I have to delete and re-add?"
+ },
+ {
+  "id": "q0332",
+  "asked_at": "2026-09-19T06:43:00+00:00",
+  "chat_id": "chat_b260180d41",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "i accidentally typed wrong shipping address and label was rejected, refund?"
+ },
+ {
+  "id": "q0443",
+  "asked_at": "2026-09-19T06:53:00+00:00",
+  "chat_id": "chat_68c6323fae",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "me sale que ya pasé el límite, pero no he imprimido más etiquetas que las que necesito, help!"
+ },
+ {
+  "id": "q0452",
+  "asked_at": "2026-09-19T07:50:00+00:00",
+  "chat_id": "chat_c0498ae5df",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "do you support Deutsche Post carrier accounts?"
+ },
+ {
+  "id": "q0412",
+  "asked_at": "2026-09-19T07:56:00+00:00",
+  "chat_id": "chat_6f8cf702f4",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "I need to print labels in bulk but don’t want to overpay, what plan suits best?"
+ },
+ {
+  "id": "q0257",
+  "asked_at": "2026-09-19T08:23:00+00:00",
+  "chat_id": "chat_62e05bc89d",
+  "plan": "anonymous",
+  "page": "/app/settings/integrations",
+  "text": "Etsy integration, do I need to authenticate every 30 days?"
+ },
+ {
+  "id": "q0228",
+  "asked_at": "2026-09-19T08:52:00+00:00",
+  "chat_id": "chat_b677b73ca6",
+  "plan": "starter",
+  "page": "/",
+  "text": "how to verify webhook signature to make sure the payloads are really from parcelly?"
+ },
+ {
+  "id": "q0290",
+  "asked_at": "2026-09-19T09:04:00+00:00",
+  "chat_id": "chat_b367e2242e",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "my package never arrived and the tracking says delivered, what can i do now?"
+ },
+ {
+  "id": "q0231",
+  "asked_at": "2026-09-19T09:05:00+00:00",
+  "chat_id": "chat_ec07bec41c",
+  "plan": "starter",
+  "page": "/docs/api",
+  "text": "sending requests to your api with curl, sometimes responses are delayed — is this normal or a server issue?"
+ },
+ {
+  "id": "q0175",
+  "asked_at": "2026-09-19T09:12:00+00:00",
+  "chat_id": "chat_ada147d40a",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "sending multiple lithium batteries together, how does that affect customs declarations?"
+ },
+ {
+  "id": "q0062",
+  "asked_at": "2026-09-19T09:20:00+00:00",
+  "chat_id": "chat_9b0f5837bb",
+  "plan": "starter",
+  "page": "/docs/api",
+  "text": "does the api provide webhook event retry logs or any debug info accessible via dashboard?"
+ },
+ {
+  "id": "q0255",
+  "asked_at": "2026-09-19T09:44:00+00:00",
+  "chat_id": "chat_62e05bc89d",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "can parcelly manage my stock levels or just shipping?"
+ },
+ {
+  "id": "q0442",
+  "asked_at": "2026-09-19T10:00:00+00:00",
+  "chat_id": "chat_d47f17289b",
+  "plan": "anonymous",
+  "page": "/app/shipments",
+  "text": "oops, bought label without insurance, can you add it after shipping or am i out of luck??"
+ },
+ {
+  "id": "q0050",
+  "asked_at": "2026-09-19T10:13:00+00:00",
+  "chat_id": "chat_a288142159",
+  "plan": "growth",
+  "page": "/docs/api",
+  "text": "how do i authenticate api requests? have been stuck on this for hours"
+ },
+ {
+  "id": "q0244",
+  "asked_at": "2026-09-19T10:16:00+00:00",
+  "chat_id": "chat_99ffb71783",
+  "plan": "starter",
+  "page": "/app",
+  "text": "i want to dropship products directly from suppliers; can your app help with that?"
+ },
+ {
+  "id": "q0473",
+  "asked_at": "2026-09-19T10:39:00+00:00",
+  "chat_id": "chat_8847c0ece1",
+  "plan": "anonymous",
+  "page": "/docs/api",
+  "text": "sometimes shipping rates show as zero, could it be a problem with carrier api settings?"
+ },
+ {
+  "id": "q0464",
+  "asked_at": "2026-09-19T10:51:00+00:00",
+  "chat_id": "chat_199377cb82",
+  "plan": "starter",
+  "page": "/",
+  "text": "i can’t find the right HS code for small electronic parts that contain batteries, halp!"
+ },
+ {
+  "id": "q0358",
+  "asked_at": "2026-09-19T11:04:00+00:00",
+  "chat_id": "chat_ff68d985ef",
+  "plan": "starter",
+  "page": "/app",
+  "text": "can parcelly update my store automatically when an order ships?"
+ },
+ {
+  "id": "q0242",
+  "asked_at": "2026-09-19T11:29:00+00:00",
+  "chat_id": "chat_211e7b05d7",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "import csv file not working, keeps showing error, help!"
+ },
+ {
+  "id": "q0359",
+  "asked_at": "2026-09-19T11:38:00+00:00",
+  "chat_id": "chat_805e51594e",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "my package is marked damaged, can i get my money back or do i need photos first?"
+ },
+ {
+  "id": "q0281",
+  "asked_at": "2026-09-19T12:28:00+00:00",
+  "chat_id": "chat_17a57b7f56",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "i'm shipping a drone with removable battery, how should i fill customs details?"
+ },
+ {
+  "id": "q0450",
+  "asked_at": "2026-09-19T12:31:00+00:00",
+  "chat_id": "chat_689807150f",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "can i limit the return window to 14 days only in the returns portal?"
+ },
+ {
+  "id": "q0053",
+  "asked_at": "2026-09-19T13:27:00+00:00",
+  "chat_id": "chat_c7c103aa0e",
+  "plan": "pro",
+  "page": "/app",
+  "text": "puedo importar mi archivo CSV con órdenes antigas a Parcelly?"
+ },
+ {
+  "id": "q0386",
+  "asked_at": "2026-09-19T13:38:00+00:00",
+  "chat_id": "chat_adfa39359a",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "why is my receipt showing double amount billed?"
+ },
+ {
+  "id": "q0347",
+  "asked_at": "2026-09-19T13:46:00+00:00",
+  "chat_id": "chat_d4c8344c3f",
+  "plan": "growth",
+  "page": "/app",
+  "text": "why does my team account not let me add labels from other stores linked to same email?"
+ },
+ {
+  "id": "q0287",
+  "asked_at": "2026-09-19T14:31:00+00:00",
+  "chat_id": "chat_4feef92460",
+  "plan": "anonymous",
+  "page": "/docs/api",
+  "text": "can i change the webhook url on the fly via the api or do i have to do it manually in the dashboard?"
+ },
+ {
+  "id": "q0377",
+  "asked_at": "2026-09-19T14:55:00+00:00",
+  "chat_id": "chat_701112f691",
+  "plan": "growth",
+  "page": "/app",
+  "text": "buenas! como activo la validacion de direcciones? tengo clientes que ponen direcciones mal escritas y mis paquetes no llegan"
+ },
+ {
+  "id": "q0162",
+  "asked_at": "2026-09-19T15:08:00+00:00",
+  "chat_id": "chat_4df015ddab",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "where do i upload my brand colors for the tracking page? all i see is default white background"
+ },
+ {
+  "id": "q0154",
+  "asked_at": "2026-09-19T15:47:00+00:00",
+  "chat_id": "chat_3c2bc1953d",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "my label paper rolls are 4 inches wide but printing only 3 inches wide labels, why?"
+ },
+ {
+  "id": "q0397",
+  "asked_at": "2026-09-19T16:03:00+00:00",
+  "chat_id": "chat_a794935902",
+  "plan": "pro",
+  "page": "/app",
+  "text": "How do I add multiple team members without sharing my password? I’m worried about security and also what if one person leaves the company?"
+ },
+ {
+  "id": "q0072",
+  "asked_at": "2026-09-19T16:31:00+00:00",
+  "chat_id": "chat_2261b180e0",
+  "plan": "starter",
+  "page": "/",
+  "text": "do i need to include msds or safety data sheets for batteries in shipment docs?"
+ },
+ {
+  "id": "q0366",
+  "asked_at": "2026-09-19T16:44:00+00:00",
+  "chat_id": "chat_3d1e55692d",
+  "plan": "growth",
+  "page": "/",
+  "text": "hello, i need help with shipping but no one responds?"
+ },
+ {
+  "id": "q0350",
+  "asked_at": "2026-09-19T16:47:00+00:00",
+  "chat_id": "chat_16337ed570",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "can i integrate the returns portal with my Shopify store checkout flow?"
+ },
+ {
+  "id": "q0224",
+  "asked_at": "2026-09-19T16:49:00+00:00",
+  "chat_id": "chat_5e3d994139",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "i tried to create a label but got multiple errors, does parcelly offer troubleshooting guides?"
+ },
+ {
+  "id": "q0019",
+  "asked_at": "2026-09-19T17:01:00+00:00",
+  "chat_id": "chat_0ab1d4937f",
+  "plan": "starter",
+  "page": "/docs/api",
+  "text": "api docs say you have example code but i can't find them anywhere, where are they?"
+ },
+ {
+  "id": "q0191",
+  "asked_at": "2026-09-19T17:03:00+00:00",
+  "chat_id": "chat_30605012e7",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "why do i have to declare the battery watt-hours on the customs form?"
+ },
+ {
+  "id": "q0462",
+  "asked_at": "2026-09-19T17:34:00+00:00",
+  "chat_id": "chat_199377cb82",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "label not printing on my zebra printer, what can I do?"
+ },
+ {
+  "id": "q0207",
+  "asked_at": "2026-09-19T17:52:00+00:00",
+  "chat_id": "chat_31e1d50ac0",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "does parcelly support woocommerce subscriptions orders shipping?"
+ },
+ {
+  "id": "q0486",
+  "asked_at": "2026-09-19T17:58:00+00:00",
+  "chat_id": "chat_2b08240419",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "How do I connect my UPS account to Parcelly?"
+ },
+ {
+  "id": "q0048",
+  "asked_at": "2026-09-19T18:07:00+00:00",
+  "chat_id": "chat_baa73e32f5",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "es posible imprimir etiquetas con impresoras termicas que no sean de marca conocida?"
+ },
+ {
+  "id": "q0084",
+  "asked_at": "2026-09-19T18:09:00+00:00",
+  "chat_id": "chat_472616b840",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "charging me even when no labels printed, pls fix this"
+ },
+ {
+  "id": "q0049",
+  "asked_at": "2026-09-19T18:15:00+00:00",
+  "chat_id": "chat_baa73e32f5",
+  "plan": "starter",
+  "page": "/app",
+  "text": "how do i import orders from etsy into parcelly? the instructions are not clear."
+ },
+ {
+  "id": "q0421",
+  "asked_at": "2026-09-19T18:21:00+00:00",
+  "chat_id": "chat_76e886ae89",
+  "plan": "growth",
+  "page": "/docs",
+  "text": "si necesito factura para gastos, cómo la puedo descargar?"
+ },
+ {
+  "id": "q0476",
+  "asked_at": "2026-09-19T18:39:00+00:00",
+  "chat_id": "chat_b32f9dfd7d",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "help! my balance says zero but i didn't use any labels recently"
+ },
+ {
+  "id": "q0222",
+  "asked_at": "2026-09-19T18:58:00+00:00",
+  "chat_id": "chat_6b679ed054",
+  "plan": "growth",
+  "page": "/app",
+  "text": "i have a lipo battery - can i ship it by air or only by ground?"
+ },
+ {
+  "id": "q0292",
+  "asked_at": "2026-09-19T19:00:00+00:00",
+  "chat_id": "chat_4f2879bfe8",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "can you print packing slips for gift orders with custom messages?"
+ },
+ {
+  "id": "q0054",
+  "asked_at": "2026-09-19T19:05:00+00:00",
+  "chat_id": "chat_1df08a1fc8",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "shipping with insurance, how soon can i expect reimbursement if package is lost or broken?"
+ },
+ {
+  "id": "q0230",
+  "asked_at": "2026-09-19T19:50:00+00:00",
+  "chat_id": "chat_4826d4b066",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "how can i add a note instructing my customers to repack items properly before returning?"
+ },
+ {
+  "id": "q0093",
+  "asked_at": "2026-09-19T20:00:00+00:00",
+  "chat_id": "chat_cdfb0142d1",
+  "plan": "anonymous",
+  "page": "/app/shipments",
+  "text": "puedo cambiar la dirección de recogida despues de haber programado el pickup?"
+ },
+ {
+  "id": "q0241",
+  "asked_at": "2026-09-19T20:07:00+00:00",
+  "chat_id": "chat_8a7e6e33e1",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "does parcelly handle customs clearance or just the label creation?"
+ },
+ {
+  "id": "q0336",
+  "asked_at": "2026-09-19T20:35:00+00:00",
+  "chat_id": "chat_8cf6329cee",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "is it possible to add FAQ or help links on the tracking page?"
+ },
+ {
+  "id": "q0170",
+  "asked_at": "2026-09-19T20:37:00+00:00",
+  "chat_id": "chat_d13dd32ebe",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "sending gift internationally, do I need to fill customs forms and HS codes?"
+ },
+ {
+  "id": "q0036",
+  "asked_at": "2026-09-19T20:48:00+00:00",
+  "chat_id": "chat_8227c4b12f",
+  "plan": "growth",
+  "page": "/app",
+  "text": "help! my dhl account won't sync, it says invalid credentials but im sure they are correct"
+ },
+ {
+  "id": "q0446",
+  "asked_at": "2026-09-19T21:03:00+00:00",
+  "chat_id": "chat_5648bfb0fb",
+  "plan": "growth",
+  "page": "/",
+  "text": "does parcelly provide packaging materials or just software?"
+ },
+ {
+  "id": "q0389",
+  "asked_at": "2026-09-19T22:30:00+00:00",
+  "chat_id": "chat_df478302f7",
+  "plan": "growth",
+  "page": "/app",
+  "text": "rezensionen zu den preisen, find es etwas teuer, gibt es bessere pläne?"
+ },
+ {
+  "id": "q0477",
+  "asked_at": "2026-09-19T22:33:00+00:00",
+  "chat_id": "chat_b32f9dfd7d",
+  "plan": "starter",
+  "page": "/app/billing",
+  "text": "billing question: if i upgrade plan, does my unused balance transfer?"
+ },
+ {
+  "id": "q0198",
+  "asked_at": "2026-09-19T22:39:00+00:00",
+  "chat_id": "chat_75267aaae8",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "Shopify tracking updates not showing in customer emails"
+ },
+ {
+  "id": "q0256",
+  "asked_at": "2026-09-19T22:43:00+00:00",
+  "chat_id": "chat_62e05bc89d",
+  "plan": "anonymous",
+  "page": "/app/returns",
+  "text": "do i need to enable something in the settings before the returns portal works?"
+ },
+ {
+  "id": "q0011",
+  "asked_at": "2026-09-19T23:30:00+00:00",
+  "chat_id": "chat_f6ba00edda",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "batteries shipped inside devices need different hs codes than batteries alone?"
+ },
+ {
+  "id": "q0395",
+  "asked_at": "2026-09-19T23:57:00+00:00",
+  "chat_id": "chat_b6ae5a0c05",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "i have a problem: label printed with wrong address, can i cancel or reprint?"
+ },
+ {
+  "id": "q0431",
+  "asked_at": "2026-09-19T23:58:00+00:00",
+  "chat_id": "chat_ef06cd87de",
+  "plan": "anonymous",
+  "page": "/app/settings/integrations",
+  "text": "Shopify integration suddenly stopped working, no updates from Parcelly?"
+ },
+ {
+  "id": "q0387",
+  "asked_at": "2026-09-20T00:56:00+00:00",
+  "chat_id": "chat_3e880765a2",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "can i use Parcelly to ship spare batteries internationally, or only devices with batteries?"
+ },
+ {
+  "id": "q0245",
+  "asked_at": "2026-09-20T01:35:00+00:00",
+  "chat_id": "chat_131938e8a2",
+  "plan": "starter",
+  "page": "/app",
+  "text": "ich bekomme keine webhook benachrichtigungen seit gestern, ist bei parcelly was ausgefallen?"
+ },
+ {
+  "id": "q0147",
+  "asked_at": "2026-09-20T01:59:00+00:00",
+  "chat_id": "chat_94b8410809",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "what does parcelly not do? i want a full shipping and fulfillment solution."
+ },
+ {
+  "id": "q0023",
+  "asked_at": "2026-09-20T02:36:00+00:00",
+  "chat_id": "chat_d9f3181301",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "why do customers sometimes get tracking notifications multiple times? can i control the frequency?"
+ },
+ {
+  "id": "q0211",
+  "asked_at": "2026-09-20T03:25:00+00:00",
+  "chat_id": "chat_1a9c5c047a",
+  "plan": "starter",
+  "page": "/app",
+  "text": "wie kann ich das rückgabeportal anpassen, damit kunden nur bestimmte artikel zurücksenden?"
+ },
+ {
+  "id": "q0151",
+  "asked_at": "2026-09-20T03:38:00+00:00",
+  "chat_id": "chat_37bd8af346",
+  "plan": "growth",
+  "page": "/app/shipments",
+  "text": "is there a way to set recurring pickups so I don’t have to request every day?"
+ },
+ {
+  "id": "q0092",
+  "asked_at": "2026-09-20T04:35:00+00:00",
+  "chat_id": "chat_a4db81054a",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "can the notification SMS be customized with my store name and phone number?"
+ },
+ {
+  "id": "q0233",
+  "asked_at": "2026-09-20T04:39:00+00:00",
+  "chat_id": "chat_9391194204",
+  "plan": "anonymous",
+  "page": "/app/shipments",
+  "text": "pickup scheduled but it still says ‘pending’, how long does it usually take to confirm?"
+ },
+ {
+  "id": "q0451",
+  "asked_at": "2026-09-20T04:40:00+00:00",
+  "chat_id": "chat_c0498ae5df",
+  "plan": "starter",
+  "page": "/",
+  "text": "i want to know about the cheapest plan with at least 100 labels monthly"
+ },
+ {
+  "id": "q0355",
+  "asked_at": "2026-09-20T05:38:00+00:00",
+  "chat_id": "chat_db948528d0",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "my shipment is delayed and now the customer wants a refund due to damage, how does your app handle this?"
+ },
+ {
+  "id": "q0440",
+  "asked_at": "2026-09-20T05:57:00+00:00",
+  "chat_id": "chat_2ef0ca97da",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "international shipping label not generating, keeps erroring out when I add the customs info"
+ },
+ {
+  "id": "q0402",
+  "asked_at": "2026-09-20T06:01:00+00:00",
+  "chat_id": "chat_0e0ba7850a",
+  "plan": "starter",
+  "page": "/pricing",
+  "text": "can i connect parcelly with my ERP system directly?"
+ },
+ {
+  "id": "q0249",
+  "asked_at": "2026-09-20T06:07:00+00:00",
+  "chat_id": "chat_f455601f55",
+  "plan": "pro",
+  "page": "/app",
+  "text": "i have multiple stores, do i pay per store or per account?"
+ },
+ {
+  "id": "q0394",
+  "asked_at": "2026-09-20T06:17:00+00:00",
+  "chat_id": "chat_b6ae5a0c05",
+  "plan": "starter",
+  "page": "/app/shipments",
+  "text": "pickup options? i only see 'drop off' on the app"
+ },
+ {
+  "id": "q0482",
+  "asked_at": "2026-09-20T07:10:00+00:00",
+  "chat_id": "chat_30a01f9841",
+  "plan": "pro",
+  "page": "/",
+  "text": "how do i set up multiple user accounts for my employees in parcelly?"
+ },
+ {
+  "id": "q0008",
+  "asked_at": "2026-09-20T07:49:00+00:00",
+  "chat_id": "chat_f6ba00edda",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "wie kann ich im parcelly app die druckereinstellungen ändern?"
+ },
+ {
+  "id": "q0318",
+  "asked_at": "2026-09-20T08:11:00+00:00",
+  "chat_id": "chat_51f84d7327",
+  "plan": "pro",
+  "page": "/",
+  "text": "quiero saber como conectar mi tienda Etsy a Parcelly"
+ },
+ {
+  "id": "q0396",
+  "asked_at": "2026-09-20T08:23:00+00:00",
+  "chat_id": "chat_b6ae5a0c05",
+  "plan": "starter",
+  "page": "/",
+  "text": "how do i upgrade my plan? and will i be charged immediately?"
+ },
+ {
+  "id": "q0205",
+  "asked_at": "2026-09-20T08:26:00+00:00",
+  "chat_id": "chat_9af09d1b1b",
+  "plan": "anonymous",
+  "page": "/docs/api",
+  "text": "does your api support multipart/form-data for label uploads?"
+ },
+ {
+  "id": "q0215",
+  "asked_at": "2026-09-20T09:29:00+00:00",
+  "chat_id": "chat_6b38942f01",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "what details do customs forms need for shipping rechargeable batteries?"
+ },
+ {
+  "id": "q0483",
+  "asked_at": "2026-09-20T09:30:00+00:00",
+  "chat_id": "chat_dcc509ba93",
+  "plan": "growth",
+  "page": "/docs/tracking-page",
+  "text": "the tracking page says 'Your parcel is on its way' but the color scheme is not matching my brand, how do i fix?"
+ },
+ {
+  "id": "q0061",
+  "asked_at": "2026-09-20T09:37:00+00:00",
+  "chat_id": "chat_e114fc98fc",
+  "plan": "pro",
+  "page": "/docs/api",
+  "text": "hi, new to parcelly api, how do i generate an api key and is there a limit to calls per minute?"
+ },
+ {
+  "id": "q0316",
+  "asked_at": "2026-09-20T09:54:00+00:00",
+  "chat_id": "chat_51f84d7327",
+  "plan": "pro",
+  "page": "/docs",
+  "text": "puedo cambiar el idioma del portal de devoluciones para mis clientes?"
+ },
+ {
+  "id": "q0102",
+  "asked_at": "2026-09-20T10:11:00+00:00",
+  "chat_id": "chat_0d944b1eeb",
+  "plan": "starter",
+  "page": "/app",
+  "text": "Mein Teamkonto zeigt nicht alle Pakete an, wie kann ich das beheben?"
+ },
+ {
+  "id": "q0393",
+  "asked_at": "2026-09-20T10:27:00+00:00",
+  "chat_id": "chat_fda52b629f",
+  "plan": "pro",
+  "page": "/app/labels",
+  "text": "thermal printer only prints blank labels, any ideas?"
+ },
+ {
+  "id": "q0444",
+  "asked_at": "2026-09-20T10:37:00+00:00",
+  "chat_id": "chat_d5b9291efb",
+  "plan": "pro",
+  "page": "/pricing",
+  "text": "error 403 when connecting Amazon store, is my IP blocked?"
+ },
+ {
+  "id": "q0099",
+  "asked_at": "2026-09-20T10:52:00+00:00",
+  "chat_id": "chat_5d0a731439",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "can I print multiple labels at once or do I have to do them one by one?"
+ },
+ {
+  "id": "q0423",
+  "asked_at": "2026-09-20T11:04:00+00:00",
+  "chat_id": "chat_fa7ff7e583",
+  "plan": "growth",
+  "page": "/app/settings/carriers",
+  "text": "How can I tell which carrier account Parcelly uses if i have several connected?"
+ },
+ {
+  "id": "q0005",
+  "asked_at": "2026-09-20T11:16:00+00:00",
+  "chat_id": "chat_d633ebea01",
+  "plan": "growth",
+  "page": "/app",
+  "text": "i've linked my usps account but the rates seem wrong, is there a delay in syncing?"
+ },
+ {
+  "id": "q0385",
+  "asked_at": "2026-09-20T11:18:00+00:00",
+  "chat_id": "chat_967b425591",
+  "plan": "pro",
+  "page": "/docs",
+  "text": "Ich kann mein DHL Konto nicht verknüpfen, was mache ich falsch?"
+ },
+ {
+  "id": "q0056",
+  "asked_at": "2026-09-20T11:36:00+00:00",
+  "chat_id": "chat_1df08a1fc8",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "i’m new here, can someone walk me through the steps to insure and then claim for a lost parcel?"
+ },
+ {
+  "id": "q0194",
+  "asked_at": "2026-09-20T12:36:00+00:00",
+  "chat_id": "chat_54ace4d2e0",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "why does the notification email show the tracking link in blue, can i change the color or make it a button?"
+ },
+ {
+  "id": "q0253",
+  "asked_at": "2026-09-20T12:48:00+00:00",
+  "chat_id": "chat_c9c15dd55d",
+  "plan": "starter",
+  "page": "/app/settings/carriers",
+  "text": "what's the best way to update carrier account passwords when they expire?"
+ },
+ {
+  "id": "q0438",
+  "asked_at": "2026-09-20T12:59:00+00:00",
+  "chat_id": "chat_975333c6cf",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "how do i set up the returns portal for my customers?"
+ },
+ {
+  "id": "q0196",
+  "asked_at": "2026-09-20T13:25:00+00:00",
+  "chat_id": "chat_2b9491e1ed",
+  "plan": "growth",
+  "page": "/docs/international-shipping",
+  "text": "etsy orders missing custom buyer notes after syncing with Parcelly"
+ },
+ {
+  "id": "q0401",
+  "asked_at": "2026-09-20T13:28:00+00:00",
+  "chat_id": "chat_0e0ba7850a",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "price for additional label bundles? i only want to pay for what i use."
+ },
+ {
+  "id": "q0338",
+  "asked_at": "2026-09-20T13:53:00+00:00",
+  "chat_id": "chat_8cf6329cee",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "my customers say they can’t find the return option on their order page, help!"
+ },
+ {
+  "id": "q0002",
+  "asked_at": "2026-09-20T13:59:00+00:00",
+  "chat_id": "chat_58edca9733",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "What HS code should I use for sending phone batteries overseas?"
+ },
+ {
+  "id": "q0254",
+  "asked_at": "2026-09-20T13:59:00+00:00",
+  "chat_id": "chat_e0d5536db9",
+  "plan": "anonymous",
+  "page": "/docs",
+  "text": "what exactly does the webhook payload look like for a confirmed delivery event?"
+ },
+ {
+  "id": "q0284",
+  "asked_at": "2026-09-20T14:16:00+00:00",
+  "chat_id": "chat_38c1e9fd53",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "mehrere labels gekauft, aber nur einige genutzt, wie bekomme ich gutschrift?"
+ },
+ {
+  "id": "q0411",
+  "asked_at": "2026-09-20T15:26:00+00:00",
+  "chat_id": "chat_4f7774f12a",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "after updating parcelly app, labels won't print anymore on brother ql-700"
+ },
+ {
+  "id": "q0365",
+  "asked_at": "2026-09-20T15:27:00+00:00",
+  "chat_id": "chat_fc9071e61e",
+  "plan": "growth",
+  "page": "/app",
+  "text": "can't get invoice emailed, need for accounting purposes"
+ },
+ {
+  "id": "q0043",
+  "asked_at": "2026-09-20T15:36:00+00:00",
+  "chat_id": "chat_6f4f1bcdbc",
+  "plan": "anonymous",
+  "page": "/app/labels",
+  "text": "can i print labels directly from smartphone with parcelly or do i need laptop?"
+ },
+ {
+  "id": "q0014",
+  "asked_at": "2026-09-20T16:10:00+00:00",
+  "chat_id": "chat_fff994290a",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "is the portal compatible with all carriers or just select ones?"
+ },
+ {
+  "id": "q0009",
+  "asked_at": "2026-09-20T16:24:00+00:00",
+  "chat_id": "chat_f6ba00edda",
+  "plan": "anonymous",
+  "page": "/app/shipments",
+  "text": "insurance claim form not loading on your site, is there a direct link or email i can use?"
+ },
+ {
+  "id": "q0435",
+  "asked_at": "2026-09-20T16:26:00+00:00",
+  "chat_id": "chat_975333c6cf",
+  "plan": "starter",
+  "page": "/app/labels",
+  "text": "does the free plan let me print any labels or just test labels?"
+ },
+ {
+  "id": "q0113",
+  "asked_at": "2026-09-20T17:24:00+00:00",
+  "chat_id": "chat_e011dedc89",
+  "plan": "anonymous",
+  "page": "/",
+  "text": "i want to import historical order data via CSV, max file size?"
+ },
+ {
+  "id": "q0269",
+  "asked_at": "2026-09-20T18:14:00+00:00",
+  "chat_id": "chat_8fc21328bf",
+  "plan": "starter",
+  "page": "/docs",
+  "text": "forgot my 2fa code and cant login, please help asap"
+ },
+ {
+  "id": "q0202",
+  "asked_at": "2026-09-20T18:30:00+00:00",
+  "chat_id": "chat_ab7604b962",
+  "plan": "anonymous",
+  "page": "/pricing",
+  "text": "can i set up recurring shipments for subscription boxes via parcelly?"
+ },
+ {
+  "id": "q0470",
+  "asked_at": "2026-09-20T18:58:00+00:00",
+  "chat_id": "chat_1df79cafbe",
+  "plan": "growth",
+  "page": "/app/labels",
+  "text": "label printing fails after i updated my UPS account info, what to do now?"
+ },
+ {
+  "id": "q0150",
+  "asked_at": "2026-09-20T19:37:00+00:00",
+  "chat_id": "chat_37bd8af346",
+  "plan": "growth",
+  "page": "/pricing",
+  "text": "I was charged twice for the same label, can I get a refund or what do I do?"
+ },
+ {
+  "id": "q0103",
+  "asked_at": "2026-09-20T19:38:00+00:00",
+  "chat_id": "chat_fe515cc56f",
+  "plan": "growth",
+  "page": "/app/returns",
+  "text": "the return portal is generating duplicate labels for the same order, what causes that?"
+ },
+ {
+  "id": "q0425",
+  "asked_at": "2026-09-20T19:48:00+00:00",
+  "chat_id": "chat_f3a52a82a2",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "my customer asked 'where is my package?' but i have no tracking info from parcelly, why?"
+ },
+ {
+  "id": "q0141",
+  "asked_at": "2026-09-20T19:58:00+00:00",
+  "chat_id": "chat_a714a76a09",
+  "plan": "pro",
+  "page": "/app/billing",
+  "text": "billing error? last payment deducted twice from my bank"
+ },
+ {
+  "id": "q0001",
+  "asked_at": "2026-09-20T20:05:00+00:00",
+  "chat_id": "chat_adbf84ccbc",
+  "plan": "starter",
+  "page": "/",
+  "text": "can your webhooks send data when a shipment is delayed? necesito que me explique por favor"
+ },
+ {
+  "id": "q0239",
+  "asked_at": "2026-09-20T20:09:00+00:00",
+  "chat_id": "chat_e5d76d66ed",
+  "plan": "anonymous",
+  "page": "/app/settings/carriers",
+  "text": "can i get a list of carriers that include insurance by default with Parcelly?"
+ },
+ {
+  "id": "q0157",
+  "asked_at": "2026-09-20T20:33:00+00:00",
+  "chat_id": "chat_e212395c6a",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "german customs requirements for batteries, any help please?"
+ },
+ {
+  "id": "q0229",
+  "asked_at": "2026-09-20T20:41:00+00:00",
+  "chat_id": "chat_b677b73ca6",
+  "plan": "starter",
+  "page": "/app/settings/integrations",
+  "text": "does Parcelly support amazon seller central integration?"
+ },
+ {
+  "id": "q0367",
+  "asked_at": "2026-09-20T22:42:00+00:00",
+  "chat_id": "chat_5457d774fb",
+  "plan": "starter",
+  "page": "/docs/tracking-page",
+  "text": "is there a way to embed the tracking page into my website instead of redirecting?"
+ },
+ {
+  "id": "q0045",
+  "asked_at": "2026-09-20T22:46:00+00:00",
+  "chat_id": "chat_33017d089d",
+  "plan": "starter",
+  "page": "/docs/international-shipping",
+  "text": "can you tell me the status of my customer's order #12345?"
+ },
+ {
+  "id": "q0492",
+  "asked_at": "2026-09-20T23:09:00+00:00",
+  "chat_id": "chat_1c18e01d35",
+  "plan": "anonymous",
+  "page": "/docs/international-shipping",
+  "text": "is there customer support number for billing issues, not just chat?"
+ }
+]

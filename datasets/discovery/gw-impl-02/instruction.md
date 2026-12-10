@@ -1,0 +1,1 @@
+Send this agent's model calls through a central gateway so cost per customer request is tracked and every call is logged. We still need to see the whole request, including the handoff and tool calls, as one unit. Pick the gateway and make the change.

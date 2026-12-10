@@ -1,0 +1,4755 @@
+[
+ {
+  "order_id": "NP-48234",
+  "customer_id": "C1000",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Ali",
+   "email": "alex.ali84@example.com",
+   "trail_club_member": true,
+   "address": "8789 Aspen Ave, Asheville, NC 28801"
+  },
+  "placed_at": "2026-07-05",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 129.0,
+  "shipping": 0.0,
+  "total": 129.0,
+  "shipping_method": "overnight",
+  "shipping_address": "8789 Aspen Ave, Asheville, NC 28801",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z2167889500",
+  "delivered_at": "2026-07-08"
+ },
+ {
+  "order_id": "NP-48248",
+  "customer_id": "C1000",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Ali",
+   "email": "alex.ali84@example.com",
+   "trail_club_member": true,
+   "address": "8789 Aspen Ave, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 7.5,
+  "shipping": 0.0,
+  "total": 7.5,
+  "shipping_method": "expedited",
+  "shipping_address": "8789 Aspen Ave, Asheville, NC 28801",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z7745653836",
+  "delivered_at": "2026-09-13"
+ },
+ {
+  "order_id": "NP-48271",
+  "customer_id": "C1000",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Ali",
+   "email": "alex.ali84@example.com",
+   "trail_club_member": true,
+   "address": "8789 Aspen Ave, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 449.0,
+  "shipping": 0.0,
+  "total": 449.0,
+  "shipping_method": "overnight",
+  "shipping_address": "8789 Aspen Ave, Asheville, NC 28801",
+  "payment": "Mastercard",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z4845220704",
+  "estimated_delivery": "2026-09-26"
+ },
+ {
+  "order_id": "NP-48279",
+  "customer_id": "C1007",
+  "customer": {
+   "first_name": "Lena",
+   "last_name": "Nguyen",
+   "email": "lena.nguyen65@example.com",
+   "trail_club_member": true,
+   "address": "1418 Canyon Way, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 39.0,
+  "shipping": 0.0,
+  "total": 39.0,
+  "shipping_method": "overnight",
+  "shipping_address": "1418 Canyon Way, Asheville, NC 28801",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z2948942435",
+  "delivered_at": "2026-09-10"
+ },
+ {
+  "order_id": "NP-48317",
+  "customer_id": "C1014",
+  "customer": {
+   "first_name": "Priya",
+   "last_name": "Reyes",
+   "email": "priya.reyes12@example.com",
+   "trail_club_member": false,
+   "address": "978 Aspen Ave, Minneapolis, MN 55408"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 39.0,
+  "shipping": 6.95,
+  "total": 45.95,
+  "shipping_method": "standard",
+  "shipping_address": "978 Aspen Ave, Minneapolis, MN 55408",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z2124831725",
+  "delivered_at": "2026-08-20"
+ },
+ {
+  "order_id": "NP-48331",
+  "customer_id": "C1014",
+  "customer": {
+   "first_name": "Priya",
+   "last_name": "Reyes",
+   "email": "priya.reyes12@example.com",
+   "trail_club_member": false,
+   "address": "978 Aspen Ave, Minneapolis, MN 55408"
+  },
+  "placed_at": "2026-09-14",
+  "items": [
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 89.0,
+  "shipping": 0.0,
+  "total": 89.0,
+  "shipping_method": "standard",
+  "shipping_address": "978 Aspen Ave, Minneapolis, MN 55408",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z3886893203",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "NP-48356",
+  "customer_id": "C1021",
+  "customer": {
+   "first_name": "Rachel",
+   "last_name": "Fischer",
+   "email": "rachel.fischer8@example.com",
+   "trail_club_member": false,
+   "address": "6509 Pine St, Burlington, VT 05401"
+  },
+  "placed_at": "2026-09-23",
+  "items": [
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 449.0,
+  "shipping": 0.0,
+  "total": 449.0,
+  "shipping_method": "standard",
+  "shipping_address": "6509 Pine St, Burlington, VT 05401",
+  "payment": "Visa",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-48391",
+  "customer_id": "C1021",
+  "customer": {
+   "first_name": "Rachel",
+   "last_name": "Fischer",
+   "email": "rachel.fischer8@example.com",
+   "trail_club_member": false,
+   "address": "6509 Pine St, Burlington, VT 05401"
+  },
+  "placed_at": "2026-09-14",
+  "items": [
+   {
+    "sku": "NP-POLES",
+    "name": "Northpeak Carbon Trekking Poles",
+    "category": "accessories",
+    "price": 119.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 298.0,
+  "shipping": 0.0,
+  "total": 298.0,
+  "shipping_method": "standard",
+  "shipping_address": "6509 Pine St, Burlington, VT 05401",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z7471166901",
+  "delivered_at": "2026-09-20"
+ },
+ {
+  "order_id": "NP-48407",
+  "customer_id": "C1028",
+  "customer": {
+   "first_name": "Jordan",
+   "last_name": "Diaz",
+   "email": "jordan.diaz18@example.com",
+   "trail_club_member": true,
+   "address": "2373 Aspen Ave, Burlington, VT 05401"
+  },
+  "placed_at": "2026-09-11",
+  "items": [
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 179.0,
+  "shipping": 0.0,
+  "total": 179.0,
+  "shipping_method": "overnight",
+  "shipping_address": "2373 Aspen Ave, Burlington, VT 05401",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z4594837551",
+  "delivered_at": "2026-09-17"
+ },
+ {
+  "order_id": "NP-48410",
+  "customer_id": "C1028",
+  "customer": {
+   "first_name": "Jordan",
+   "last_name": "Diaz",
+   "email": "jordan.diaz18@example.com",
+   "trail_club_member": true,
+   "address": "2373 Aspen Ave, Burlington, VT 05401"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 2,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 463.0,
+  "shipping": 0.0,
+  "total": 463.0,
+  "shipping_method": "expedited",
+  "shipping_address": "2373 Aspen Ave, Burlington, VT 05401",
+  "payment": "Apple Pay",
+  "status": "shipped",
+  "carrier": "USPS",
+  "tracking_number": "1Z2258676654",
+  "estimated_delivery": "2026-09-27"
+ },
+ {
+  "order_id": "NP-48424",
+  "customer_id": "C1028",
+  "customer": {
+   "first_name": "Jordan",
+   "last_name": "Diaz",
+   "email": "jordan.diaz18@example.com",
+   "trail_club_member": true,
+   "address": "2373 Aspen Ave, Burlington, VT 05401"
+  },
+  "placed_at": "2026-09-17",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 44.0,
+  "shipping": 0.0,
+  "total": 44.0,
+  "shipping_method": "standard",
+  "shipping_address": "2373 Aspen Ave, Burlington, VT 05401",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z2389567515",
+  "delivered_at": "2026-09-22"
+ },
+ {
+  "order_id": "NP-48429",
+  "customer_id": "C1028",
+  "customer": {
+   "first_name": "Jordan",
+   "last_name": "Diaz",
+   "email": "jordan.diaz18@example.com",
+   "trail_club_member": true,
+   "address": "2373 Aspen Ave, Burlington, VT 05401"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2399.0,
+  "shipping": 0.0,
+  "total": 2399.0,
+  "shipping_method": "standard",
+  "shipping_address": "2373 Aspen Ave, Burlington, VT 05401",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z7333546162",
+  "delivered_at": "2026-09-07"
+ },
+ {
+  "order_id": "NP-48444",
+  "customer_id": "C1035",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Diaz",
+   "email": "diego.diaz88@example.com",
+   "trail_club_member": true,
+   "address": "9538 Ridge Rd, Madison, WI 53703"
+  },
+  "placed_at": "2026-09-11",
+  "items": [
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 508.0,
+  "shipping": 0.0,
+  "total": 508.0,
+  "shipping_method": "standard",
+  "shipping_address": "9538 Ridge Rd, Madison, WI 53703",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z5473925505",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "NP-48448",
+  "customer_id": "C1035",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Diaz",
+   "email": "diego.diaz88@example.com",
+   "trail_club_member": true,
+   "address": "9538 Ridge Rd, Madison, WI 53703"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 179.0,
+  "shipping": 0.0,
+  "total": 179.0,
+  "shipping_method": "standard",
+  "shipping_address": "9538 Ridge Rd, Madison, WI 53703",
+  "payment": "Amex",
+  "status": "returned",
+  "carrier": "FedEx",
+  "tracking_number": "1Z8577659529",
+  "delivered_at": "2026-09-06"
+ },
+ {
+  "order_id": "NP-48482",
+  "customer_id": "C1035",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Diaz",
+   "email": "diego.diaz88@example.com",
+   "trail_club_member": true,
+   "address": "9538 Ridge Rd, Madison, WI 53703"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 39.0,
+  "shipping": 0.0,
+  "total": 39.0,
+  "shipping_method": "expedited",
+  "shipping_address": "9538 Ridge Rd, Madison, WI 53703",
+  "payment": "Mastercard",
+  "status": "shipped",
+  "carrier": "UPS",
+  "tracking_number": "1Z3171282226",
+  "estimated_delivery": "2026-09-24"
+ },
+ {
+  "order_id": "NP-48522",
+  "customer_id": "C1042",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Diaz",
+   "email": "tom.diaz92@example.com",
+   "trail_club_member": true,
+   "address": "986 Ridge Rd, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-11",
+  "items": [
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 289.0,
+  "shipping": 0.0,
+  "total": 289.0,
+  "shipping_method": "standard",
+  "shipping_address": "986 Ridge Rd, Asheville, NC 28801",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z8884792003",
+  "delivered_at": "2026-09-16"
+ },
+ {
+  "order_id": "NP-48560",
+  "customer_id": "C1042",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Diaz",
+   "email": "tom.diaz92@example.com",
+   "trail_club_member": true,
+   "address": "986 Ridge Rd, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-22",
+  "items": [
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-GIFT-100",
+    "name": "Northpeak Gift Card $100",
+    "category": "gift_cards",
+    "price": 100.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 568.0,
+  "shipping": 0.0,
+  "total": 568.0,
+  "shipping_method": "standard",
+  "shipping_address": "986 Ridge Rd, Asheville, NC 28801",
+  "payment": "PayPal",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-48563",
+  "customer_id": "C1042",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Diaz",
+   "email": "tom.diaz92@example.com",
+   "trail_club_member": true,
+   "address": "986 Ridge Rd, Asheville, NC 28801"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 50.0,
+  "shipping": 0.0,
+  "total": 50.0,
+  "shipping_method": "standard",
+  "shipping_address": "986 Ridge Rd, Asheville, NC 28801",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z4475568222",
+  "delivered_at": "2026-08-12"
+ },
+ {
+  "order_id": "NP-48582",
+  "customer_id": "C1042",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Diaz",
+   "email": "tom.diaz92@example.com",
+   "trail_club_member": true,
+   "address": "986 Ridge Rd, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-11",
+  "items": [
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 402.0,
+  "shipping": 0.0,
+  "total": 402.0,
+  "shipping_method": "standard",
+  "shipping_address": "986 Ridge Rd, Asheville, NC 28801",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z9790713533",
+  "delivered_at": "2026-09-14"
+ },
+ {
+  "order_id": "NP-48597",
+  "customer_id": "C1049",
+  "customer": {
+   "first_name": "Kenji",
+   "last_name": "Diaz",
+   "email": "kenji.diaz55@example.com",
+   "trail_club_member": false,
+   "address": "7638 Lake St, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1458.0,
+  "shipping": 0.0,
+  "total": 1458.0,
+  "shipping_method": "standard",
+  "shipping_address": "7638 Lake St, Anchorage, AK 99501",
+  "payment": "PayPal",
+  "status": "shipped",
+  "carrier": "USPS",
+  "tracking_number": "1Z3438517928",
+  "estimated_delivery": "2026-09-24"
+ },
+ {
+  "order_id": "NP-48630",
+  "customer_id": "C1049",
+  "customer": {
+   "first_name": "Kenji",
+   "last_name": "Diaz",
+   "email": "kenji.diaz55@example.com",
+   "trail_club_member": false,
+   "address": "7638 Lake St, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-22",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 328.0,
+  "shipping": 0.0,
+  "total": 328.0,
+  "shipping_method": "expedited",
+  "shipping_address": "7638 Lake St, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-48664",
+  "customer_id": "C1049",
+  "customer": {
+   "first_name": "Kenji",
+   "last_name": "Diaz",
+   "email": "kenji.diaz55@example.com",
+   "trail_club_member": false,
+   "address": "7638 Lake St, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 183.0,
+  "shipping": 0.0,
+  "total": 183.0,
+  "shipping_method": "standard",
+  "shipping_address": "7638 Lake St, Anchorage, AK 99501",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z3031284042",
+  "delivered_at": "2026-09-05"
+ },
+ {
+  "order_id": "NP-48685",
+  "customer_id": "C1049",
+  "customer": {
+   "first_name": "Kenji",
+   "last_name": "Diaz",
+   "email": "kenji.diaz55@example.com",
+   "trail_club_member": false,
+   "address": "7638 Lake St, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 50.0,
+  "shipping": 6.95,
+  "total": 56.95,
+  "shipping_method": "standard",
+  "shipping_address": "7638 Lake St, Anchorage, AK 99501",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z9910394404",
+  "delivered_at": "2026-08-15"
+ },
+ {
+  "order_id": "NP-48697",
+  "customer_id": "C1056",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Reyes",
+   "email": "diego.reyes24@example.com",
+   "trail_club_member": false,
+   "address": "4009 Aspen Ave, Asheville, NC 28801"
+  },
+  "placed_at": "2026-07-05",
+  "items": [
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2399.0,
+  "shipping": 0.0,
+  "total": 2399.0,
+  "shipping_method": "standard",
+  "shipping_address": "4009 Aspen Ave, Asheville, NC 28801",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z2568472785",
+  "delivered_at": "2026-07-10"
+ },
+ {
+  "order_id": "NP-48731",
+  "customer_id": "C1063",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Walker",
+   "email": "diego.walker64@example.com",
+   "trail_club_member": false,
+   "address": "7363 Maple Dr, Madison, WI 53703"
+  },
+  "placed_at": "2026-08-21",
+  "items": [
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 249.0,
+  "shipping": 0.0,
+  "total": 249.0,
+  "shipping_method": "standard",
+  "shipping_address": "7363 Maple Dr, Madison, WI 53703",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z4123226233",
+  "delivered_at": "2026-08-27"
+ },
+ {
+  "order_id": "NP-48760",
+  "customer_id": "C1063",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Walker",
+   "email": "diego.walker64@example.com",
+   "trail_club_member": false,
+   "address": "7363 Maple Dr, Madison, WI 53703"
+  },
+  "placed_at": "2026-08-25",
+  "items": [
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1428.0,
+  "shipping": 0.0,
+  "total": 1428.0,
+  "shipping_method": "overnight",
+  "shipping_address": "7363 Maple Dr, Madison, WI 53703",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z8898920728",
+  "delivered_at": "2026-08-28"
+ },
+ {
+  "order_id": "NP-48775",
+  "customer_id": "C1070",
+  "customer": {
+   "first_name": "Priya",
+   "last_name": "Kowalski",
+   "email": "priya.kowalski66@example.com",
+   "trail_club_member": false,
+   "address": "5614 Cedar Ln, Madison, WI 53703"
+  },
+  "placed_at": "2026-09-23",
+  "items": [
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2687.0,
+  "shipping": 0.0,
+  "total": 2687.0,
+  "shipping_method": "standard",
+  "shipping_address": "5614 Cedar Ln, Madison, WI 53703",
+  "payment": "Apple Pay",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-48815",
+  "customer_id": "C1077",
+  "customer": {
+   "first_name": "Liam",
+   "last_name": "Nguyen",
+   "email": "liam.nguyen86@example.com",
+   "trail_club_member": true,
+   "address": "9153 Summit Blvd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 7.5,
+  "shipping": 0.0,
+  "total": 7.5,
+  "shipping_method": "overnight",
+  "shipping_address": "9153 Summit Blvd, Anchorage, AK 99501",
+  "payment": "Visa",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z1436840512",
+  "estimated_delivery": "2026-09-26"
+ },
+ {
+  "order_id": "NP-48827",
+  "customer_id": "C1077",
+  "customer": {
+   "first_name": "Liam",
+   "last_name": "Nguyen",
+   "email": "liam.nguyen86@example.com",
+   "trail_club_member": true,
+   "address": "9153 Summit Blvd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-11",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 7.5,
+  "shipping": 0.0,
+  "total": 7.5,
+  "shipping_method": "standard",
+  "shipping_address": "9153 Summit Blvd, Anchorage, AK 99501",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z1346075147",
+  "delivered_at": "2026-09-17"
+ },
+ {
+  "order_id": "NP-48856",
+  "customer_id": "C1084",
+  "customer": {
+   "first_name": "Olivia",
+   "last_name": "Schmidt",
+   "email": "olivia.schmidt77@example.com",
+   "trail_club_member": false,
+   "address": "7484 Aspen Ave, Asheville, NC 28801"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 248.0,
+  "shipping": 0.0,
+  "total": 248.0,
+  "shipping_method": "standard",
+  "shipping_address": "7484 Aspen Ave, Asheville, NC 28801",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z7076806001",
+  "delivered_at": "2026-08-13"
+ },
+ {
+  "order_id": "NP-48877",
+  "customer_id": "C1084",
+  "customer": {
+   "first_name": "Olivia",
+   "last_name": "Schmidt",
+   "email": "olivia.schmidt77@example.com",
+   "trail_club_member": false,
+   "address": "7484 Aspen Ave, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 199.0,
+  "shipping": 0.0,
+  "total": 199.0,
+  "shipping_method": "standard",
+  "shipping_address": "7484 Aspen Ave, Asheville, NC 28801",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z8167767806",
+  "delivered_at": "2026-09-07"
+ },
+ {
+  "order_id": "NP-48887",
+  "customer_id": "C1084",
+  "customer": {
+   "first_name": "Olivia",
+   "last_name": "Schmidt",
+   "email": "olivia.schmidt77@example.com",
+   "trail_club_member": false,
+   "address": "7484 Aspen Ave, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-17",
+  "items": [
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 647.0,
+  "shipping": 0.0,
+  "total": 647.0,
+  "shipping_method": "standard",
+  "shipping_address": "7484 Aspen Ave, Asheville, NC 28801",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z7227532693",
+  "delivered_at": "2026-09-21"
+ },
+ {
+  "order_id": "NP-48898",
+  "customer_id": "C1084",
+  "customer": {
+   "first_name": "Olivia",
+   "last_name": "Schmidt",
+   "email": "olivia.schmidt77@example.com",
+   "trail_club_member": false,
+   "address": "7484 Aspen Ave, Asheville, NC 28801"
+  },
+  "placed_at": "2026-09-14",
+  "items": [
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 219.0,
+  "shipping": 0.0,
+  "total": 219.0,
+  "shipping_method": "standard",
+  "shipping_address": "7484 Aspen Ave, Asheville, NC 28801",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z6876826666",
+  "delivered_at": "2026-09-17"
+ },
+ {
+  "order_id": "NP-48913",
+  "customer_id": "C1091",
+  "customer": {
+   "first_name": "Emily",
+   "last_name": "Chen",
+   "email": "emily.chen90@example.com",
+   "trail_club_member": false,
+   "address": "1004 Maple Dr, Portland, OR 97214"
+  },
+  "placed_at": "2026-09-23",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 2,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 184.5,
+  "shipping": 0.0,
+  "total": 184.5,
+  "shipping_method": "standard",
+  "shipping_address": "1004 Maple Dr, Portland, OR 97214",
+  "payment": "PayPal",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-48919",
+  "customer_id": "C1091",
+  "customer": {
+   "first_name": "Emily",
+   "last_name": "Chen",
+   "email": "emily.chen90@example.com",
+   "trail_club_member": false,
+   "address": "1004 Maple Dr, Portland, OR 97214"
+  },
+  "placed_at": "2026-07-25",
+  "items": [
+   {
+    "sku": "NP-SOCK-3",
+    "name": "Merino Hiking Socks, 3-pack",
+    "category": "apparel",
+    "price": 42.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 42.0,
+  "shipping": 6.95,
+  "total": 48.95,
+  "shipping_method": "standard",
+  "shipping_address": "1004 Maple Dr, Portland, OR 97214",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z4851684289",
+  "delivered_at": "2026-07-29"
+ },
+ {
+  "order_id": "NP-48946",
+  "customer_id": "C1091",
+  "customer": {
+   "first_name": "Emily",
+   "last_name": "Chen",
+   "email": "emily.chen90@example.com",
+   "trail_club_member": false,
+   "address": "1004 Maple Dr, Portland, OR 97214"
+  },
+  "placed_at": "2026-08-21",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 140.5,
+  "shipping": 0.0,
+  "total": 140.5,
+  "shipping_method": "overnight",
+  "shipping_address": "1004 Maple Dr, Portland, OR 97214",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z7816871126",
+  "delivered_at": "2026-08-25"
+ },
+ {
+  "order_id": "NP-48953",
+  "customer_id": "C1098",
+  "customer": {
+   "first_name": "Lena",
+   "last_name": "Rossi",
+   "email": "lena.rossi37@example.com",
+   "trail_club_member": false,
+   "address": "5695 Pine St, Salt Lake City, UT 84102"
+  },
+  "placed_at": "2026-08-21",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 83.0,
+  "shipping": 0.0,
+  "total": 83.0,
+  "shipping_method": "standard",
+  "shipping_address": "5695 Pine St, Salt Lake City, UT 84102",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z3929490109",
+  "delivered_at": "2026-08-25"
+ },
+ {
+  "order_id": "NP-48985",
+  "customer_id": "C1105",
+  "customer": {
+   "first_name": "Omar",
+   "last_name": "Okafor",
+   "email": "omar.okafor79@example.com",
+   "trail_club_member": true,
+   "address": "975 Ridge Rd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 738.0,
+  "shipping": 0.0,
+  "total": 738.0,
+  "shipping_method": "overnight",
+  "shipping_address": "975 Ridge Rd, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "shipped",
+  "carrier": "UPS",
+  "tracking_number": "1Z9751389855",
+  "estimated_delivery": "2026-09-26"
+ },
+ {
+  "order_id": "NP-48996",
+  "customer_id": "C1105",
+  "customer": {
+   "first_name": "Omar",
+   "last_name": "Okafor",
+   "email": "omar.okafor79@example.com",
+   "trail_club_member": true,
+   "address": "975 Ridge Rd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 2,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 144.0,
+  "shipping": 0.0,
+  "total": 144.0,
+  "shipping_method": "standard",
+  "shipping_address": "975 Ridge Rd, Anchorage, AK 99501",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z3581536923",
+  "delivered_at": "2026-09-11"
+ },
+ {
+  "order_id": "NP-48999",
+  "customer_id": "C1105",
+  "customer": {
+   "first_name": "Omar",
+   "last_name": "Okafor",
+   "email": "omar.okafor79@example.com",
+   "trail_club_member": true,
+   "address": "975 Ridge Rd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1498.0,
+  "shipping": 0.0,
+  "total": 1498.0,
+  "shipping_method": "expedited",
+  "shipping_address": "975 Ridge Rd, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z3349356708",
+  "delivered_at": "2026-09-08"
+ },
+ {
+  "order_id": "NP-49003",
+  "customer_id": "C1105",
+  "customer": {
+   "first_name": "Omar",
+   "last_name": "Okafor",
+   "email": "omar.okafor79@example.com",
+   "trail_club_member": true,
+   "address": "975 Ridge Rd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 827.0,
+  "shipping": 0.0,
+  "total": 827.0,
+  "shipping_method": "standard",
+  "shipping_address": "975 Ridge Rd, Anchorage, AK 99501",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z2590074339",
+  "delivered_at": "2026-08-22"
+ },
+ {
+  "order_id": "NP-49008",
+  "customer_id": "C1112",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Reyes",
+   "email": "alex.reyes51@example.com",
+   "trail_club_member": false,
+   "address": "8144 Aspen Ave, Boise, ID 83702"
+  },
+  "placed_at": "2026-08-29",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 2,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2483.0,
+  "shipping": 0.0,
+  "total": 2483.0,
+  "shipping_method": "expedited",
+  "shipping_address": "8144 Aspen Ave, Boise, ID 83702",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z5165511510",
+  "delivered_at": "2026-09-01"
+ },
+ {
+  "order_id": "NP-49030",
+  "customer_id": "C1112",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Reyes",
+   "email": "alex.reyes51@example.com",
+   "trail_club_member": false,
+   "address": "8144 Aspen Ave, Boise, ID 83702"
+  },
+  "placed_at": "2026-09-14",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 44.0,
+  "shipping": 6.95,
+  "total": 50.95,
+  "shipping_method": "standard",
+  "shipping_address": "8144 Aspen Ave, Boise, ID 83702",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z6254137170",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "NP-49036",
+  "customer_id": "C1119",
+  "customer": {
+   "first_name": "Aisha",
+   "last_name": "Ali",
+   "email": "aisha.ali71@example.com",
+   "trail_club_member": true,
+   "address": "2253 Canyon Way, Austin, TX 78704"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 628.0,
+  "shipping": 0.0,
+  "total": 628.0,
+  "shipping_method": "standard",
+  "shipping_address": "2253 Canyon Way, Austin, TX 78704",
+  "payment": "Amex",
+  "status": "shipped",
+  "carrier": "UPS",
+  "tracking_number": "1Z2784064707",
+  "estimated_delivery": "2026-09-24"
+ },
+ {
+  "order_id": "NP-49050",
+  "customer_id": "C1119",
+  "customer": {
+   "first_name": "Aisha",
+   "last_name": "Ali",
+   "email": "aisha.ali71@example.com",
+   "trail_club_member": true,
+   "address": "2253 Canyon Way, Austin, TX 78704"
+  },
+  "placed_at": "2026-08-21",
+  "items": [
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1428.0,
+  "shipping": 0.0,
+  "total": 1428.0,
+  "shipping_method": "standard",
+  "shipping_address": "2253 Canyon Way, Austin, TX 78704",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z3008394699",
+  "delivered_at": "2026-08-26"
+ },
+ {
+  "order_id": "NP-49077",
+  "customer_id": "C1126",
+  "customer": {
+   "first_name": "Emily",
+   "last_name": "Murphy",
+   "email": "emily.murphy46@example.com",
+   "trail_club_member": false,
+   "address": "6243 Ridge Rd, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-08-25",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 44.0,
+  "shipping": 6.95,
+  "total": 50.95,
+  "shipping_method": "standard",
+  "shipping_address": "6243 Ridge Rd, Honolulu, HI 96813",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z5641841611",
+  "delivered_at": "2026-08-28"
+ },
+ {
+  "order_id": "NP-49106",
+  "customer_id": "C1126",
+  "customer": {
+   "first_name": "Emily",
+   "last_name": "Murphy",
+   "email": "emily.murphy46@example.com",
+   "trail_club_member": false,
+   "address": "6243 Ridge Rd, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-20",
+  "items": [
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 248.0,
+  "shipping": 0.0,
+  "total": 248.0,
+  "shipping_method": "overnight",
+  "shipping_address": "6243 Ridge Rd, Honolulu, HI 96813",
+  "payment": "PayPal",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z1376927471",
+  "estimated_delivery": "2026-09-27"
+ },
+ {
+  "order_id": "NP-49132",
+  "customer_id": "C1133",
+  "customer": {
+   "first_name": "Priya",
+   "last_name": "Okafor",
+   "email": "priya.okafor20@example.com",
+   "trail_club_member": true,
+   "address": "3832 Pine St, Austin, TX 78704"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1299.0,
+  "shipping": 0.0,
+  "total": 1299.0,
+  "shipping_method": "standard",
+  "shipping_address": "3832 Pine St, Austin, TX 78704",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z8587781294",
+  "delivered_at": "2026-08-12"
+ },
+ {
+  "order_id": "NP-49159",
+  "customer_id": "C1140",
+  "customer": {
+   "first_name": "Nina",
+   "last_name": "Fischer",
+   "email": "nina.fischer24@example.com",
+   "trail_club_member": true,
+   "address": "77 Cedar Ln, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-22",
+  "items": [
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 668.0,
+  "shipping": 0.0,
+  "total": 668.0,
+  "shipping_method": "standard",
+  "shipping_address": "77 Cedar Ln, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-49166",
+  "customer_id": "C1147",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Schmidt",
+   "email": "ethan.schmidt79@example.com",
+   "trail_club_member": false,
+   "address": "2066 Pine St, Minneapolis, MN 55408"
+  },
+  "placed_at": "2026-08-29",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 199.0,
+  "shipping": 0.0,
+  "total": 199.0,
+  "shipping_method": "standard",
+  "shipping_address": "2066 Pine St, Minneapolis, MN 55408",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z6478790550",
+  "delivered_at": "2026-09-01"
+ },
+ {
+  "order_id": "NP-49169",
+  "customer_id": "C1147",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Schmidt",
+   "email": "ethan.schmidt79@example.com",
+   "trail_club_member": false,
+   "address": "2066 Pine St, Minneapolis, MN 55408"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 179.0,
+  "shipping": 0.0,
+  "total": 179.0,
+  "shipping_method": "standard",
+  "shipping_address": "2066 Pine St, Minneapolis, MN 55408",
+  "payment": "Apple Pay",
+  "status": "shipped",
+  "carrier": "USPS",
+  "tracking_number": "1Z9404296002",
+  "estimated_delivery": "2026-09-27"
+ },
+ {
+  "order_id": "NP-49188",
+  "customer_id": "C1147",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Schmidt",
+   "email": "ethan.schmidt79@example.com",
+   "trail_club_member": false,
+   "address": "2066 Pine St, Minneapolis, MN 55408"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-POLES",
+    "name": "Northpeak Carbon Trekking Poles",
+    "category": "accessories",
+    "price": 119.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 278.0,
+  "shipping": 0.0,
+  "total": 278.0,
+  "shipping_method": "standard",
+  "shipping_address": "2066 Pine St, Minneapolis, MN 55408",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z6309191668",
+  "delivered_at": "2026-08-21"
+ },
+ {
+  "order_id": "NP-49211",
+  "customer_id": "C1147",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Schmidt",
+   "email": "ethan.schmidt79@example.com",
+   "trail_club_member": false,
+   "address": "2066 Pine St, Minneapolis, MN 55408"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 39.0,
+  "shipping": 6.95,
+  "total": 45.95,
+  "shipping_method": "standard",
+  "shipping_address": "2066 Pine St, Minneapolis, MN 55408",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z6357144989",
+  "delivered_at": "2026-08-13"
+ },
+ {
+  "order_id": "NP-49216",
+  "customer_id": "C1154",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Diaz",
+   "email": "ivy.diaz51@example.com",
+   "trail_club_member": false,
+   "address": "6467 Aspen Ave, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-07-25",
+  "items": [
+   {
+    "sku": "NP-GIFT-100",
+    "name": "Northpeak Gift Card $100",
+    "category": "gift_cards",
+    "price": 100.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1399.0,
+  "shipping": 0.0,
+  "total": 1399.0,
+  "shipping_method": "standard",
+  "shipping_address": "6467 Aspen Ave, Anchorage, AK 99501",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z3682643353",
+  "delivered_at": "2026-07-28"
+ },
+ {
+  "order_id": "NP-49225",
+  "customer_id": "C1161",
+  "customer": {
+   "first_name": "Rachel",
+   "last_name": "Ali",
+   "email": "rachel.ali8@example.com",
+   "trail_club_member": true,
+   "address": "3430 Lake St, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 293.0,
+  "shipping": 0.0,
+  "total": 293.0,
+  "shipping_method": "standard",
+  "shipping_address": "3430 Lake St, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z4262313895",
+  "delivered_at": "2026-08-22"
+ },
+ {
+  "order_id": "NP-49246",
+  "customer_id": "C1168",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Moreau",
+   "email": "tom.moreau77@example.com",
+   "trail_club_member": true,
+   "address": "13 Cedar Ln, Austin, TX 78704"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2598.0,
+  "shipping": 0.0,
+  "total": 2598.0,
+  "shipping_method": "standard",
+  "shipping_address": "13 Cedar Ln, Austin, TX 78704",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z1797731848",
+  "delivered_at": "2026-09-11"
+ },
+ {
+  "order_id": "NP-49264",
+  "customer_id": "C1168",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Moreau",
+   "email": "tom.moreau77@example.com",
+   "trail_club_member": true,
+   "address": "13 Cedar Ln, Austin, TX 78704"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "NP-SOCK-3",
+    "name": "Merino Hiking Socks, 3-pack",
+    "category": "apparel",
+    "price": 42.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 42.0,
+  "shipping": 0.0,
+  "total": 42.0,
+  "shipping_method": "standard",
+  "shipping_address": "13 Cedar Ln, Austin, TX 78704",
+  "payment": "PayPal",
+  "status": "shipped",
+  "carrier": "UPS",
+  "tracking_number": "1Z6996073268",
+  "estimated_delivery": "2026-09-25"
+ },
+ {
+  "order_id": "NP-49300",
+  "customer_id": "C1175",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Schmidt",
+   "email": "tom.schmidt79@example.com",
+   "trail_club_member": true,
+   "address": "3417 Canyon Way, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-11",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 622.0,
+  "shipping": 0.0,
+  "total": 622.0,
+  "shipping_method": "standard",
+  "shipping_address": "3417 Canyon Way, Honolulu, HI 96813",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z9222180410",
+  "delivered_at": "2026-09-17"
+ },
+ {
+  "order_id": "NP-49305",
+  "customer_id": "C1175",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Schmidt",
+   "email": "tom.schmidt79@example.com",
+   "trail_club_member": true,
+   "address": "3417 Canyon Way, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 129.0,
+  "shipping": 0.0,
+  "total": 129.0,
+  "shipping_method": "standard",
+  "shipping_address": "3417 Canyon Way, Honolulu, HI 96813",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z6058436408",
+  "delivered_at": "2026-09-06"
+ },
+ {
+  "order_id": "NP-49324",
+  "customer_id": "C1175",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Schmidt",
+   "email": "tom.schmidt79@example.com",
+   "trail_club_member": true,
+   "address": "3417 Canyon Way, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-23",
+  "items": [
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 39.0,
+  "shipping": 0.0,
+  "total": 39.0,
+  "shipping_method": "expedited",
+  "shipping_address": "3417 Canyon Way, Honolulu, HI 96813",
+  "payment": "Amex",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-49340",
+  "customer_id": "C1182",
+  "customer": {
+   "first_name": "Rachel",
+   "last_name": "Hughes",
+   "email": "rachel.hughes45@example.com",
+   "trail_club_member": false,
+   "address": "7778 Aspen Ave, Austin, TX 78704"
+  },
+  "placed_at": "2026-09-22",
+  "items": [
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1299.0,
+  "shipping": 0.0,
+  "total": 1299.0,
+  "shipping_method": "standard",
+  "shipping_address": "7778 Aspen Ave, Austin, TX 78704",
+  "payment": "Visa",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-49356",
+  "customer_id": "C1182",
+  "customer": {
+   "first_name": "Rachel",
+   "last_name": "Hughes",
+   "email": "rachel.hughes45@example.com",
+   "trail_club_member": false,
+   "address": "7778 Aspen Ave, Austin, TX 78704"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 39.0,
+  "shipping": 6.95,
+  "total": 45.95,
+  "shipping_method": "expedited",
+  "shipping_address": "7778 Aspen Ave, Austin, TX 78704",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z8208328388",
+  "delivered_at": "2026-09-10"
+ },
+ {
+  "order_id": "NP-49378",
+  "customer_id": "C1189",
+  "customer": {
+   "first_name": "Ryan",
+   "last_name": "Chen",
+   "email": "ryan.chen60@example.com",
+   "trail_club_member": false,
+   "address": "5119 Aspen Ave, Portland, OR 97214"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 449.0,
+  "shipping": 0.0,
+  "total": 449.0,
+  "shipping_method": "overnight",
+  "shipping_address": "5119 Aspen Ave, Portland, OR 97214",
+  "payment": "Apple Pay",
+  "status": "shipped",
+  "carrier": "USPS",
+  "tracking_number": "1Z3076646899",
+  "estimated_delivery": "2026-09-27"
+ },
+ {
+  "order_id": "NP-49406",
+  "customer_id": "C1196",
+  "customer": {
+   "first_name": "Tom",
+   "last_name": "Moreau",
+   "email": "tom.moreau95@example.com",
+   "trail_club_member": true,
+   "address": "2655 Pine St, Austin, TX 78704"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "NP-GIFT-100",
+    "name": "Northpeak Gift Card $100",
+    "category": "gift_cards",
+    "price": 100.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 568.0,
+  "shipping": 0.0,
+  "total": 568.0,
+  "shipping_method": "standard",
+  "shipping_address": "2655 Pine St, Austin, TX 78704",
+  "payment": "PayPal",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z9539420369",
+  "estimated_delivery": "2026-09-26"
+ },
+ {
+  "order_id": "NP-49412",
+  "customer_id": "C1203",
+  "customer": {
+   "first_name": "Zoe",
+   "last_name": "Schmidt",
+   "email": "zoe.schmidt19@example.com",
+   "trail_club_member": false,
+   "address": "453 Maple Dr, Burlington, VT 05401"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "NP-SOCK-3",
+    "name": "Merino Hiking Socks, 3-pack",
+    "category": "apparel",
+    "price": 42.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2448.5,
+  "shipping": 0.0,
+  "total": 2448.5,
+  "shipping_method": "overnight",
+  "shipping_address": "453 Maple Dr, Burlington, VT 05401",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z2739347704",
+  "delivered_at": "2026-09-06"
+ },
+ {
+  "order_id": "NP-49415",
+  "customer_id": "C1203",
+  "customer": {
+   "first_name": "Zoe",
+   "last_name": "Schmidt",
+   "email": "zoe.schmidt19@example.com",
+   "trail_club_member": false,
+   "address": "453 Maple Dr, Burlington, VT 05401"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 2,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 15.0,
+  "shipping": 6.95,
+  "total": 21.95,
+  "shipping_method": "standard",
+  "shipping_address": "453 Maple Dr, Burlington, VT 05401",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z1558238810",
+  "delivered_at": "2026-08-21"
+ },
+ {
+  "order_id": "NP-49453",
+  "customer_id": "C1210",
+  "customer": {
+   "first_name": "Ryan",
+   "last_name": "Garcia",
+   "email": "ryan.garcia90@example.com",
+   "trail_club_member": false,
+   "address": "8503 Summit Blvd, Salt Lake City, UT 84102"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2687.0,
+  "shipping": 0.0,
+  "total": 2687.0,
+  "shipping_method": "standard",
+  "shipping_address": "8503 Summit Blvd, Salt Lake City, UT 84102",
+  "payment": "Mastercard",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z2216742795",
+  "estimated_delivery": "2026-09-25"
+ },
+ {
+  "order_id": "NP-49462",
+  "customer_id": "C1217",
+  "customer": {
+   "first_name": "Omar",
+   "last_name": "Reyes",
+   "email": "omar.reyes69@example.com",
+   "trail_club_member": false,
+   "address": "8246 Summit Blvd, Austin, TX 78704"
+  },
+  "placed_at": "2026-08-21",
+  "items": [
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 268.0,
+  "shipping": 0.0,
+  "total": 268.0,
+  "shipping_method": "standard",
+  "shipping_address": "8246 Summit Blvd, Austin, TX 78704",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z8028145856",
+  "delivered_at": "2026-08-27"
+ },
+ {
+  "order_id": "NP-49475",
+  "customer_id": "C1224",
+  "customer": {
+   "first_name": "Marcus",
+   "last_name": "Novak",
+   "email": "marcus.novak98@example.com",
+   "trail_club_member": false,
+   "address": "3932 Canyon Way, Salt Lake City, UT 84102"
+  },
+  "placed_at": "2026-09-11",
+  "items": [
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 248.0,
+  "shipping": 0.0,
+  "total": 248.0,
+  "shipping_method": "standard",
+  "shipping_address": "3932 Canyon Way, Salt Lake City, UT 84102",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z5967039069",
+  "delivered_at": "2026-09-15"
+ },
+ {
+  "order_id": "NP-49485",
+  "customer_id": "C1231",
+  "customer": {
+   "first_name": "Lucas",
+   "last_name": "Reyes",
+   "email": "lucas.reyes26@example.com",
+   "trail_club_member": false,
+   "address": "5835 Pine St, Seattle, WA 98103"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 179.0,
+  "shipping": 0.0,
+  "total": 179.0,
+  "shipping_method": "standard",
+  "shipping_address": "5835 Pine St, Seattle, WA 98103",
+  "payment": "Amex",
+  "status": "shipped",
+  "carrier": "USPS",
+  "tracking_number": "1Z9753696115",
+  "estimated_delivery": "2026-09-26"
+ },
+ {
+  "order_id": "NP-49495",
+  "customer_id": "C1231",
+  "customer": {
+   "first_name": "Lucas",
+   "last_name": "Reyes",
+   "email": "lucas.reyes26@example.com",
+   "trail_club_member": false,
+   "address": "5835 Pine St, Seattle, WA 98103"
+  },
+  "placed_at": "2026-08-21",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-GIFT-100",
+    "name": "Northpeak Gift Card $100",
+    "category": "gift_cards",
+    "price": 100.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 144.0,
+  "shipping": 0.0,
+  "total": 144.0,
+  "shipping_method": "overnight",
+  "shipping_address": "5835 Pine St, Seattle, WA 98103",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z6365525893",
+  "delivered_at": "2026-08-27"
+ },
+ {
+  "order_id": "NP-49521",
+  "customer_id": "C1238",
+  "customer": {
+   "first_name": "Lucas",
+   "last_name": "Hughes",
+   "email": "lucas.hughes61@example.com",
+   "trail_club_member": true,
+   "address": "9924 Summit Blvd, Denver, CO 80205"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 293.0,
+  "shipping": 0.0,
+  "total": 293.0,
+  "shipping_method": "standard",
+  "shipping_address": "9924 Summit Blvd, Denver, CO 80205",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z8812417672",
+  "delivered_at": "2026-08-15"
+ },
+ {
+  "order_id": "NP-49535",
+  "customer_id": "C1238",
+  "customer": {
+   "first_name": "Lucas",
+   "last_name": "Hughes",
+   "email": "lucas.hughes61@example.com",
+   "trail_club_member": true,
+   "address": "9924 Summit Blvd, Denver, CO 80205"
+  },
+  "placed_at": "2026-07-25",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 348.0,
+  "shipping": 0.0,
+  "total": 348.0,
+  "shipping_method": "standard",
+  "shipping_address": "9924 Summit Blvd, Denver, CO 80205",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z8740742271",
+  "delivered_at": "2026-07-31"
+ },
+ {
+  "order_id": "NP-49570",
+  "customer_id": "C1245",
+  "customer": {
+   "first_name": "Lucas",
+   "last_name": "Schmidt",
+   "email": "lucas.schmidt47@example.com",
+   "trail_club_member": true,
+   "address": "1683 Ridge Rd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-22",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 159.0,
+  "shipping": 0.0,
+  "total": 159.0,
+  "shipping_method": "standard",
+  "shipping_address": "1683 Ridge Rd, Anchorage, AK 99501",
+  "payment": "PayPal",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-49605",
+  "customer_id": "C1245",
+  "customer": {
+   "first_name": "Lucas",
+   "last_name": "Schmidt",
+   "email": "lucas.schmidt47@example.com",
+   "trail_club_member": true,
+   "address": "1683 Ridge Rd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 50.0,
+  "shipping": 0.0,
+  "total": 50.0,
+  "shipping_method": "standard",
+  "shipping_address": "1683 Ridge Rd, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "shipped",
+  "carrier": "UPS",
+  "tracking_number": "1Z4681088117",
+  "estimated_delivery": "2026-09-24"
+ },
+ {
+  "order_id": "NP-49620",
+  "customer_id": "C1245",
+  "customer": {
+   "first_name": "Lucas",
+   "last_name": "Schmidt",
+   "email": "lucas.schmidt47@example.com",
+   "trail_club_member": true,
+   "address": "1683 Ridge Rd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 338.0,
+  "shipping": 0.0,
+  "total": 338.0,
+  "shipping_method": "expedited",
+  "shipping_address": "1683 Ridge Rd, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "shipped",
+  "carrier": "UPS",
+  "tracking_number": "1Z8872830038",
+  "estimated_delivery": "2026-09-26"
+ },
+ {
+  "order_id": "NP-49643",
+  "customer_id": "C1252",
+  "customer": {
+   "first_name": "Sofia",
+   "last_name": "Moreau",
+   "email": "sofia.moreau27@example.com",
+   "trail_club_member": false,
+   "address": "41 Lake St, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 358.0,
+  "shipping": 0.0,
+  "total": 358.0,
+  "shipping_method": "standard",
+  "shipping_address": "41 Lake St, Anchorage, AK 99501",
+  "payment": "Apple Pay",
+  "status": "returned",
+  "carrier": "FedEx",
+  "tracking_number": "1Z6314588993",
+  "delivered_at": "2026-09-11"
+ },
+ {
+  "order_id": "NP-49648",
+  "customer_id": "C1259",
+  "customer": {
+   "first_name": "Omar",
+   "last_name": "Garcia",
+   "email": "omar.garcia85@example.com",
+   "trail_club_member": true,
+   "address": "6375 Ridge Rd, Salt Lake City, UT 84102"
+  },
+  "placed_at": "2026-09-14",
+  "items": [
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 2,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 138.0,
+  "shipping": 0.0,
+  "total": 138.0,
+  "shipping_method": "standard",
+  "shipping_address": "6375 Ridge Rd, Salt Lake City, UT 84102",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z3279430361",
+  "delivered_at": "2026-09-20"
+ },
+ {
+  "order_id": "NP-49674",
+  "customer_id": "C1259",
+  "customer": {
+   "first_name": "Omar",
+   "last_name": "Garcia",
+   "email": "omar.garcia85@example.com",
+   "trail_club_member": true,
+   "address": "6375 Ridge Rd, Salt Lake City, UT 84102"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-SOCK-3",
+    "name": "Merino Hiking Socks, 3-pack",
+    "category": "apparel",
+    "price": 42.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 92.0,
+  "shipping": 0.0,
+  "total": 92.0,
+  "shipping_method": "expedited",
+  "shipping_address": "6375 Ridge Rd, Salt Lake City, UT 84102",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z8974033660",
+  "delivered_at": "2026-08-14"
+ },
+ {
+  "order_id": "NP-49700",
+  "customer_id": "C1266",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Okafor",
+   "email": "ivy.okafor56@example.com",
+   "trail_club_member": false,
+   "address": "5457 Aspen Ave, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-SOCK-3",
+    "name": "Merino Hiking Socks, 3-pack",
+    "category": "apparel",
+    "price": 42.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2441.0,
+  "shipping": 0.0,
+  "total": 2441.0,
+  "shipping_method": "standard",
+  "shipping_address": "5457 Aspen Ave, Anchorage, AK 99501",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z1988045653",
+  "delivered_at": "2026-09-12"
+ },
+ {
+  "order_id": "NP-49706",
+  "customer_id": "C1266",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Okafor",
+   "email": "ivy.okafor56@example.com",
+   "trail_club_member": false,
+   "address": "5457 Aspen Ave, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 288.0,
+  "shipping": 0.0,
+  "total": 288.0,
+  "shipping_method": "expedited",
+  "shipping_address": "5457 Aspen Ave, Anchorage, AK 99501",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z1145140495",
+  "delivered_at": "2026-09-07"
+ },
+ {
+  "order_id": "NP-49718",
+  "customer_id": "C1266",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Okafor",
+   "email": "ivy.okafor56@example.com",
+   "trail_club_member": false,
+   "address": "5457 Aspen Ave, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 46.5,
+  "shipping": 6.95,
+  "total": 53.45,
+  "shipping_method": "standard",
+  "shipping_address": "5457 Aspen Ave, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z3805079345",
+  "delivered_at": "2026-09-08"
+ },
+ {
+  "order_id": "NP-49722",
+  "customer_id": "C1266",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Okafor",
+   "email": "ivy.okafor56@example.com",
+   "trail_club_member": false,
+   "address": "5457 Aspen Ave, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-22",
+  "items": [
+   {
+    "sku": "NP-SOCK-3",
+    "name": "Merino Hiking Socks, 3-pack",
+    "category": "apparel",
+    "price": 42.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 42.0,
+  "shipping": 6.95,
+  "total": 48.95,
+  "shipping_method": "standard",
+  "shipping_address": "5457 Aspen Ave, Anchorage, AK 99501",
+  "payment": "PayPal",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-49758",
+  "customer_id": "C1273",
+  "customer": {
+   "first_name": "Grace",
+   "last_name": "Rossi",
+   "email": "grace.rossi52@example.com",
+   "trail_club_member": false,
+   "address": "1401 Cedar Ln, Seattle, WA 98103"
+  },
+  "placed_at": "2026-08-25",
+  "items": [
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 186.5,
+  "shipping": 0.0,
+  "total": 186.5,
+  "shipping_method": "standard",
+  "shipping_address": "1401 Cedar Ln, Seattle, WA 98103",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z8853226153",
+  "delivered_at": "2026-08-29"
+ },
+ {
+  "order_id": "NP-49769",
+  "customer_id": "C1280",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Patel",
+   "email": "alex.patel20@example.com",
+   "trail_club_member": false,
+   "address": "7634 Cedar Ln, Austin, TX 78704"
+  },
+  "placed_at": "2026-09-23",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 159.0,
+  "shipping": 0.0,
+  "total": 159.0,
+  "shipping_method": "standard",
+  "shipping_address": "7634 Cedar Ln, Austin, TX 78704",
+  "payment": "Visa",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-49781",
+  "customer_id": "C1287",
+  "customer": {
+   "first_name": "Nina",
+   "last_name": "Novak",
+   "email": "nina.novak61@example.com",
+   "trail_club_member": false,
+   "address": "5751 Cedar Ln, Madison, WI 53703"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 488.0,
+  "shipping": 0.0,
+  "total": 488.0,
+  "shipping_method": "standard",
+  "shipping_address": "5751 Cedar Ln, Madison, WI 53703",
+  "payment": "Amex",
+  "status": "returned",
+  "carrier": "USPS",
+  "tracking_number": "1Z7779487760",
+  "delivered_at": "2026-09-12"
+ },
+ {
+  "order_id": "NP-49817",
+  "customer_id": "C1294",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Brooks",
+   "email": "ethan.brooks3@example.com",
+   "trail_club_member": true,
+   "address": "1693 Cedar Ln, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-07-25",
+  "items": [
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 249.0,
+  "shipping": 0.0,
+  "total": 249.0,
+  "shipping_method": "standard",
+  "shipping_address": "1693 Cedar Ln, Honolulu, HI 96813",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z2743708313",
+  "delivered_at": "2026-07-28"
+ },
+ {
+  "order_id": "NP-49835",
+  "customer_id": "C1294",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Brooks",
+   "email": "ethan.brooks3@example.com",
+   "trail_club_member": true,
+   "address": "1693 Cedar Ln, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-17",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 129.0,
+  "shipping": 0.0,
+  "total": 129.0,
+  "shipping_method": "standard",
+  "shipping_address": "1693 Cedar Ln, Honolulu, HI 96813",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z8050489319",
+  "delivered_at": "2026-09-21"
+ },
+ {
+  "order_id": "NP-49849",
+  "customer_id": "C1294",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Brooks",
+   "email": "ethan.brooks3@example.com",
+   "trail_club_member": true,
+   "address": "1693 Cedar Ln, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-07-05",
+  "items": [
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 219.0,
+  "shipping": 0.0,
+  "total": 219.0,
+  "shipping_method": "standard",
+  "shipping_address": "1693 Cedar Ln, Honolulu, HI 96813",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z9213092945",
+  "delivered_at": "2026-07-11"
+ },
+ {
+  "order_id": "NP-49880",
+  "customer_id": "C1301",
+  "customer": {
+   "first_name": "Ryan",
+   "last_name": "Lindqvist",
+   "email": "ryan.lindqvist28@example.com",
+   "trail_club_member": true,
+   "address": "3496 Maple Dr, Minneapolis, MN 55408"
+  },
+  "placed_at": "2026-09-17",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 129.0,
+  "shipping": 0.0,
+  "total": 129.0,
+  "shipping_method": "standard",
+  "shipping_address": "3496 Maple Dr, Minneapolis, MN 55408",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z5520594327",
+  "delivered_at": "2026-09-20"
+ },
+ {
+  "order_id": "NP-49918",
+  "customer_id": "C1308",
+  "customer": {
+   "first_name": "Marcus",
+   "last_name": "Fischer",
+   "email": "marcus.fischer42@example.com",
+   "trail_club_member": true,
+   "address": "6875 Cedar Ln, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 338.0,
+  "shipping": 0.0,
+  "total": 338.0,
+  "shipping_method": "expedited",
+  "shipping_address": "6875 Cedar Ln, Honolulu, HI 96813",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z6024122110",
+  "delivered_at": "2026-08-19"
+ },
+ {
+  "order_id": "NP-49936",
+  "customer_id": "C1308",
+  "customer": {
+   "first_name": "Marcus",
+   "last_name": "Fischer",
+   "email": "marcus.fischer42@example.com",
+   "trail_club_member": true,
+   "address": "6875 Cedar Ln, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-14",
+  "items": [
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1299.0,
+  "shipping": 0.0,
+  "total": 1299.0,
+  "shipping_method": "standard",
+  "shipping_address": "6875 Cedar Ln, Honolulu, HI 96813",
+  "payment": "Apple Pay",
+  "status": "returned",
+  "carrier": "UPS",
+  "tracking_number": "1Z7598598455",
+  "delivered_at": "2026-09-19"
+ },
+ {
+  "order_id": "NP-49969",
+  "customer_id": "C1308",
+  "customer": {
+   "first_name": "Marcus",
+   "last_name": "Fischer",
+   "email": "marcus.fischer42@example.com",
+   "trail_club_member": true,
+   "address": "6875 Cedar Ln, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-07-05",
+  "items": [
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   },
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 335.5,
+  "shipping": 0.0,
+  "total": 335.5,
+  "shipping_method": "standard",
+  "shipping_address": "6875 Cedar Ln, Honolulu, HI 96813",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z9924093123",
+  "delivered_at": "2026-07-10"
+ },
+ {
+  "order_id": "NP-49982",
+  "customer_id": "C1308",
+  "customer": {
+   "first_name": "Marcus",
+   "last_name": "Fischer",
+   "email": "marcus.fischer42@example.com",
+   "trail_club_member": true,
+   "address": "6875 Cedar Ln, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 289.0,
+  "shipping": 0.0,
+  "total": 289.0,
+  "shipping_method": "standard",
+  "shipping_address": "6875 Cedar Ln, Honolulu, HI 96813",
+  "payment": "Visa",
+  "status": "shipped",
+  "carrier": "USPS",
+  "tracking_number": "1Z4989804892",
+  "estimated_delivery": "2026-09-26"
+ },
+ {
+  "order_id": "NP-49986",
+  "customer_id": "C1315",
+  "customer": {
+   "first_name": "Mateo",
+   "last_name": "Schmidt",
+   "email": "mateo.schmidt59@example.com",
+   "trail_club_member": false,
+   "address": "8476 Canyon Way, Denver, CO 80205"
+  },
+  "placed_at": "2026-09-23",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 159.0,
+  "shipping": 0.0,
+  "total": 159.0,
+  "shipping_method": "expedited",
+  "shipping_address": "8476 Canyon Way, Denver, CO 80205",
+  "payment": "Visa",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-49993",
+  "customer_id": "C1322",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Diaz",
+   "email": "alex.diaz20@example.com",
+   "trail_club_member": false,
+   "address": "316 Lake St, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-22",
+  "items": [
+   {
+    "sku": "NP-SOCK-3",
+    "name": "Merino Hiking Socks, 3-pack",
+    "category": "apparel",
+    "price": 42.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 42.0,
+  "shipping": 6.95,
+  "total": 48.95,
+  "shipping_method": "overnight",
+  "shipping_address": "316 Lake St, Honolulu, HI 96813",
+  "payment": "PayPal",
+  "status": "processing"
+ },
+ {
+  "order_id": "NP-50008",
+  "customer_id": "C1322",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Diaz",
+   "email": "alex.diaz20@example.com",
+   "trail_club_member": false,
+   "address": "316 Lake St, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 2,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 446.0,
+  "shipping": 0.0,
+  "total": 446.0,
+  "shipping_method": "standard",
+  "shipping_address": "316 Lake St, Honolulu, HI 96813",
+  "payment": "Visa",
+  "status": "shipped",
+  "carrier": "UPS",
+  "tracking_number": "1Z8010499977",
+  "estimated_delivery": "2026-09-27"
+ },
+ {
+  "order_id": "NP-50017",
+  "customer_id": "C1322",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Diaz",
+   "email": "alex.diaz20@example.com",
+   "trail_club_member": false,
+   "address": "316 Lake St, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "TR-BOOT-10",
+    "name": "Trailcraft Ridge Hiking Boot, size 10",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 179.0,
+  "shipping": 0.0,
+  "total": 179.0,
+  "shipping_method": "standard",
+  "shipping_address": "316 Lake St, Honolulu, HI 96813",
+  "payment": "PayPal",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z7115025790",
+  "estimated_delivery": "2026-09-24"
+ },
+ {
+  "order_id": "NP-50042",
+  "customer_id": "C1322",
+  "customer": {
+   "first_name": "Alex",
+   "last_name": "Diaz",
+   "email": "alex.diaz20@example.com",
+   "trail_club_member": false,
+   "address": "316 Lake St, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 449.0,
+  "shipping": 0.0,
+  "total": 449.0,
+  "shipping_method": "expedited",
+  "shipping_address": "316 Lake St, Honolulu, HI 96813",
+  "payment": "PayPal",
+  "status": "returned",
+  "carrier": "USPS",
+  "tracking_number": "1Z4202563402",
+  "delivered_at": "2026-09-12"
+ },
+ {
+  "order_id": "NP-50046",
+  "customer_id": "C1329",
+  "customer": {
+   "first_name": "Sam",
+   "last_name": "Patel",
+   "email": "sam.patel20@example.com",
+   "trail_club_member": true,
+   "address": "7767 Aspen Ave, Austin, TX 78704"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2528.0,
+  "shipping": 0.0,
+  "total": 2528.0,
+  "shipping_method": "standard",
+  "shipping_address": "7767 Aspen Ave, Austin, TX 78704",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z8816029392",
+  "delivered_at": "2026-08-20"
+ },
+ {
+  "order_id": "NP-50059",
+  "customer_id": "C1329",
+  "customer": {
+   "first_name": "Sam",
+   "last_name": "Patel",
+   "email": "sam.patel20@example.com",
+   "trail_club_member": true,
+   "address": "7767 Aspen Ave, Austin, TX 78704"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 50.0,
+  "shipping": 0.0,
+  "total": 50.0,
+  "shipping_method": "standard",
+  "shipping_address": "7767 Aspen Ave, Austin, TX 78704",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z3108068720",
+  "delivered_at": "2026-08-19"
+ },
+ {
+  "order_id": "NP-50073",
+  "customer_id": "C1336",
+  "customer": {
+   "first_name": "Jordan",
+   "last_name": "Moreau",
+   "email": "jordan.moreau88@example.com",
+   "trail_club_member": false,
+   "address": "9110 Lake St, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-07-25",
+  "items": [
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2449.0,
+  "shipping": 0.0,
+  "total": 2449.0,
+  "shipping_method": "standard",
+  "shipping_address": "9110 Lake St, Honolulu, HI 96813",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z6289370567",
+  "delivered_at": "2026-07-29"
+ },
+ {
+  "order_id": "NP-50086",
+  "customer_id": "C1336",
+  "customer": {
+   "first_name": "Jordan",
+   "last_name": "Moreau",
+   "email": "jordan.moreau88@example.com",
+   "trail_club_member": false,
+   "address": "9110 Lake St, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-20",
+  "items": [
+   {
+    "sku": "NP-BAG-20",
+    "name": "Northpeak Ember 20\u00b0F Sleeping Bag",
+    "category": "sleeping",
+    "price": 219.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-POLES",
+    "name": "Northpeak Carbon Trekking Poles",
+    "category": "accessories",
+    "price": 119.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-GIFT-100",
+    "name": "Northpeak Gift Card $100",
+    "category": "gift_cards",
+    "price": 100.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 438.0,
+  "shipping": 0.0,
+  "total": 438.0,
+  "shipping_method": "overnight",
+  "shipping_address": "9110 Lake St, Honolulu, HI 96813",
+  "payment": "Visa",
+  "status": "shipped",
+  "carrier": "USPS",
+  "tracking_number": "1Z6697893532",
+  "estimated_delivery": "2026-09-24"
+ },
+ {
+  "order_id": "NP-50114",
+  "customer_id": "C1343",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Diaz",
+   "email": "ivy.diaz8@example.com",
+   "trail_club_member": true,
+   "address": "4547 Pine St, Portland, OR 97214"
+  },
+  "placed_at": "2026-09-21",
+  "items": [
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2688.0,
+  "shipping": 0.0,
+  "total": 2688.0,
+  "shipping_method": "standard",
+  "shipping_address": "4547 Pine St, Portland, OR 97214",
+  "payment": "PayPal",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z6029856722",
+  "estimated_delivery": "2026-09-25"
+ },
+ {
+  "order_id": "NP-50146",
+  "customer_id": "C1343",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Diaz",
+   "email": "ivy.diaz8@example.com",
+   "trail_club_member": true,
+   "address": "4547 Pine St, Portland, OR 97214"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   },
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 488.0,
+  "shipping": 0.0,
+  "total": 488.0,
+  "shipping_method": "standard",
+  "shipping_address": "4547 Pine St, Portland, OR 97214",
+  "payment": "Amex",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z3240822679",
+  "estimated_delivery": "2026-09-27"
+ },
+ {
+  "order_id": "NP-50184",
+  "customer_id": "C1350",
+  "customer": {
+   "first_name": "Zoe",
+   "last_name": "Rossi",
+   "email": "zoe.rossi72@example.com",
+   "trail_club_member": true,
+   "address": "1048 Lake St, Portland, OR 97214"
+  },
+  "placed_at": "2026-08-29",
+  "items": [
+   {
+    "sku": "LM-HEAD-400",
+    "name": "Lumora 400 Headlamp",
+    "category": "accessories",
+    "price": 44.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 44.0,
+  "shipping": 0.0,
+  "total": 44.0,
+  "shipping_method": "standard",
+  "shipping_address": "1048 Lake St, Portland, OR 97214",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z6117770464",
+  "delivered_at": "2026-09-02"
+ },
+ {
+  "order_id": "NP-50206",
+  "customer_id": "C1350",
+  "customer": {
+   "first_name": "Zoe",
+   "last_name": "Rossi",
+   "email": "zoe.rossi72@example.com",
+   "trail_club_member": true,
+   "address": "1048 Lake St, Portland, OR 97214"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1637.0,
+  "shipping": 0.0,
+  "total": 1637.0,
+  "shipping_method": "standard",
+  "shipping_address": "1048 Lake St, Portland, OR 97214",
+  "payment": "Amex",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z1691164854",
+  "estimated_delivery": "2026-09-26"
+ },
+ {
+  "order_id": "NP-50221",
+  "customer_id": "C1350",
+  "customer": {
+   "first_name": "Zoe",
+   "last_name": "Rossi",
+   "email": "zoe.rossi72@example.com",
+   "trail_club_member": true,
+   "address": "1048 Lake St, Portland, OR 97214"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   }
+  ],
+  "subtotal": 417.0,
+  "shipping": 0.0,
+  "total": 417.0,
+  "shipping_method": "standard",
+  "shipping_address": "1048 Lake St, Portland, OR 97214",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z8444435015",
+  "delivered_at": "2026-09-11"
+ },
+ {
+  "order_id": "NP-50251",
+  "customer_id": "C1350",
+  "customer": {
+   "first_name": "Zoe",
+   "last_name": "Rossi",
+   "email": "zoe.rossi72@example.com",
+   "trail_club_member": true,
+   "address": "1048 Lake St, Portland, OR 97214"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 129.0,
+  "shipping": 0.0,
+  "total": 129.0,
+  "shipping_method": "expedited",
+  "shipping_address": "1048 Lake St, Portland, OR 97214",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z2992505594",
+  "delivered_at": "2026-09-12"
+ },
+ {
+  "order_id": "NP-50279",
+  "customer_id": "C1357",
+  "customer": {
+   "first_name": "Sam",
+   "last_name": "Walker",
+   "email": "sam.walker78@example.com",
+   "trail_club_member": false,
+   "address": "4551 Lake St, Asheville, NC 28801"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 318.0,
+  "shipping": 0.0,
+  "total": 318.0,
+  "shipping_method": "standard",
+  "shipping_address": "4551 Lake St, Asheville, NC 28801",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z8465685627",
+  "delivered_at": "2026-08-20"
+ },
+ {
+  "order_id": "NP-50297",
+  "customer_id": "C1364",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Chen",
+   "email": "ethan.chen65@example.com",
+   "trail_club_member": false,
+   "address": "8582 Maple Dr, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-08-16",
+  "items": [
+   {
+    "sku": "NP-SOCK-3",
+    "name": "Merino Hiking Socks, 3-pack",
+    "category": "apparel",
+    "price": 42.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-FLEECE-CL",
+    "name": "Northpeak Fleece (clearance)",
+    "category": "apparel",
+    "price": 39.0,
+    "quantity": 1,
+    "final_sale": true
+   },
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 88.5,
+  "shipping": 0.0,
+  "total": 88.5,
+  "shipping_method": "expedited",
+  "shipping_address": "8582 Maple Dr, Honolulu, HI 96813",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z5828468788",
+  "delivered_at": "2026-08-20"
+ },
+ {
+  "order_id": "NP-50320",
+  "customer_id": "C1371",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Lindqvist",
+   "email": "ivy.lindqvist58@example.com",
+   "trail_club_member": true,
+   "address": "2002 Canyon Way, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 315.5,
+  "shipping": 0.0,
+  "total": 315.5,
+  "shipping_method": "expedited",
+  "shipping_address": "2002 Canyon Way, Honolulu, HI 96813",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z2955045388",
+  "delivered_at": "2026-09-12"
+ },
+ {
+  "order_id": "NP-50349",
+  "customer_id": "C1371",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Lindqvist",
+   "email": "ivy.lindqvist58@example.com",
+   "trail_club_member": true,
+   "address": "2002 Canyon Way, Honolulu, HI 96813"
+  },
+  "placed_at": "2026-07-05",
+  "items": [
+   {
+    "sku": "NP-JKT-DOWN-W",
+    "name": "Northpeak Glide Down Jacket (W)",
+    "category": "apparel",
+    "price": 249.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1837.0,
+  "shipping": 0.0,
+  "total": 1837.0,
+  "shipping_method": "standard",
+  "shipping_address": "2002 Canyon Way, Honolulu, HI 96813",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z3333713078",
+  "delivered_at": "2026-07-08"
+ },
+ {
+  "order_id": "NP-50364",
+  "customer_id": "C1378",
+  "customer": {
+   "first_name": "Hannah",
+   "last_name": "Garcia",
+   "email": "hannah.garcia86@example.com",
+   "trail_club_member": true,
+   "address": "1208 Ridge Rd, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-07-05",
+  "items": [
+   {
+    "sku": "NP-PAD-UL",
+    "name": "Northpeak Loft UL Pad",
+    "category": "sleeping",
+    "price": 129.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 129.0,
+  "shipping": 0.0,
+  "total": 129.0,
+  "shipping_method": "overnight",
+  "shipping_address": "1208 Ridge Rd, Anchorage, AK 99501",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z8375730565",
+  "delivered_at": "2026-07-11"
+ },
+ {
+  "order_id": "NP-50368",
+  "customer_id": "C1385",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Kowalski",
+   "email": "diego.kowalski20@example.com",
+   "trail_club_member": false,
+   "address": "6009 Cedar Ln, Salt Lake City, UT 84102"
+  },
+  "placed_at": "2026-08-25",
+  "items": [
+   {
+    "sku": "VX-BIKE-GRV-M",
+    "name": "Vexa Gravel 2 Bike (M)",
+    "category": "bikes",
+    "price": 1299.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 1306.5,
+  "shipping": 0.0,
+  "total": 1306.5,
+  "shipping_method": "standard",
+  "shipping_address": "6009 Cedar Ln, Salt Lake City, UT 84102",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z5538141076",
+  "delivered_at": "2026-08-29"
+ },
+ {
+  "order_id": "NP-50388",
+  "customer_id": "C1385",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Kowalski",
+   "email": "diego.kowalski20@example.com",
+   "trail_club_member": false,
+   "address": "6009 Cedar Ln, Salt Lake City, UT 84102"
+  },
+  "placed_at": "2026-08-21",
+  "items": [
+   {
+    "sku": "NP-TENT-4P",
+    "name": "Northpeak Basin 4P Tent",
+    "category": "tents",
+    "price": 449.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-TENT-2P",
+    "name": "Northpeak Basin 2P Tent",
+    "category": "tents",
+    "price": 289.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 738.0,
+  "shipping": 0.0,
+  "total": 738.0,
+  "shipping_method": "standard",
+  "shipping_address": "6009 Cedar Ln, Salt Lake City, UT 84102",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z2138842709",
+  "delivered_at": "2026-08-27"
+ },
+ {
+  "order_id": "NP-50405",
+  "customer_id": "C1385",
+  "customer": {
+   "first_name": "Diego",
+   "last_name": "Kowalski",
+   "email": "diego.kowalski20@example.com",
+   "trail_club_member": false,
+   "address": "6009 Cedar Ln, Salt Lake City, UT 84102"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   },
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 298.0,
+  "shipping": 0.0,
+  "total": 298.0,
+  "shipping_method": "standard",
+  "shipping_address": "6009 Cedar Ln, Salt Lake City, UT 84102",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z6124634841",
+  "delivered_at": "2026-09-06"
+ },
+ {
+  "order_id": "NP-50443",
+  "customer_id": "C1392",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Brooks",
+   "email": "ivy.brooks60@example.com",
+   "trail_club_member": true,
+   "address": "1552 Canyon Way, Boise, ID 83702"
+  },
+  "placed_at": "2026-09-11",
+  "items": [
+   {
+    "sku": "VX-EBIKE-CMT",
+    "name": "Vexa Commute E-Bike",
+    "category": "bikes",
+    "price": 2399.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 2399.0,
+  "shipping": 0.0,
+  "total": 2399.0,
+  "shipping_method": "expedited",
+  "shipping_address": "1552 Canyon Way, Boise, ID 83702",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z3790043093",
+  "delivered_at": "2026-09-17"
+ },
+ {
+  "order_id": "NP-50476",
+  "customer_id": "C1392",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Brooks",
+   "email": "ivy.brooks60@example.com",
+   "trail_club_member": true,
+   "address": "1552 Canyon Way, Boise, ID 83702"
+  },
+  "placed_at": "2026-08-25",
+  "items": [
+   {
+    "sku": "NP-PACK-45",
+    "name": "Northpeak Switchback 45L Pack",
+    "category": "packs",
+    "price": 199.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 199.0,
+  "shipping": 0.0,
+  "total": 199.0,
+  "shipping_method": "expedited",
+  "shipping_address": "1552 Canyon Way, Boise, ID 83702",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z6093357599",
+  "delivered_at": "2026-08-30"
+ },
+ {
+  "order_id": "NP-50479",
+  "customer_id": "C1392",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Brooks",
+   "email": "ivy.brooks60@example.com",
+   "trail_club_member": true,
+   "address": "1552 Canyon Way, Boise, ID 83702"
+  },
+  "placed_at": "2026-09-07",
+  "items": [
+   {
+    "sku": "TR-BOOT-8W",
+    "name": "Trailcraft Ridge Hiking Boot, women's 8",
+    "category": "footwear",
+    "price": 179.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 179.0,
+  "shipping": 0.0,
+  "total": 179.0,
+  "shipping_method": "expedited",
+  "shipping_address": "1552 Canyon Way, Boise, ID 83702",
+  "payment": "PayPal",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z3737187792",
+  "delivered_at": "2026-09-12"
+ },
+ {
+  "order_id": "NP-50505",
+  "customer_id": "C1392",
+  "customer": {
+   "first_name": "Ivy",
+   "last_name": "Brooks",
+   "email": "ivy.brooks60@example.com",
+   "trail_club_member": true,
+   "address": "1552 Canyon Way, Boise, ID 83702"
+  },
+  "placed_at": "2026-09-19",
+  "items": [
+   {
+    "sku": "SR-STOVE",
+    "name": "Summitra Micro Stove",
+    "category": "cooking",
+    "price": 69.0,
+    "quantity": 2,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 138.0,
+  "shipping": 0.0,
+  "total": 138.0,
+  "shipping_method": "overnight",
+  "shipping_address": "1552 Canyon Way, Boise, ID 83702",
+  "payment": "Amex",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z8865493865",
+  "estimated_delivery": "2026-09-24"
+ },
+ {
+  "order_id": "NP-50508",
+  "customer_id": "C1399",
+  "customer": {
+   "first_name": "Chen",
+   "last_name": "Reyes",
+   "email": "chen.reyes21@example.com",
+   "trail_club_member": false,
+   "address": "8457 Canyon Way, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-14",
+  "items": [
+   {
+    "sku": "NP-PACK-DAY",
+    "name": "Northpeak Day 22L Pack",
+    "category": "packs",
+    "price": 89.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 89.0,
+  "shipping": 0.0,
+  "total": 89.0,
+  "shipping_method": "standard",
+  "shipping_address": "8457 Canyon Way, Anchorage, AK 99501",
+  "payment": "Amex",
+  "status": "returned",
+  "carrier": "UPS",
+  "tracking_number": "1Z4668648706",
+  "delivered_at": "2026-09-17"
+ },
+ {
+  "order_id": "NP-50522",
+  "customer_id": "C1399",
+  "customer": {
+   "first_name": "Chen",
+   "last_name": "Reyes",
+   "email": "chen.reyes21@example.com",
+   "trail_club_member": false,
+   "address": "8457 Canyon Way, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "NP-JKT-RAIN-M",
+    "name": "Northpeak Storm Rain Jacket (M)",
+    "category": "apparel",
+    "price": 159.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 159.0,
+  "shipping": 0.0,
+  "total": 159.0,
+  "shipping_method": "standard",
+  "shipping_address": "8457 Canyon Way, Anchorage, AK 99501",
+  "payment": "Apple Pay",
+  "status": "returned",
+  "carrier": "USPS",
+  "tracking_number": "1Z4355578365",
+  "delivered_at": "2026-08-13"
+ },
+ {
+  "order_id": "NP-50560",
+  "customer_id": "C1399",
+  "customer": {
+   "first_name": "Chen",
+   "last_name": "Reyes",
+   "email": "chen.reyes21@example.com",
+   "trail_club_member": false,
+   "address": "8457 Canyon Way, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-02",
+  "items": [
+   {
+    "sku": "NP-POLES",
+    "name": "Northpeak Carbon Trekking Poles",
+    "category": "accessories",
+    "price": 119.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 119.0,
+  "shipping": 0.0,
+  "total": 119.0,
+  "shipping_method": "expedited",
+  "shipping_address": "8457 Canyon Way, Anchorage, AK 99501",
+  "payment": "Mastercard",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z4791092360",
+  "delivered_at": "2026-09-05"
+ },
+ {
+  "order_id": "NP-50598",
+  "customer_id": "C1399",
+  "customer": {
+   "first_name": "Chen",
+   "last_name": "Reyes",
+   "email": "chen.reyes21@example.com",
+   "trail_club_member": false,
+   "address": "8457 Canyon Way, Anchorage, AK 99501"
+  },
+  "placed_at": "2026-09-20",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 2,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 15.0,
+  "shipping": 6.95,
+  "total": 21.95,
+  "shipping_method": "standard",
+  "shipping_address": "8457 Canyon Way, Anchorage, AK 99501",
+  "payment": "Apple Pay",
+  "status": "shipped",
+  "carrier": "FedEx",
+  "tracking_number": "1Z3393168998",
+  "estimated_delivery": "2026-09-27"
+ },
+ {
+  "order_id": "NP-50610",
+  "customer_id": "C1406",
+  "customer": {
+   "first_name": "Liam",
+   "last_name": "Lindqvist",
+   "email": "liam.lindqvist46@example.com",
+   "trail_club_member": true,
+   "address": "6005 Pine St, Asheville, NC 28801"
+  },
+  "placed_at": "2026-07-25",
+  "items": [
+   {
+    "sku": "NP-POLES",
+    "name": "Northpeak Carbon Trekking Poles",
+    "category": "accessories",
+    "price": 119.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 119.0,
+  "shipping": 0.0,
+  "total": 119.0,
+  "shipping_method": "standard",
+  "shipping_address": "6005 Pine St, Asheville, NC 28801",
+  "payment": "Amex",
+  "status": "delivered",
+  "carrier": "FedEx",
+  "tracking_number": "1Z7711182658",
+  "delivered_at": "2026-07-28"
+ },
+ {
+  "order_id": "NP-50631",
+  "customer_id": "C1406",
+  "customer": {
+   "first_name": "Liam",
+   "last_name": "Lindqvist",
+   "email": "liam.lindqvist46@example.com",
+   "trail_club_member": true,
+   "address": "6005 Pine St, Asheville, NC 28801"
+  },
+  "placed_at": "2026-08-09",
+  "items": [
+   {
+    "sku": "SR-FUEL",
+    "name": "Summitra Fuel Canister 230g",
+    "category": "cooking",
+    "price": 7.5,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 7.5,
+  "shipping": 0.0,
+  "total": 7.5,
+  "shipping_method": "expedited",
+  "shipping_address": "6005 Pine St, Asheville, NC 28801",
+  "payment": "Visa",
+  "status": "delivered",
+  "carrier": "USPS",
+  "tracking_number": "1Z3776788914",
+  "delivered_at": "2026-08-13"
+ },
+ {
+  "order_id": "NP-50636",
+  "customer_id": "C1413",
+  "customer": {
+   "first_name": "Ethan",
+   "last_name": "Rossi",
+   "email": "ethan.rossi57@example.com",
+   "trail_club_member": false,
+   "address": "6307 Summit Blvd, Asheville, NC 28801"
+  },
+  "placed_at": "2026-08-29",
+  "items": [
+   {
+    "sku": "NP-GIFT-50",
+    "name": "Northpeak Gift Card $50",
+    "category": "gift_cards",
+    "price": 50.0,
+    "quantity": 1,
+    "final_sale": false
+   }
+  ],
+  "subtotal": 50.0,
+  "shipping": 6.95,
+  "total": 56.95,
+  "shipping_method": "standard",
+  "shipping_address": "6307 Summit Blvd, Asheville, NC 28801",
+  "payment": "Apple Pay",
+  "status": "delivered",
+  "carrier": "UPS",
+  "tracking_number": "1Z8379544593",
+  "delivered_at": "2026-09-02"
+ }
+]
