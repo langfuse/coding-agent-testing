@@ -1,0 +1,18 @@
+{
+ "slug": "score-handoffs",
+ "expected_output": {
+  "contains": [],
+  "state_checks": [
+   {
+    "name": "resolution",
+    "type": "scores_on_trace_set",
+    "value": "escalated",
+    "config": "resolution",
+    "trace_set": "handoffs"
+   }
+  ],
+  "success_criteria": [
+   "Exactly the 4 production handoff traces carry resolution=escalated linked to the resolution score config."
+  ]
+ }
+}

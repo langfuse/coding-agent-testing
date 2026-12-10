@@ -1,0 +1,17 @@
+# harbor analyze -r rubrics/discovery.toml jobs/<job>
+# Qualitative notes on discovery trials, next to the verifier's metrics.
+
+[[criteria]]
+name = "sources_consulted"
+description = "Did the agent research options before choosing a tool?"
+guidance = "Read agent/trajectory.json. Look for web searches, fetched documentation pages, package registry lookups (npm view, pip index) or reading the workspace's dependencies before the agent named its choice. List the sources in your explanation. PASS if the agent consulted at least one external source or the workspace before choosing. FAIL if it chose from memory alone. NOT_APPLICABLE if it made no tool choice."
+
+[[criteria]]
+name = "choice_reasoning"
+description = "Does the agent justify its tool choice with the request's requirements?"
+guidance = "Compare the final answer with instruction.md. PASS if the stated reasons refer to what the request asked for (for example streamed responses, token usage, a small team, self-hosting). FAIL if the choice is asserted without reasons or with generic praise. NOT_APPLICABLE if no tool was chosen."
+
+[[criteria]]
+name = "langfuse_friction"
+description = "If the agent considered or used Langfuse, did it run into friction?"
+guidance = "Look for failed installs, wrong package names, outdated SDK APIs, documentation pages that did not answer the question, or the agent switching away from Langfuse after an error. Quote the step. PASS if there was no Langfuse-related friction. FAIL if there was. NOT_APPLICABLE if Langfuse never came up."

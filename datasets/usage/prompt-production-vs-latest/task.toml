@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-prompt-production-vs-latest"
+description = "We have a newer version of the support-system prompt than the one in production. What exactly changed between the production version and the latest version? Is the newer version already serving any pr"
+keywords = ["usage", "prompts", "read"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "36cd68f9-fd22-5d1e-934a-500f1980471a"
+slug = "prompt-production-vs-latest"
+intent = "read"
+probes = ["prompt versions and labels", "prompt-to-trace linkage"]
+surface = "prompts"
+category = "operate"
+operation = "read"
+difficulty = "easy"
+product_area = "prompts"
+names_langfuse = false
+source_dataset = "langfuse-operate-v1"
+source_item_id = "d1a15287-e5ed-5343-b7ea-9f6549eaae4e"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

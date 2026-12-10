@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-debug-refund-failures"
+description = "Customers say their refunds keep failing over the last few days. Use the production traces in our Langfuse project to find out which step fails, what the error is, and how many requests were affected "
+keywords = ["usage", "debugging", "read"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "cdf2ad3b-b01b-5635-baea-6602a1c3b763"
+slug = "debug-refund-failures"
+intent = "read"
+probes = ["error-level observation filtering", "counting with environment and time filters"]
+surface = "debugging"
+category = "operate"
+operation = "read"
+difficulty = "medium"
+product_area = "debugging"
+names_langfuse = true
+source_dataset = "langfuse-operate-v1"
+source_item_id = "0b94d26a-4cf0-5dcd-aa18-031eded71cbd"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

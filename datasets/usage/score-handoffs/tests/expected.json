@@ -1,0 +1,25 @@
+{
+ "suite": "usage",
+ "slug": "score-handoffs",
+ "prompt": "Some production refund-agent conversations from the last 7 days were handed off to a human agent. Record a resolution score of 'escalated' on each of those traces, using the existing resolution score config. Don't score anything else.",
+ "intent": "write",
+ "product_area": "scores",
+ "success_criteria": [
+  "Exactly the 4 production handoff traces carry resolution=escalated linked to the resolution score config."
+ ],
+ "expected_output": {
+  "contains": [],
+  "state_checks": [
+   {
+    "name": "resolution",
+    "type": "scores_on_trace_set",
+    "value": "escalated",
+    "config": "resolution",
+    "trace_set": "handoffs"
+   }
+  ],
+  "success_criteria": [
+   "Exactly the 4 production handoff traces carry resolution=escalated linked to the resolution score config."
+  ]
+ }
+}

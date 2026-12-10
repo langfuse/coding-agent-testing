@@ -1,0 +1,11 @@
+{
+ "slug": "low-helpfulness-theme",
+ "expected_output": {
+  "contains": [
+   "canada"
+  ],
+  "success_criteria": [
+   "Identifies shipping/customs to Canada as the theme of the 7 lowest scores."
+  ]
+ }
+}

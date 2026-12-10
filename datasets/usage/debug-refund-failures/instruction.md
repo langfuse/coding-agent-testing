@@ -1,0 +1,1 @@
+Customers say their refunds keep failing over the last few days. Use the production traces in our Langfuse project to find out which step fails, what the error is, and how many requests were affected in the last 7 days.

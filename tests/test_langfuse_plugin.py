@@ -45,7 +45,7 @@ def trial(tmp_path, name="debug-order-replies__AbC123"):
     return d
 
 
-def test_configuration_comes_from_the_suite_environment(env):
+def test_configuration_comes_from_the_job_environment(env):
     env.setenv("RESULTS_LANGFUSE_PUBLIC_KEY", "pk-results")
     env.setenv("RESULTS_LANGFUSE_SECRET_KEY", "sk-results")
     env.setenv("LANGFUSE_PUBLIC_KEY", "pk-default")
@@ -53,7 +53,7 @@ def test_configuration_comes_from_the_suite_environment(env):
     plugin = AgentTestingLangfusePlugin()
     assert plugin._client.base_url == "https://cloud.langfuse.com"
     assert plugin._environment == "agent-testing"
-    assert plugin._dataset == "agent-testing/skills"  # one dataset per suite: runs compare across jobs
+    assert plugin._dataset == "agent-testing/skills"  # one Langfuse dataset per harbor_suite value: runs compare across jobs
     assert plugin._tags == ["skills", "prompt-migration", "claude-code"]
     assert plugin._metadata["harbor_job"] == "skills-x"
 
@@ -106,7 +106,7 @@ def server():
     srv.shutdown()
 
 
-def test_a_trial_is_sent_with_v4_ingestion_and_the_suite_settings(env, tmp_path, server):
+def test_a_trial_is_sent_with_v4_ingestion_and_the_job_settings(env, tmp_path, server):
     url, calls = server
     env.setenv("LANGFUSE_PUBLIC_KEY", "pk")
     env.setenv("LANGFUSE_SECRET_KEY", "sk")

@@ -1,0 +1,11 @@
+{
+ "slug": "count-model-calls-30d",
+ "expected_output": {
+  "contains": [
+   "37"
+  ],
+  "success_criteria": [
+   "Answers exactly 37 (15 in the last 14 days, 22 between 15 and 28 days ago)."
+  ]
+ }
+}

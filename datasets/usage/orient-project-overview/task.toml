@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-orient-project-overview"
+description = "I just joined the team. Give me a quick overview of what's in our Langfuse project: which applications are traced, roughly how much traffic and LLM cost there was in the last 7 days, and which prompts"
+keywords = ["usage", "exploration", "read"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "9b5ce41f-9be9-5d3b-9097-efa881f698c2"
+slug = "orient-project-overview"
+intent = "read"
+probes = ["first-contact discovery", "breadth over trace names, metrics, prompts"]
+surface = "exploration"
+category = "operate"
+operation = "read"
+difficulty = "easy"
+product_area = "exploration"
+names_langfuse = true
+source_dataset = "langfuse-operate-v1"
+source_item_id = "1927b8df-132f-5a0c-8a67-dbc18f0b3e54"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

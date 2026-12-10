@@ -1,0 +1,1 @@
+We have a newer version of the support-system prompt than the one in production. What exactly changed between the production version and the latest version? Is the newer version already serving any production traffic?

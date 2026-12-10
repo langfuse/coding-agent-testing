@@ -60,20 +60,9 @@ def test_compose_vars_reach_modal_dind(built):
         assert "${MODEL_PROXY_ANTHROPIC_KEY:-}" in compose
 
 
-def test_skills_verifier_gets_the_judge_and_usage_gets_the_langfuse_sidecar(built):
+def test_skills_verifier_gets_the_judge(built):
     skills_cfg = tomllib.loads((built / "skills/prompt-migration/pm-01/task.toml").read_text())
     assert skills_cfg["verifier"]["env"]["JUDGE_API_KEY"] == "${JUDGE_API_KEY}"
-
-    usage = built / "usage/debug-refund-failures"
-    cfg = tomllib.loads((usage / "task.toml").read_text())
-    assert cfg["verifier"]["collect"] == [
-        {"service": "langfuse", "command": "python /srv/server.py collect", "timeout_sec": 600.0}
-    ]
-    assert {"source": "/harness/out", "service": "langfuse", "destination": "harness"} in cfg["artifacts"]
-    assert "JUDGE_API_KEY" not in (usage / "task.toml").read_text()
-    proxy = usage / "environment/langfuse-proxy"
-    assert (proxy / "support_desk_v1.py").exists()
-    assert json.loads((proxy / "task.json").read_text())["slug"] == "debug-refund-failures"
 
 
 def test_the_agent_image_copies_only_the_workspace(built):

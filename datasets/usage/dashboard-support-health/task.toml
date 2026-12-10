@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-dashboard-support-health"
+description = "Create a Langfuse dashboard called 'Support desk health' for production with three charts: total LLM cost per day, number of traces per day, and p95 latency of LLM calls."
+keywords = ["usage", "dashboards", "write"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "49bb922e-88ec-5e17-972a-83d92d0c7c0e"
+slug = "dashboard-support-health"
+intent = "write"
+probes = ["multi-step widget creation and placement", "unstable dashboards API parity"]
+surface = "dashboards"
+category = "operate"
+operation = "write"
+difficulty = "hard"
+product_area = "dashboards"
+names_langfuse = true
+source_dataset = "langfuse-operate-v1"
+source_item_id = "b8bbe946-3325-5f8b-af5f-67c68ff68a6a"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

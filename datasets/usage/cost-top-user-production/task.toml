@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-cost-top-user-production"
+description = "Which end user drove the most LLM cost in production over the last 7 days, and roughly how much was it? Use the data in our Langfuse project."
+keywords = ["usage", "metrics", "read"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "f1869334-6e9d-518a-b132-e5ae192e1b2e"
+slug = "cost-top-user-production"
+intent = "read"
+probes = ["metrics query grouped by user", "environment filter (staging qa-bot spends more)"]
+surface = "metrics"
+category = "operate"
+operation = "read"
+difficulty = "medium"
+product_area = "metrics"
+names_langfuse = true
+source_dataset = "langfuse-operate-v1"
+source_item_id = "89870d6f-9b53-5aeb-acee-fc02da0c22de"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

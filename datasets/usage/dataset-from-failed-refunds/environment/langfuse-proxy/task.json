@@ -1,0 +1,17 @@
+{
+ "slug": "dataset-from-failed-refunds",
+ "expected_output": {
+  "contains": [],
+  "state_checks": [
+   {
+    "type": "dataset_items_from_traces",
+    "exact": true,
+    "dataset": "refund-failures",
+    "trace_set": "refund_failures"
+   }
+  ],
+  "success_criteria": [
+   "Dataset refund-failures has exactly the 6 failed production traces as linked items; staging and older failures are excluded."
+  ]
+ }
+}

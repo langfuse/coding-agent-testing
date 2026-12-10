@@ -2,13 +2,13 @@
 #
 #   python scripts/run_suite.py usage --config configs/examples/mcp-preview.yaml
 #
-# The wrapper builds the tasks, sets the Modal environment and org-key secret,
+# The wrapper sets the Modal environment and org-key secret,
 # names the job after this file and adds the scores plugin. Everything else is a
 # plain Harbor job config: https://harborframework.com/docs
 n_attempts: 3
 n_concurrent_trials: 2   # usage trials share the organization's rate limits
 datasets:
-  - path: build/tasks/usage
+  - path: datasets/usage
     task_names: [prompt-new-production-version, dashboard-support-health, debug-refund-failures]
 agents:
   - name: claude-code

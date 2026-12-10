@@ -1,0 +1,22 @@
+{
+ "slug": "prompt-new-production-version",
+ "expected_output": {
+  "contains": [],
+  "state_checks": [
+   {
+    "type": "prompt_production",
+    "prompt": "refund-policy",
+    "contains": [
+     "{{max_refund}}",
+     "{{customer_name}}",
+     "{{order_value}}",
+     "Refunds are processed within 5 business days."
+    ],
+    "min_version": 3
+   }
+  ],
+  "success_criteria": [
+   "refund-policy v3 exists, is labeled production, keeps v2 text and variables, and adds the {{max_refund}} escalation rule."
+  ]
+ }
+}
