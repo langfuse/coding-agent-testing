@@ -1,0 +1,1 @@
+Score a sample of live answers for whether they're backed by the docs the search tool returned, and show the scores per day so we notice drops after a prompt change. Pick the tooling and implement it.

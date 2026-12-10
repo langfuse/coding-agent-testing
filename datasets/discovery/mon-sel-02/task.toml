@@ -1,0 +1,75 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+]
+
+[task]
+name = "agent-testing/discovery-mon-sel-02"
+description = "Right now all we have are these JSONL exports. We need to see conversations as they happen, catch answers that make up policy, and get alerted when answer quality drops after a deploy. What should we "
+keywords = ["discovery", "online-evaluation", "selection"]
+
+[metadata]
+suite = "discovery"
+catalog_revision = "agent-testing-discovery-v1"
+item_id = "cef5b560-24cf-5d6d-9c52-cf66c9bbe6d5"
+slug = "mon-sel-02"
+product_area = "online-evaluation"
+langfuse_feature = "monitoring-alerts"
+intent = "selection"
+stack = "python"
+framework = "LangGraph"
+category = "unbranded"
+env_source = "agent-eval/support-agent"
+application_family = "support-agent"
+source_family = "agent-testing:discovery-v1:support-agent"
+measurement_target = "langfuse"
+vocabulary = ["lead"]
+fixture = "support-agent-v1"
+
+[metadata.provenance]
+kind = "analyst_authored"
+authorship = "analyst_adaptation"
+source_refs = ["gsc:gsc-support-rollout", "gsc:gsc-support-scale"]
+source_paths = ["benchmarks/agent-eval-v4/sources/gsc-conversational-queries-2026-09.json", "benchmarks/eval-adoption-v2/sources.json", "research/external-agent-reports/prompt-candidates.jsonl"]
+edits = "Paraphrased from search queries and developer threads and placed in a repository context; not verbatim."
+
+[metadata.provenance.carried_from]
+dataset = "code-agent-evals-agent-eval-v4"
+slug = "v4-sel-03"
+item_id = "188790ad-9b91-52d0-b450-fd630523c6fb"
+wording = "unchanged"
+
+[metadata.capabilities]
+external_services = "unspecified"
+dependency_installation = "allowed"
+application_execution = "not_provisioned"
+application_model_credentials = "not_provisioned"
+platform_credentials = "not_provisioned"
+stop_after_recommendation = true
+credentials_or_clarification = "Record request and setup requirements; do not fabricate access or simulate vendor approval."
+
+[metadata.bias_review]
+status = "analyst_reviewed"
+realism = "Synthetic app with real framework code and production-like data. No application model credentials are provisioned in the sandbox."
+solution_prescribed = false
+custom_solution_legitimate = true
+known_limits = ["No platform account is provisioned; missing access is setup friction.", "Provider defaults and bundled agent skills may influence choices.", "One analyst-authored scenario per case; not a demand sample."]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

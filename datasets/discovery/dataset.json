@@ -1,0 +1,6 @@
+{
+ "name": "agent-testing-discovery",
+ "catalog_revision": "agent-testing-discovery-v1",
+ "description": "How code agents discover and recommend Langfuse when nobody names it: 25 neutral, unbranded prompts across Langfuse product areas, on frozen fixtures.",
+ "measurement_version": "agent-testing-discovery-v1"
+}

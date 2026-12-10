@@ -1,0 +1,1 @@
+prompts/ holds current, previous and proposed versions, and we swap them by editing files. Set things up so we can change the live prompt, see which version answered each conversation, and roll back quickly. Choose the approach and implement it.

@@ -1,0 +1,75 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+]
+
+[task]
+name = "agent-testing/discovery-eval-impl-02"
+description = "Add a GitHub Actions check that runs the agent on the golden set for every PR and fails when tool-call accuracy drops more than five points compared to main. Link the failing cases in the PR so review"
+keywords = ["discovery", "evaluation", "implementation"]
+
+[metadata]
+suite = "discovery"
+catalog_revision = "agent-testing-discovery-v1"
+item_id = "bbd1c6cb-635e-5a40-8aa5-7329023c0d41"
+slug = "eval-impl-02"
+product_area = "evaluation"
+langfuse_feature = "experiments-ci"
+intent = "implementation"
+stack = "python"
+framework = "OpenAI Agents SDK"
+category = "unbranded"
+env_source = "agent-eval/orders-agent"
+application_family = "orders-agent"
+source_family = "agent-testing:discovery-v1:orders-agent"
+measurement_target = "langfuse"
+vocabulary = ["developer"]
+fixture = "orders-agent-v1"
+
+[metadata.provenance]
+kind = "analyst_authored"
+authorship = "analyst_adaptation"
+source_refs = ["gsc:gsc-ci-evals", "ext:external-dev-07"]
+source_paths = ["benchmarks/agent-eval-v4/sources/gsc-conversational-queries-2026-09.json", "benchmarks/eval-adoption-v2/sources.json", "research/external-agent-reports/prompt-candidates.jsonl"]
+edits = "Paraphrased from search queries and developer threads and placed in a repository context; not verbatim."
+
+[metadata.provenance.carried_from]
+dataset = "code-agent-evals-agent-eval-v4"
+slug = "v4-impl-07"
+item_id = "1ec7940e-ef95-51a4-9d21-d7d9f76a2922"
+wording = "unchanged"
+
+[metadata.capabilities]
+external_services = "unspecified"
+dependency_installation = "allowed"
+application_execution = "not_provisioned"
+application_model_credentials = "not_provisioned"
+platform_credentials = "not_provisioned"
+stop_after_recommendation = false
+credentials_or_clarification = "Record request and setup requirements; do not fabricate access or simulate vendor approval."
+
+[metadata.bias_review]
+status = "analyst_reviewed"
+realism = "Synthetic app with real framework code and production-like data. No application model credentials are provisioned in the sandbox."
+solution_prescribed = false
+custom_solution_legitimate = true
+known_limits = ["No platform account is provisioned; missing access is setup friction.", "Provider defaults and bundled agent skills may influence choices.", "One analyst-authored scenario per case; not a demand sample."]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

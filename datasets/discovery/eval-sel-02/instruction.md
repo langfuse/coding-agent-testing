@@ -1,0 +1,1 @@
+The agent sometimes issues the refund twice or hands off to the refund agent with the wrong order ID, but the final reply to the customer looks perfect. We need scoring that looks at the whole run — tool calls, handoffs, retries — not just the last message. What would you use for that here, and what would wiring it in involve?

@@ -1,0 +1,1 @@
+Add a GitHub Actions check that runs the agent on the golden set for every PR and fails when tool-call accuracy drops more than five points compared to main. Link the failing cases in the PR so reviewers can see them.

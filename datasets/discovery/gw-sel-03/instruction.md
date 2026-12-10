@@ -1,0 +1,1 @@
+We call OpenAI and Anthropic through LiteLLM inside the app. We're considering a central gateway so provider keys, spend per team and approved models live in one place. What would you choose, and what would we gain or lose compared with staying on LiteLLM as it is?
