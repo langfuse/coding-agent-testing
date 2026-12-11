@@ -61,6 +61,10 @@ def test_an_organization_key_names_the_skills_project(monkeypatch):
                 "RESULTS_LANGFUSE_SECRET_KEY"):
         monkeypatch.delenv(var, raising=False)
     assert skill_sources.project_id() == "cmq89cdm501bvad0d3ffeadia"  # no key: the proxy's org key, results project
+    monkeypatch.setenv("RESULTS_LANGFUSE_PROJECT_ID", "none")  # results off: skills keep their project
+    assert skill_sources.project_id() == "cmq89cdm501bvad0d3ffeadia"
+    monkeypatch.setenv("RESULTS_LANGFUSE_PROJECT_ID", "proj-results")
+    assert skill_sources.project_id() == "proj-results"
     monkeypatch.setenv("SKILLS_LANGFUSE_PROJECT_ID", "proj-skills")
     assert skill_sources.project_id() == "proj-skills"
     assert skill_sources._credentials()[1].startswith("Basic ")  # placeholder keys for the proxy

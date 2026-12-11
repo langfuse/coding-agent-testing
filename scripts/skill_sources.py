@@ -56,9 +56,12 @@ def project_id() -> str | None:
     if value := os.environ.get("SKILLS_LANGFUSE_PROJECT_ID", "").strip():
         return value
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harbor_plugins"))
-    from agent_testing_langfuse import results_project_id
+    import agent_testing_langfuse as plugin
 
-    return results_project_id()
+    # RESULTS_LANGFUSE_PROJECT_ID=none turns results off, not the skills project.
+    if not plugin.results_off() and (value := plugin._explicit_project_id()):
+        return value
+    return None if plugin._has_keys() else plugin.DEFAULT_RESULTS_PROJECT_ID
 
 
 def _get(base: str, auth: str, path: str, **params) -> dict:
