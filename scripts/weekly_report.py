@@ -13,9 +13,10 @@ The previous batch is the latest batch with the same prefix (weekly or weekly-sm
 this one. Judge calls (~$0.05 per discovery trial) and Modal (~$0.02 per trial) are not in the
 traces; the report adds them as an estimate.
 
-Auth: LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL if set, else placeholder keys for a proxy
-that adds the organization key. RESULTS_LANGFUSE_PROJECT_ID picks the project (default
-code-agent-testing); it is sent as the langfuse-project-id header that organization keys need.
+Auth and project follow the results plugin (harbor_plugins/agent_testing_langfuse.py): the same
+keys, RESULTS_LANGFUSE_PROJECT_ID / LANGFUSE_PROJECT_ID, and code-agent-testing through a proxy
+that adds the organization key when no keys are set. Run links need the project ID; with a
+project key and no ID they point at the dataset run without the project.
 """
 
 from __future__ import annotations
@@ -24,13 +25,15 @@ import argparse
 import base64
 import datetime as dt
 import json
-import os
 import re
 import sys
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
-DEFAULT_PROJECT_ID = "cmq89cdm501bvad0d3ffeadia"  # code-agent-testing
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harbor_plugins"))
+from agent_testing_langfuse import results_credentials, results_project_id
+
 COST_KEY = "attributes.langfuse.experiment.metadata.harbor_job"
 JUDGE_PER_DISCOVERY_TRIAL = 0.05
 MODAL_PER_TRIAL = 0.02
@@ -51,13 +54,18 @@ PASS_SCORE = {"discovery": "mean_langfuse_recommended", "usage": "mean_langfuse_
 
 
 class Langfuse:
+    """Reads from the project the results plugin writes to, with the same key and project rules."""
+
     def __init__(self) -> None:
-        self.base = (os.getenv("LANGFUSE_BASE_URL") or "https://cloud.langfuse.com").rstrip("/")
-        pk = os.getenv("LANGFUSE_PUBLIC_KEY") or "pk-lf-placeholder"
-        sk = os.getenv("LANGFUSE_SECRET_KEY") or "sk-lf-placeholder"
-        self.project_id = os.getenv("RESULTS_LANGFUSE_PROJECT_ID") or DEFAULT_PROJECT_ID
-        self.headers = {"Authorization": "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode(),
-                        "langfuse-project-id": self.project_id}
+        creds = results_credentials()
+        if creds is None:
+            raise SystemExit("results are off (RESULTS_LANGFUSE_PROJECT_ID=none): nothing to report")
+        self.base, pk, sk = creds
+        self.headers = {"Authorization": "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode()}
+        # An organization key names the project on each request; a project key needs no ID.
+        self.project_id = results_project_id()
+        if self.project_id:
+            self.headers["langfuse-project-id"] = self.project_id
 
     def get(self, path: str, params: dict) -> dict:
         url = f"{self.base}{path}?{urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})}"
@@ -106,13 +114,16 @@ def job_rows(exps: list[dict], batch: str, lf: Langfuse) -> dict[str, dict]:
             continue
         scores = {s["name"]: s["value"] for s in e.get("scores") or [] if s.get("value") is not None}
         variant = job[len(batch) + 1:]  # discovery-claude-code, usage-codex-mcp, ...
+        if variant in rows and rows[variant]["start"] >= e["startTime"]:
+            continue  # a rerun of the same job: keep the latest experiment
         suite = meta.get("harbor_suite") or variant.split("-")[0]
         rows[variant] = {
             "job": job, "suite": suite, "agent": meta.get("harbor_agent") or meta.get("agent"),
             "access": meta.get("harbor_access") or "", "model": meta.get("model"),
             "items": e.get("itemCount"), "scores": scores,
             "cost": lf.cost(job, e["startTime"], e.get("endTime")),
-            "url": f"{lf.base}/project/{lf.project_id}/datasets/{e['datasetId']}/runs/{e['id']}",
+            "start": e["startTime"],
+            "url": f"{lf.base}/project/{lf.project_id or '-'}/datasets/{e['datasetId']}/runs/{e['id']}",
         }
     return rows
 
