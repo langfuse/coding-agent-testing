@@ -46,6 +46,15 @@ def _has_keys() -> bool:
     return any(os.getenv(p + "PUBLIC_KEY") and os.getenv(p + "SECRET_KEY") for p in ("RESULTS_LANGFUSE_", "LANGFUSE_"))
 
 
+def _explicit_project_id() -> str:
+    return (os.getenv("RESULTS_LANGFUSE_PROJECT_ID") or os.getenv("LANGFUSE_PROJECT_ID") or "").strip()
+
+
+def results_off() -> bool:
+    """RESULTS_LANGFUSE_PROJECT_ID=none: send nothing, whatever keys are set."""
+    return _explicit_project_id().lower() in OFF
+
+
 def results_project_id() -> str | None:
     """Project for an organization key: Langfuse needs it on every request of such a key.
 
@@ -53,8 +62,8 @@ def results_project_id() -> str | None:
     Without one, keys set here are taken as a project key (no project ID), and without keys the
     proxy's organization key sends to DEFAULT_RESULTS_PROJECT_ID.
     """
-    value = (os.getenv("RESULTS_LANGFUSE_PROJECT_ID") or os.getenv("LANGFUSE_PROJECT_ID") or "").strip()
-    if value.lower() in OFF:
+    value = _explicit_project_id()
+    if results_off():
         return None
     if value:
         return value
@@ -63,6 +72,8 @@ def results_project_id() -> str | None:
 
 def results_credentials() -> tuple[str, str, str] | None:
     """(base URL, public key, secret key) of the project traces and scores go to."""
+    if results_off():
+        return None
     for prefix in ("RESULTS_LANGFUSE_", "LANGFUSE_"):
         pk, sk = os.getenv(prefix + "PUBLIC_KEY"), os.getenv(prefix + "SECRET_KEY")
         if pk and sk:

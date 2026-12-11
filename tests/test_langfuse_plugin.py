@@ -76,8 +76,12 @@ def test_a_project_key_sends_no_project_id(env):
     assert results_project_id() == "proj-org"
 
 
-def test_project_id_none_sends_nothing(env, capsys):
+@pytest.mark.parametrize("keys", [False, True])
+def test_project_id_none_sends_nothing(env, capsys, keys):
     env.setenv("RESULTS_LANGFUSE_PROJECT_ID", "none")
+    if keys:  # even with keys on the host
+        env.setenv("RESULTS_LANGFUSE_PUBLIC_KEY", "pk")
+        env.setenv("RESULTS_LANGFUSE_SECRET_KEY", "sk")
     plugin = AgentTestingLangfusePlugin()
     assert not plugin._enabled
     asyncio.run(plugin.on_job_start(object()))
