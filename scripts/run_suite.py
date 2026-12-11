@@ -4,7 +4,6 @@
     python scripts/run_suite.py skills --set prompt-migration                         # baseline
     python scripts/run_suite.py skills --set prompt-migration --skill langfuse:langfuse@staging
     python scripts/run_suite.py usage --agent claude-code --access mcp --tasks debug-refund-failures
-    python scripts/run_suite.py usage --config configs/examples/mcp-preview.yaml
 
 --skill takes a Langfuse-managed skill (langfuse:<name>[@<label>|@v<N>]), a GitHub
 source (langfuse/skills@<ref>) or a local folder; see scripts/skill_sources.py.
@@ -15,26 +14,24 @@ build/configs/<job>.json and runs `harbor run` with the Langfuse plugin for Harb
 (harbor_plugins/agent_testing_langfuse.py): each trial's agent trajectory becomes a
 Langfuse trace with the trial's results as scores, tagged with the job via
 HARBOR_TRACE_METADATA, and each job an experiment run on agent-testing/<dataset>.
-Results land in jobs/<job>/ and, with RESULTS_LANGFUSE_* or LANGFUSE_* set, in Langfuse.
+Results land in jobs/<job>/ and in Langfuse.
 
-Host environment:
-  LANGFUSE_GATEWAY_KEY / _HOST    Anthropic models through the Langfuse AI Gateway (claude-code, judge);
-                                  host default https://gateway.cloud.langfuse.com. On Modal without
-                                  either key here, the gateway key comes from the Modal secret.
-  ANTHROPIC_API_KEY               without a gateway key: the Anthropic API directly
-  OPENAI_API_KEY                  codex, the OpenAI API directly
-                                  Only the model-proxy sidecar gets these keys, never the agent's container.
-  JUDGE_API_KEY / JUDGE_BASE_URL  judge for discovery and skills; default: the Anthropic route above
-  RESULTS_LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL   project the traces and scores go to
-                                  (without that pair: LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL)
-  RESULTS_LANGFUSE_PROJECT_ID     results project for an organization key; without keys (a proxy adds
-                                  the organization key) it defaults to code-agent-testing; none: off
-  SKILLS_LANGFUSE_* (or LANGFUSE_*)                        project holding Langfuse-managed skills
-  LANGFUSE_ORG_PUBLIC_KEY / _SECRET_KEY                    usage/skills with --env docker only;
-                                  on Modal the org key comes from the Modal secret
+Host environment (all optional; see .env.example):
+  LANGFUSE_GATEWAY_KEY            the one model key: every agent model call (Anthropic and OpenAI
+                                  models through the Langfuse AI Gateway) and the judge. On Modal
+                                  without it here, it comes from the Modal secret.
+  LANGFUSE_GATEWAY_HOST           default https://gateway.cloud.langfuse.com (US: https://us.gateway.cloud.langfuse.com)
+  LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL
+                                  the one Langfuse key, for results and Langfuse-managed skills. An
+                                  organization key needs the project IDs below; without a key here,
+                                  a proxy is expected to add the organization key on the way out.
+  RESULTS_LANGFUSE_PROJECT_ID     project the traces and scores go to (default code-agent-testing
+                                  without a key here; none: send nothing)
+  SKILLS_LANGFUSE_PROJECT_ID      project holding Langfuse-managed skills (default: the results project)
+  JUDGE_MODEL                     judge model, default claude-sonnet-5-5
   MODAL_ORG_SECRET / --modal-secret   Modal secret attached to every trial on Modal (default
-                                  langfuse-org): LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL (the
-                                  organization key, for usage and skills) and LANGFUSE_GATEWAY_KEY
+                                  agent-testing): the organization key (LANGFUSE_* or LANGFUSE_ORG_*,
+                                  for the usage and skills sidecar) and LANGFUSE_GATEWAY_KEY
   MODAL_TOKEN_ID / MODAL_TOKEN_SECRET or a Modal profile    for --env modal
 """
 
@@ -70,30 +67,22 @@ PROXY = "http://model-proxy:8080"
 LANGFUSE_URL = "http://langfuse:3000"
 PLACEHOLDER = ("pk-lf-sandbox", "sk-lf-sandbox")
 DEFAULT_SKILL = "langfuse/skills"  # usage --access skill without --skill
-DEFAULT_MODELS = {"claude-code": "anthropic/claude-sonnet-5-5", "codex": "openai/gpt-5.5", "cursor": "auto"}
+DEFAULT_MODELS = {"claude-code": "anthropic/claude-sonnet-5-5", "codex": "openai/gpt-5.5"}
 ACCESS_MODES = ("env", "mcp", "skill")
 
 
-PROVIDER_VARS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "LANGFUSE_GATEWAY_KEY", "LANGFUSE_GATEWAY_HOST")
+DEFAULT_MODAL_SECRET = "agent-testing"
+# Model keys reach only model-proxy (as MODEL_PROXY_*) and the judge, never an agent's environment.
+PROVIDER_VARS = ("LANGFUSE_GATEWAY_KEY", "LANGFUSE_GATEWAY_HOST")
 
 
-def gateway_url() -> str:
-    return (os.environ.get("LANGFUSE_GATEWAY_HOST") or "https://gateway.cloud.langfuse.com").rstrip("/") + "/anthropic"
+def gateway() -> str:
+    return (os.environ.get("LANGFUSE_GATEWAY_HOST") or "https://gateway.cloud.langfuse.com").rstrip("/")
 
 
-def anthropic_route(modal_secret: str | None = None) -> tuple[str, str]:
-    """(base URL, key) for Anthropic models: the Langfuse AI Gateway if it has a key, else the API.
-
-    With a Modal secret and no key on this machine, the gateway key comes from the secret's
-    LANGFUSE_GATEWAY_KEY inside the sandbox: the key returned here is empty.
-    """
-    if os.environ.get("LANGFUSE_GATEWAY_KEY"):
-        return gateway_url(), os.environ["LANGFUSE_GATEWAY_KEY"]
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        return "https://api.anthropic.com", os.environ["ANTHROPIC_API_KEY"]
-    if modal_secret:
-        return gateway_url(), ""
-    return "https://api.anthropic.com", ""
+def gateway_key() -> str:
+    """The gateway key on this machine; empty on Modal means the Modal secret's LANGFUSE_GATEWAY_KEY."""
+    return os.environ.get("LANGFUSE_GATEWAY_KEY", "")
 
 
 def agent_config(agent: str, model: str, access: str | None, skill: str | None) -> dict:
@@ -102,9 +91,6 @@ def agent_config(agent: str, model: str, access: str | None, skill: str | None) 
         env.update(ANTHROPIC_BASE_URL=f"{PROXY}/anthropic", ANTHROPIC_API_KEY="placeholder")
     elif agent == "codex":
         env.update(OPENAI_BASE_URL=f"{PROXY}/openai/v1", OPENAI_API_KEY="placeholder")
-    elif agent == "cursor":
-        # Cursor can't use a custom model endpoint: it calls Cursor's own API with its own key.
-        env.update(CURSOR_API_KEY=os.environ.get("CURSOR_API_KEY", ""))
     cfg: dict = {"name": agent, "model_name": model, "env": env}
     if access in ("env", "skill"):
         env.update(LANGFUSE_BASE_URL=LANGFUSE_URL, LANGFUSE_PUBLIC_KEY=PLACEHOLDER[0],
@@ -120,27 +106,17 @@ def agent_config(agent: str, model: str, access: str | None, skill: str | None) 
 
 
 def job_config(args, job_name: str, skill: str | None, tasks_dir: Path | None) -> dict:
-    if args.config:
-        cfg = json.loads(Path(args.config).read_text()) if args.config.endswith(".json") else _yaml(args.config)
-        cfg["job_name"] = job_name
-        for dataset in cfg.get("datasets", []):
-            path = Path(dataset.get("path", ""))
-            if tasks_dir and path.parts[:2] == ("build", "tasks"):  # point build/tasks/... at this job's copy
-                dataset["path"] = str(tasks_dir.joinpath(*path.parts[2:]))
-            elif dataset.get("path") and not path.is_absolute():  # datasets/...: relative to the repository
-                dataset["path"] = str(ROOT / path)
-    else:
-        root = tasks_dir / args.dataset / (args.set or "") if tasks_dir else DATASETS_DIR / args.dataset
-        entry: dict = {"path": str(root)}
-        if args.tasks:
-            entry["task_names"] = args.tasks
-        cfg = {
-            "job_name": job_name,
-            "n_attempts": args.attempts,
-            "n_concurrent_trials": args.concurrency,
-            "datasets": [entry],
-            "agents": [agent_config(args.agent, args.model or DEFAULT_MODELS[args.agent], args.access, skill)],
-        }
+    root = tasks_dir / args.dataset / (args.set or "") if tasks_dir else DATASETS_DIR / args.dataset
+    entry: dict = {"path": str(root)}
+    if args.tasks:
+        entry["task_names"] = args.tasks
+    cfg = {
+        "job_name": job_name,
+        "n_attempts": args.attempts,
+        "n_concurrent_trials": args.concurrency,
+        "datasets": [entry],
+        "agents": [agent_config(args.agent, args.model or DEFAULT_MODELS[args.agent], args.access, skill)],
+    }
     cfg.setdefault("jobs_dir", str(ROOT / "jobs"))
     env = cfg.setdefault("environment", {})
     env.setdefault("type", args.env)
@@ -149,12 +125,6 @@ def job_config(args, job_name: str, skill: str | None, tasks_dir: Path | None) -
         if args.modal_secret not in secrets:
             secrets.append(args.modal_secret)
     return cfg
-
-
-def _yaml(path: str) -> dict:
-    import yaml  # installed with harbor
-
-    return yaml.safe_load(Path(path).read_text())
 
 
 def main() -> int:
@@ -170,15 +140,14 @@ def main() -> int:
     p.add_argument("--attempts", type=int, default=1)
     p.add_argument("--concurrency", "-n", type=int, default=4)
     p.add_argument("--env", default="modal", help="Harbor environment type (modal, docker, ...)")
-    p.add_argument("--modal-secret", default=os.environ.get("MODAL_ORG_SECRET", "langfuse-org"),
+    p.add_argument("--modal-secret", default=os.environ.get("MODAL_ORG_SECRET", DEFAULT_MODAL_SECRET),
                    help="Modal secret for every trial: LANGFUSE_* org key, LANGFUSE_GATEWAY_KEY")
-    p.add_argument("--config", help="your own Harbor job config (YAML or JSON) instead of --agent/--access")
     p.add_argument("--job-name")
     p.add_argument("--dry-run", action="store_true", help="write the job config and print the command only")
     args = p.parse_args()
 
-    if args.dataset == "usage" and not (args.access or args.config):
-        p.error("usage needs --access env|mcp|skill (or --config)")
+    if args.dataset == "usage" and not args.access:
+        p.error("usage needs --access env|mcp|skill")
     if args.dataset == "discovery" and (args.access or args.skill):
         p.error("--access and --skill apply to the usage and skills datasets")
     if args.dataset == "skills":
@@ -190,29 +159,22 @@ def main() -> int:
         args.access = args.access or "env"
     elif args.set:
         p.error("--set applies to the skills dataset")
-    if args.tasks and not args.config and args.dataset in COMMITTED:
+    if args.tasks and args.dataset in COMMITTED:
         unknown = sorted(set(args.tasks) - {t.name for t in task_dirs(args.dataset)})
         if unknown:
             p.error(f"unknown task(s) {', '.join(unknown)} in datasets/{args.dataset}")
     modal_secret = args.modal_secret if args.env == "modal" else None
-    anthropic_url, anthropic_key = anthropic_route(modal_secret)
-    from_secret = bool(modal_secret) and not anthropic_key  # the gateway key is in the Modal secret
-    missing = {"claude-code": not (anthropic_key or from_secret),
-               "codex": not os.environ.get("OPENAI_API_KEY")}.get(args.agent)
-    if missing and not args.config and not args.dry_run:
-        need = "LANGFUSE_GATEWAY_KEY (or ANTHROPIC_API_KEY)" if args.agent == "claude-code" else "OPENAI_API_KEY"
-        p.error(f"set {need}: model-proxy needs it for {args.agent}")
+    key = gateway_key()
+    if not (key or modal_secret) and not args.dry_run:
+        p.error(f"set LANGFUSE_GATEWAY_KEY: model-proxy needs it for {args.agent} outside Modal")
 
     spec = args.skill or (DEFAULT_SKILL if args.access == "skill" else None)
     skill = skill_sources.resolve(spec) if spec else None
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M")
-    if args.config:
-        variant = Path(args.config).stem
-    else:
-        parts = [args.set, args.agent, args.access if args.dataset != "skills" else None]
-        if args.dataset == "skills":
-            parts.append(skill_sources.tag_slug(skill.tag) if skill else "baseline")
-        variant = "-".join(filter(None, parts))
+    parts = [args.set, args.agent, args.access if args.dataset != "skills" else None]
+    if args.dataset == "skills":
+        parts.append(skill_sources.tag_slug(skill.tag) if skill else "baseline")
+    variant = "-".join(filter(None, parts))
     job_name = args.job_name or f"{args.dataset}-{variant}-{stamp}"
 
     # Discovery and usage run from their committed tasks in datasets/. A built dataset
@@ -234,24 +196,25 @@ def main() -> int:
     metadata = {"harbor_job": job_name, "harbor_suite": args.dataset, "harbor_set": args.set or "",
                 "harbor_agent": agents, "harbor_access": args.access or "",
                 "harbor_skill": skill.tag if skill else ("none" if args.dataset == "skills" else "")}
-    # Provider keys reach only model-proxy (as MODEL_PROXY_*_KEY) and the judge, never an agent's environment.
     env = {k: v for k, v in os.environ.items() if k not in PROVIDER_VARS}
-    if modal_secret:
-        # Harbor forwards host values of every variable the compose files name, and they would
-        # win over the Modal secret's LANGFUSE_* org key. Keep them for the results plugin only.
-        for name in ("PUBLIC_KEY", "SECRET_KEY", "BASE_URL"):
-            value = env.pop("LANGFUSE_" + name, None)
-            if value and not (os.environ.get("RESULTS_LANGFUSE_PUBLIC_KEY") and os.environ.get("RESULTS_LANGFUSE_SECRET_KEY")):
-                env.setdefault("RESULTS_LANGFUSE_" + name, value)
+    # The Langfuse key on this machine is for the results plugin. On Modal, Harbor would forward
+    # host values of the LANGFUSE_* names the compose files use and they would win over the Modal
+    # secret's organization key, so the plugin gets it under RESULTS_LANGFUSE_* instead.
+    for name in ("PUBLIC_KEY", "SECRET_KEY", "BASE_URL"):
+        value = env.pop("LANGFUSE_" + name, None) if modal_secret else env.get("LANGFUSE_" + name)
+        env.pop("RESULTS_LANGFUSE_" + name, None)
+        if value:
+            env["RESULTS_LANGFUSE_" + name] = value
     env = {
         **env,
         "HARBOR_TELEMETRY": "off",
-        "MODEL_PROXY_ANTHROPIC_URL": anthropic_url,
-        "MODEL_PROXY_ANTHROPIC_KEY": anthropic_key,
-        "MODEL_PROXY_OPENAI_KEY": os.environ.get("OPENAI_API_KEY", ""),
+        "MODEL_PROXY_ANTHROPIC_URL": gateway() + "/anthropic",
+        "MODEL_PROXY_ANTHROPIC_KEY": key,
+        "MODEL_PROXY_OPENAI_URL": gateway() + "/openai",
+        "MODEL_PROXY_OPENAI_KEY": key,
         "HARBOR_TRACE_METADATA": ",".join(f"{k}:{v}" for k, v in metadata.items() if v),
-        "JUDGE_API_KEY": os.environ.get("JUDGE_API_KEY") or anthropic_key,
-        "JUDGE_BASE_URL": os.environ.get("JUDGE_BASE_URL") or anthropic_url,
+        "JUDGE_API_KEY": key,
+        "JUDGE_BASE_URL": gateway() + "/anthropic",
         # Placeholder keys for the langfuse sidecar's MCP endpoint, as Basic auth.
         "LANGFUSE_MCP_TOKEN": base64.b64encode(":".join(PLACEHOLDER).encode()).decode(),
         "PYTHONPATH": os.pathsep.join(filter(None, [str(ROOT / "harbor_plugins"), os.environ.get("PYTHONPATH")])),

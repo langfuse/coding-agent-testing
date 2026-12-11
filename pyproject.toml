@@ -8,7 +8,6 @@ dependencies = [
     "modal[api-proxy-support]",  # lets the Modal client use HTTPS_PROXY
     "httpx>=0.27",
     "aiohttp>=3.12",
-    "harbor-atif2otel==0.1.1",
     # The Langfuse plugin for Harbor (trials as traces, jobs as experiment runs, rewards as scores).
     "harbor-langfuse @ git+https://github.com/langfuse/harbor-observability-plugin@8e670a405bfd12b005c27ce0f0035258e410a0a7",
 ]

@@ -65,7 +65,7 @@ What each container holds:
 | Where | Holds | Never holds |
 |---|---|---|
 | Agent container | Fixture in `/app`, instruction, proxy URLs, placeholder keys | Provider, judge and org keys; `tests/`; task metadata |
-| `model-proxy` | Model keys (`LANGFUSE_GATEWAY_KEY`, or `ANTHROPIC_API_KEY`; `OPENAI_API_KEY`) | |
+| `model-proxy` | The gateway key (`LANGFUSE_GATEWAY_KEY`), for Anthropic and OpenAI models | |
 | `langfuse` sidecar (usage, skills) | Org key, the trial project's keys, call log | Model keys |
 | Verifier container | Tests, judge key, copies of `/app` and the agent logs | A running agent process |
 
@@ -75,18 +75,18 @@ In discovery tasks the agent container contains nothing from Langfuse: no URL, k
 
 ```bash
 uv sync && source .venv/bin/activate   # Harbor, Modal client and pytest
-cp .env.example .env    # fill in the keys, then: set -a && source .env && set +a
+cp .env.example .env    # optional on Modal; then: set -a && source .env && set +a
 modal token new         # or MODAL_TOKEN_ID / MODAL_TOKEN_SECRET
 ```
 
-On Modal, every trial gets a Modal secret (`langfuse-org` by default, configurable via `MODAL_ORG_SECRET` or `--modal-secret`). It holds the organization key, which `langfuse-proxy` uses to create and delete throwaway per-trial projects in usage and skills, and the gateway key for `model-proxy` and the judge:
+On Modal, every trial gets a Modal secret (`agent-testing` by default, configurable via `MODAL_ORG_SECRET` or `--modal-secret`). It holds the organization key, which `langfuse-proxy` uses to create and delete throwaway per-trial projects in usage and skills, and the gateway key for `model-proxy` and the judge:
 
 ```bash
-modal secret create langfuse-org LANGFUSE_PUBLIC_KEY=pk-lf-... LANGFUSE_SECRET_KEY=sk-lf-... \
+modal secret create agent-testing LANGFUSE_PUBLIC_KEY=pk-lf-... LANGFUSE_SECRET_KEY=sk-lf-... \
   LANGFUSE_BASE_URL=https://cloud.langfuse.com LANGFUSE_GATEWAY_KEY=sk-lf-...
 ```
 
-A `LANGFUSE_GATEWAY_KEY` (or `ANTHROPIC_API_KEY`) on the machine that runs `run_suite.py` still wins over the secret's, and `JUDGE_API_KEY` still wins for the judge. `--env docker` needs the keys on that machine.
+There are two keys in all: one Langfuse key (`LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY` / `_BASE_URL`, an organization key) and one gateway key (`LANGFUSE_GATEWAY_KEY`) for every model call and the judge. An organization key needs a project ID for each purpose: `RESULTS_LANGFUSE_PROJECT_ID` for results (default code-agent-testing) and `SKILLS_LANGFUSE_PROJECT_ID` for Langfuse-managed skills (default: the results project). A gateway key on the machine that runs `run_suite.py` wins over the secret's. `--env docker` needs both keys on that machine.
 
 ### Where the keys live
 
@@ -95,10 +95,10 @@ flowchart LR
     subgraph host["Machine running run_suite.py and harbor"]
         RS["run_suite.py"] --> HB["harbor run"]
         HB --> PL["Langfuse plugin<br/>(results)"]
-        HOSTKEYS[/"MODAL_TOKEN_ID / MODAL_TOKEN_SECRET<br/>optional: RESULTS_LANGFUSE_*, RESULTS_LANGFUSE_PROJECT_ID<br/>optional: LANGFUSE_GATEWAY_KEY, JUDGE_API_KEY"/]
+        HOSTKEYS[/"MODAL_TOKEN_ID / MODAL_TOKEN_SECRET<br/>optional: LANGFUSE_* org key, RESULTS_ / SKILLS_LANGFUSE_PROJECT_ID<br/>optional: LANGFUSE_GATEWAY_KEY"/]
     end
     subgraph modal["Modal"]
-        SECRET[/"Modal secret langfuse-org<br/>LANGFUSE_PUBLIC_KEY / SECRET_KEY / BASE_URL (org key)<br/>LANGFUSE_GATEWAY_KEY"/]
+        SECRET[/"Modal secret agent-testing<br/>LANGFUSE_PUBLIC_KEY / SECRET_KEY / BASE_URL (org key)<br/>LANGFUSE_GATEWAY_KEY"/]
         subgraph sandbox["Trial sandbox (Docker in Docker)"]
             AG["Agent container<br/>placeholder keys only"]
             MP["model-proxy"]
@@ -120,11 +120,11 @@ flowchart LR
     AG -- "Langfuse calls, placeholder keys" --> LP
     LP -- "org key: create, seed, delete trial project" --> LF
     VF -- "gateway key" --> GW
-    PL -- "results key, or org key + langfuse-project-id" --> LF
+    PL -- "org key + langfuse-project-id" --> LF
 ```
 
 - The agent container never gets a real key: its model and Langfuse calls go to the sidecars with placeholders, which swap in the real ones.
-- The Modal secret is in the environment of the sandboxes, and compose passes its keys only to `model-proxy` and the `langfuse` sidecar. The verifier's judge reads `LANGFUSE_GATEWAY_KEY` when `JUDGE_API_KEY` is empty.
+- The Modal secret is in the environment of the sandboxes, and compose passes its keys only to `model-proxy` and the `langfuse` sidecar. The verifier's judge uses the secret's `LANGFUSE_GATEWAY_KEY` unless the host has one.
 - Results go from the host. Without keys, the plugin expects a proxy to add the organization key on the way out and sends the results to the project code-agent-testing (`cmq89cdm501bvad0d3ffeadia`). To send them elsewhere with an organization key, set `RESULTS_LANGFUSE_PROJECT_ID`. A project key needs no project ID. Set `RESULTS_LANGFUSE_PROJECT_ID=none` to send nothing.
 - `LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY` / `_BASE_URL` on the host would override the secret's, so on Modal `run_suite.py` keeps them away from Harbor and uses them only for results.
 
@@ -151,9 +151,8 @@ One job runs one agent (and one access mode or skill), so jobs stay comparable b
 
 | Agent | Model calls | Status |
 |---|---|---|
-| `claude-code` | through model-proxy and the Langfuse AI Gateway (or the Anthropic API) | validated |
-| `codex` | through model-proxy to OpenAI at `/openai/v1` | not yet validated |
-| `cursor` | Cursor's own endpoint (`CURSOR_API_KEY`) | not yet validated |
+| `claude-code` | through model-proxy and the Langfuse AI Gateway | validated |
+| `codex` | through model-proxy and the Langfuse AI Gateway (`/openai`) | discovery smoke run passes |
 
 ## Results
 
@@ -161,7 +160,7 @@ One job runs one agent (and one access mode or skill), so jobs stay comparable b
 python scripts/summarize.py jobs/<job> --by-task
 ```
 
-In Langfuse, open the results project (`RESULTS_LANGFUSE_*`), go to **Traces** and filter by environment `agent-testing` and metadata `harbor_job` (or tags `skills` / `usage`, the set, and the agent). Each trace is one trial, named after the task: a root agent span with the prompt and final answer, a generation per agent step (model, tokens, cost, reasoning) and a tool span per tool call, with the trial's scores. The session is the trial name; Claude Code's own session UUID is in `agent.session_id`, matching Harbor's `agent/trajectory.json`.
+In Langfuse, open the results project (`RESULTS_LANGFUSE_PROJECT_ID`, default code-agent-testing), go to **Traces** and filter by environment `agent-testing` and metadata `harbor_job` (or tags `skills` / `usage`, the set, and the agent). Each trace is one trial, named after the task: a root agent span with the prompt and final answer, a generation per agent step (model, tokens, cost, reasoning) and a tool span per tool call, with the trial's scores. The session is the trial name; Claude Code's own session UUID is in `agent.session_id`, matching Harbor's `agent/trajectory.json`.
 
 For qualitative notes per trial on discovery and usage jobs, use Harbor's analyzer with a rubric:
 
@@ -231,7 +230,7 @@ tests/                  verifier image: never enters the agent's container
   verify.py, common/, judge_prompt.md, expected.json, fixture_manifest.json, Dockerfile, test.sh
 ```
 
-`datasets/<dataset>/dataset.json` holds the dataset's name, description and revision, used when publishing.
+`datasets/<dataset>/dataset.json` holds the dataset's name, description and revision.
 
 These tasks deliberately repeat what they share: the model-proxy and `tests/common/` are the same in every task, `tests/verify.py` and the langfuse sidecar are the same within a dataset, and tasks with the same `metadata.fixture` start from the same `environment/app/`. So a change to shared code is a bulk edit across the task folders. `pytest` ([`tests/test_datasets.py`](tests/test_datasets.py)) fails when the copies drift apart.
 
@@ -253,28 +252,6 @@ Skills tasks are built for each job by [`scripts/build_tasks.py`](scripts/build_
 2. A new fixture goes in `fixtures/workspaces/skills/<name>`. Never edit an existing `-vN` folder: copy it to the next version and point the items at it.
 3. Run `python scripts/build_tasks.py` and `pytest`, then run the task with `--tasks <slug>`.
 
-## Testing a change with your own job config
-
-Teams testing a new MCP feature or skill write one Harbor job config and run it with the wrapper:
-
-```bash
-python scripts/run_suite.py usage --config configs/examples/mcp-preview.yaml
-```
-
-The example runs three usage tasks with Claude Code and Codex over MCP, three attempts each. Change the agents, models, `mcp_servers`, `skills` or task list; the wrapper adds the Modal environment, the org-key secret and the scores plugin. Harbor requires credentials in MCP headers as `${VAR}`; the wrapper sets `LANGFUSE_MCP_TOKEN` to the placeholder keys.
-
-## Publish to Harbor Hub
-
-The datasets can be published to [Harbor Hub](https://hub.harborframework.com), private and versioned: `<org>/agent-testing-discovery`, `<org>/agent-testing-usage` and one `<org>/agent-testing-skills-<set>` per skills set.
-
-```bash
-harbor auth login                                    # GitHub sign-in, once per machine (or set HARBOR_API_KEY)
-python scripts/publish_datasets.py --org <harbor-org> --dry-run
-python scripts/publish_datasets.py --org <harbor-org> --share <other-org>
-```
-
-The script stages each dataset in `build/hub/` with your organization in the task names. Each dataset's `dataset.toml` pins every task by content hash and is tagged with the dataset's revision; unchanged tasks are not uploaded again. Publishing uploads the task folders themselves (prompt, fixture, sidecars, verifier with expected answers), never keys. Datasets stay private unless you change them with `harbor datasets visibility`.
-
 ## Layout
 
 ```
@@ -287,8 +264,7 @@ sidecars/model-proxy/         skills: agent -> AI Gateway (or provider API); hol
 sidecars/langfuse-proxy/      skills: agent -> fresh, empty Langfuse project
 verifiers/                    skills: graders that run in the verifier container
 harbor_plugins/               agent_testing_langfuse: the Langfuse plugin for Harbor, set up for these datasets
-scripts/                      run_suite, build_tasks (skills), summarize, skill_sources, publish_datasets
-configs/examples/             job configs to copy
+scripts/                      run_suite, build_tasks (skills), summarize, skill_sources
 rubrics/                      harbor analyze rubrics
 build/  jobs/                 built skills tasks, job configs and Harbor output (gitignored)
 ```
@@ -298,5 +274,5 @@ build/  jobs/                 built skills tasks, job configs and Harbor output 
 - Traces are sent after a trial ends, from Harbor's `agent/trajectory.json`, so an agent without a trajectory (or a trial that crashed before writing one) gets a trace with only its root observation and its scores. Tool spans carry the tool's input and output, up to 10,000 characters.
 - In usage and skills tasks the agent sees `http://langfuse:3000` instead of `cloud.langfuse.com`, so to the agent its project looks self-hosted.
 - Usage and skills trials share the organization's Langfuse rate limits. Keep concurrency low (2-4) and watch `langfuse_rate_limited`.
-- `run_suite.py` defaults to the gateway key for the judge; set `JUDGE_API_KEY` to keep judge cost separate. The judge's verdicts are in `details.json` and the scores.
+- The judge uses the same gateway key as the agents, so its cost isn't separate. The judge's verdicts are in `details.json` and the scores.
 - The gateway also records every model call in its own project, without trial tags. The trial traces from the Langfuse plugin are the ones to read.

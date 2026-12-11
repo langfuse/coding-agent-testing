@@ -30,8 +30,9 @@ python scripts/summarize.py jobs/skills-prompt-migration-* --by-task
 | GitHub | `langfuse/skills@<sha or branch>` | every `skills/*/SKILL.md` in the repo at that ref |
 | Local folder | `./my-skill` | the folder |
 
-Langfuse-managed skills are read from the project in `SKILLS_LANGFUSE_PUBLIC_KEY` /
-`_SECRET_KEY` / `_BASE_URL` (falling back to `LANGFUSE_*`). The resolved version, its
+Langfuse-managed skills are read with the Langfuse key (`LANGFUSE_*`, or the organization
+key a proxy adds) from the project in `SKILLS_LANGFUSE_PROJECT_ID` (default: the results
+project). The resolved version, its
 labels and file list are saved as `jobs/<job>/skill.json`, and the job name and trace
 metadata (`harbor_skill`) carry it, for example `managed/langfuse@v3`. To test an edit,
 publish it in Langfuse (UI, `langfuse skills push ./langfuse --label exp-a`, or the API),

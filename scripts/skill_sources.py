@@ -8,7 +8,8 @@
 
 Langfuse-managed skills are downloaded to build/skills/<name>-v<N>/<name>/ and passed
 to Harbor as a local folder. Credentials for the project that holds the skill:
-SKILLS_LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL, falling back to LANGFUSE_*.
+LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL (without them: placeholder keys for a proxy that adds
+the organization key), and SKILLS_LANGFUSE_PROJECT_ID for an organization key.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -37,19 +39,37 @@ class Skill:
     info: dict   # provenance written next to the job config
 
 
+PLACEHOLDER_KEYS = ("pk-lf-placeholder", "sk-lf-placeholder")
+
+
 def _credentials() -> tuple[str, str]:
-    pk = os.environ.get("SKILLS_LANGFUSE_PUBLIC_KEY") or os.environ.get("LANGFUSE_PUBLIC_KEY")
-    sk = os.environ.get("SKILLS_LANGFUSE_SECRET_KEY") or os.environ.get("LANGFUSE_SECRET_KEY")
-    base = (os.environ.get("SKILLS_LANGFUSE_BASE_URL") or os.environ.get("LANGFUSE_BASE_URL")
-            or "https://cloud.langfuse.com").rstrip("/")
-    if not pk or not sk:
-        raise RuntimeError("set SKILLS_LANGFUSE_PUBLIC_KEY/_SECRET_KEY (or LANGFUSE_*) to fetch Langfuse skills")
+    pk, sk = os.environ.get("LANGFUSE_PUBLIC_KEY"), os.environ.get("LANGFUSE_SECRET_KEY")
+    base = (os.environ.get("LANGFUSE_BASE_URL") or "https://cloud.langfuse.com").rstrip("/")
+    if not (pk and sk):
+        pk, sk = PLACEHOLDER_KEYS  # a proxy adds the organization key on the way out
     return base, "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode()
+
+
+def project_id() -> str | None:
+    """Project holding the skills, for an organization key: SKILLS_LANGFUSE_PROJECT_ID, else the
+    results project (RESULTS_LANGFUSE_PROJECT_ID, or code-agent-testing without a key here)."""
+    if value := os.environ.get("SKILLS_LANGFUSE_PROJECT_ID", "").strip():
+        return value
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harbor_plugins"))
+    import agent_testing_langfuse as plugin
+
+    # RESULTS_LANGFUSE_PROJECT_ID=none turns results off, not the skills project.
+    if not plugin.results_off() and (value := plugin._explicit_project_id()):
+        return value
+    return None if plugin._has_keys() else plugin.DEFAULT_RESULTS_PROJECT_ID
 
 
 def _get(base: str, auth: str, path: str, **params) -> dict:
     url = base + path + ("?" + urllib.parse.urlencode(params) if params else "")
-    req = urllib.request.Request(url, headers={"Authorization": auth})
+    headers = {"Authorization": auth}
+    if project := project_id():
+        headers["langfuse-project-id"] = project
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             return json.load(resp)

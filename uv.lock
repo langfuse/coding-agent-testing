@@ -14,7 +14,6 @@ source = { virtual = "." }
 dependencies = [
     { name = "aiohttp" },
     { name = "harbor", extra = ["modal"] },
-    { name = "harbor-atif2otel" },
     { name = "harbor-langfuse" },
     { name = "httpx" },
     { name = "modal", extra = ["api-proxy-support"] },
@@ -30,7 +29,6 @@ dev = [
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.12" },
     { name = "harbor", extras = ["modal"], specifier = "==0.26.0" },
-    { name = "harbor-atif2otel", specifier = "==0.1.1" },
     { name = "harbor-langfuse", git = "https://github.com/langfuse/harbor-observability-plugin?rev=8e670a405bfd12b005c27ce0f0035258e410a0a7" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "modal", extras = ["api-proxy-support"] },

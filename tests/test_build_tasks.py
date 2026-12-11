@@ -58,6 +58,7 @@ def test_compose_vars_reach_modal_dind(built):
         compose = compose_path.read_text()
         assert not re.search(r"\$\{[A-Za-z_][A-Za-z0-9_]*:?\?", compose), compose_path
         assert "${MODEL_PROXY_ANTHROPIC_KEY:-${LANGFUSE_GATEWAY_KEY:-}}" in compose  # or the Modal secret's
+        assert "${MODEL_PROXY_OPENAI_KEY:-${LANGFUSE_GATEWAY_KEY:-}}" in compose
 
 
 def test_skills_verifier_gets_the_judge(built):

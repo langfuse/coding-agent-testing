@@ -8,7 +8,7 @@ import pytest
 import run_suite
 
 SCRIPT = run_suite.ROOT / "scripts/run_suite.py"
-KEYS = ("LANGFUSE_GATEWAY_KEY", "LANGFUSE_GATEWAY_HOST", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
+KEYS = ("LANGFUSE_GATEWAY_KEY", "LANGFUSE_GATEWAY_HOST",
         "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_BASE_URL", "MODAL_ORG_SECRET",
         "RESULTS_LANGFUSE_PUBLIC_KEY", "RESULTS_LANGFUSE_SECRET_KEY")
 
@@ -20,11 +20,13 @@ def env(monkeypatch):
     return monkeypatch
 
 
-def test_on_modal_without_a_local_key_the_gateway_key_comes_from_the_secret(env):
-    assert run_suite.anthropic_route("langfuse-org") == ("https://gateway.cloud.langfuse.com/anthropic", "")
-    assert run_suite.anthropic_route(None) == ("https://api.anthropic.com", "")
+def test_one_gateway_key_for_every_model_and_the_judge(env):
+    assert run_suite.gateway() == "https://gateway.cloud.langfuse.com"
+    assert run_suite.gateway_key() == ""  # on Modal: the Modal secret's LANGFUSE_GATEWAY_KEY
     env.setenv("LANGFUSE_GATEWAY_KEY", "sk-lf-local")
-    assert run_suite.anthropic_route("langfuse-org")[1] == "sk-lf-local"  # a local key still wins
+    env.setenv("LANGFUSE_GATEWAY_HOST", "https://us.gateway.cloud.langfuse.com/")
+    assert run_suite.gateway_key() == "sk-lf-local"
+    assert run_suite.gateway() == "https://us.gateway.cloud.langfuse.com"
 
 
 def dry_run(*args: str) -> dict:
@@ -41,7 +43,7 @@ def dry_run(*args: str) -> dict:
 def test_every_dataset_gets_the_modal_secret(env):
     for args in (["discovery"], ["usage", "--access", "env"]):
         cfg = dry_run(*args)
-        assert cfg["environment"]["kwargs"]["secrets"] == ["langfuse-org"], args
+        assert cfg["environment"]["kwargs"]["secrets"] == ["agent-testing"], args
     env.setenv("MODAL_ORG_SECRET", "my-secret")
     assert dry_run("discovery")["environment"]["kwargs"]["secrets"] == ["my-secret"]
     assert "kwargs" not in dry_run("discovery", "--env", "docker")["environment"]
