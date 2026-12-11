@@ -24,7 +24,8 @@ METADATA = "harbor_job:skills-x,harbor_suite:skills,harbor_set:prompt-migration,
 @pytest.fixture()
 def env(monkeypatch):
     for var in ("RESULTS_LANGFUSE_PUBLIC_KEY", "RESULTS_LANGFUSE_SECRET_KEY", "RESULTS_LANGFUSE_BASE_URL",
-                "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_BASE_URL", "HARBOR_TRACE_ENVIRONMENT"):
+                "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_BASE_URL", "HARBOR_TRACE_ENVIRONMENT",
+                "RESULTS_LANGFUSE_PROJECT_ID", "LANGFUSE_PROJECT_ID"):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setenv("HARBOR_TRACE_METADATA", METADATA)
     return monkeypatch
@@ -130,3 +131,23 @@ def test_a_trial_is_sent_with_v4_ingestion_and_the_job_settings(env, tmp_path, s
     assert scores["task_completed"]["comment"] == "Found the prompt bug."
     assert scores["task_completed"]["metadata"]["harbor_suite"] == "skills"
     assert len({s["traceId"] for s in scores.values()}) == 1
+
+
+def test_an_organization_key_names_the_results_project_on_every_request(env, tmp_path, server):
+    url, calls = server
+    env.setenv("RESULTS_LANGFUSE_PROJECT_ID", "proj-results")  # no keys: a proxy adds the organization key
+    env.setenv("RESULTS_LANGFUSE_BASE_URL", url)
+    plugin = AgentTestingLangfusePlugin()
+    assert plugin._enabled
+    plugin._job_dir, plugin._job_name, plugin._job_id = tmp_path, "skills-x", "job-1"
+    d = trial(tmp_path)
+
+    class Event:
+        class config:
+            trial_name = d.name
+
+    asyncio.run(plugin._on_trial_ended(Event()))
+    assert plugin._failures == 0
+    assert calls
+    for _, path, headers, _ in calls:
+        assert {k.lower(): v for k, v in headers.items()}["langfuse-project-id"] == "proj-results", path
