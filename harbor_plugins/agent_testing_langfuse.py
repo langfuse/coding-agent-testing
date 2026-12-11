@@ -7,6 +7,10 @@ verifier reward as a score on the trace. This subclass sets what the datasets ne
   credentials   RESULTS_LANGFUSE_PUBLIC_KEY, RESULTS_LANGFUSE_SECRET_KEY, RESULTS_LANGFUSE_BASE_URL;
                 without that pair LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL
                 (default https://cloud.langfuse.com). Without either the plugin does nothing.
+  project       RESULTS_LANGFUSE_PROJECT_ID (or LANGFUSE_PROJECT_ID): for an organization key, the
+                project the results go to, sent as the langfuse-project-id header on every request.
+                With a project ID and no keys, placeholder keys are sent, for a proxy that adds the
+                real organization key.
   environment   HARBOR_TRACE_ENVIRONMENT, default agent-testing
   metadata      HARBOR_TRACE_METADATA ("k:v,k:v", set by run_suite.py: job, dataset
                 (key harbor_suite), set, agent, access, skill) on the trace, the run and the scores;
@@ -27,9 +31,16 @@ from pathlib import Path
 
 from harbor.models.job.plugin import BaseJobPlugin
 from harbor_langfuse import LangfusePlugin
+from harbor_langfuse.client import LangfuseClient
 from harbor_langfuse.export import parse_metadata
 
 TAG_KEYS = ("harbor_suite", "harbor_set", "harbor_agent")
+PLACEHOLDER_KEYS = ("pk-lf-placeholder", "sk-lf-placeholder")
+
+
+def results_project_id() -> str | None:
+    """Project for an organization key: Langfuse needs it on every request of such a key."""
+    return os.getenv("RESULTS_LANGFUSE_PROJECT_ID") or os.getenv("LANGFUSE_PROJECT_ID") or None
 
 
 def results_credentials() -> tuple[str, str, str] | None:
@@ -38,7 +49,21 @@ def results_credentials() -> tuple[str, str, str] | None:
         pk, sk = os.getenv(prefix + "PUBLIC_KEY"), os.getenv(prefix + "SECRET_KEY")
         if pk and sk:
             return (os.getenv(prefix + "BASE_URL") or "https://cloud.langfuse.com").rstrip("/"), pk, sk
+    if results_project_id():  # the organization key is added by a proxy on the way out
+        base = os.getenv("RESULTS_LANGFUSE_BASE_URL") or os.getenv("LANGFUSE_BASE_URL") or "https://cloud.langfuse.com"
+        return base.rstrip("/"), *PLACEHOLDER_KEYS
     return None
+
+
+class ProjectLangfuseClient(LangfuseClient):
+    """LangfuseClient that names the project on every request, as organization keys require."""
+
+    def __init__(self, base_url: str, public_key: str, secret_key: str, project_id: str):
+        super().__init__(base_url, public_key, secret_key)
+        self.project_id = project_id
+
+    def _request(self, method: str, path: str, data: bytes | None, headers: dict, attempts: int = 4) -> bytes:
+        return super()._request(method, path, data, {"langfuse-project-id": self.project_id, **headers}, attempts)
 
 
 def _details(trial_dir: Path) -> dict:
@@ -63,6 +88,8 @@ class AgentTestingLangfusePlugin(LangfusePlugin):
             environment=environment or os.getenv("HARBOR_TRACE_ENVIRONMENT") or "agent-testing",
             metadata=metadata, dataset=dataset or (f"agent-testing/{suite}" if suite else None),
             tags=[metadata[k] for k in TAG_KEYS if metadata.get(k)], **kwargs)
+        if project_id := results_project_id():
+            self._client = ProjectLangfuseClient(base_url, public_key, secret_key, project_id)
 
     async def on_job_start(self, job) -> None:
         if not self._enabled:

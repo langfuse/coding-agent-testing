@@ -85,7 +85,7 @@ MODEL_PROXY = """\
       - "8080"
     environment:
       ANTHROPIC_URL: ${{MODEL_PROXY_ANTHROPIC_URL:-https://api.anthropic.com}}
-      ANTHROPIC_KEY: ${{MODEL_PROXY_ANTHROPIC_KEY:-}}
+      ANTHROPIC_KEY: ${{MODEL_PROXY_ANTHROPIC_KEY:-${{LANGFUSE_GATEWAY_KEY:-}}}}
       OPENAI_URL: ${{MODEL_PROXY_OPENAI_URL:-https://api.openai.com}}
       OPENAI_KEY: ${{MODEL_PROXY_OPENAI_KEY:-}}
     healthcheck:
@@ -105,9 +105,9 @@ LANGFUSE_PROXY = """\
     expose:
       - "3000"
     environment:
-      LANGFUSE_ORG_PUBLIC_KEY: ${LANGFUSE_ORG_PUBLIC_KEY:-}
-      LANGFUSE_ORG_SECRET_KEY: ${LANGFUSE_ORG_SECRET_KEY:-}
-      LANGFUSE_ORG_BASE_URL: ${LANGFUSE_ORG_BASE_URL:-https://cloud.langfuse.com}
+      LANGFUSE_ORG_PUBLIC_KEY: ${LANGFUSE_ORG_PUBLIC_KEY:-${LANGFUSE_PUBLIC_KEY:-}}
+      LANGFUSE_ORG_SECRET_KEY: ${LANGFUSE_ORG_SECRET_KEY:-${LANGFUSE_SECRET_KEY:-}}
+      LANGFUSE_ORG_BASE_URL: ${LANGFUSE_ORG_BASE_URL:-${LANGFUSE_BASE_URL:-https://cloud.langfuse.com}}
       TRIAL_ID: ${COMPOSE_PROJECT_NAME}
       SEED_FIXTURE: __SEED__
     healthcheck:
@@ -198,7 +198,7 @@ def task_toml(suite: str, item: dict, revision: str, org: str = DEFAULT_ORG) -> 
         lines += [
             "",
             "[verifier.env]",
-            'JUDGE_API_KEY = "${JUDGE_API_KEY}"',
+            'JUDGE_API_KEY = "${JUDGE_API_KEY:-}"',
             'JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"',
             'JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"',
         ]

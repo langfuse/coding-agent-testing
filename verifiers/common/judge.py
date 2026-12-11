@@ -1,7 +1,8 @@
 """Call the judge model (Anthropic Messages API).
 
 Configured by the verifier environment (see the task's [verifier.env]):
-  JUDGE_API_KEY    Anthropic API key; never present in the agent's container
+  JUDGE_API_KEY    Anthropic API key; never present in the agent's container.
+                   Without it: LANGFUSE_GATEWAY_KEY (from the Modal secret)
   JUDGE_BASE_URL   default https://api.anthropic.com
   JUDGE_MODEL      default claude-sonnet-5-5
 
@@ -27,9 +28,10 @@ def model() -> str:
 def ask(system: str, user: str, *, task: str, metadata: dict[str, str] | None = None,
         max_tokens: int = 4000, attempts: int = 4) -> str:
     base = (os.environ.get("JUDGE_BASE_URL") or "https://api.anthropic.com").rstrip("/")
-    key = os.environ.get("JUDGE_API_KEY")
+    # On Modal the gateway key can come from the job's Modal secret instead.
+    key = os.environ.get("JUDGE_API_KEY") or os.environ.get("LANGFUSE_GATEWAY_KEY")
     if not key:
-        raise RuntimeError("JUDGE_API_KEY is not set")
+        raise RuntimeError("JUDGE_API_KEY (or LANGFUSE_GATEWAY_KEY) is not set")
     headers = {
         "x-api-key": key,
         "content-type": "application/json",

@@ -57,12 +57,12 @@ def test_compose_vars_reach_modal_dind(built):
     for compose_path in built.rglob("environment/docker-compose.yaml"):
         compose = compose_path.read_text()
         assert not re.search(r"\$\{[A-Za-z_][A-Za-z0-9_]*:?\?", compose), compose_path
-        assert "${MODEL_PROXY_ANTHROPIC_KEY:-}" in compose
+        assert "${MODEL_PROXY_ANTHROPIC_KEY:-${LANGFUSE_GATEWAY_KEY:-}}" in compose  # or the Modal secret's
 
 
 def test_skills_verifier_gets_the_judge(built):
     skills_cfg = tomllib.loads((built / "skills/prompt-migration/pm-01/task.toml").read_text())
-    assert skills_cfg["verifier"]["env"]["JUDGE_API_KEY"] == "${JUDGE_API_KEY}"
+    assert skills_cfg["verifier"]["env"]["JUDGE_API_KEY"] == "${JUDGE_API_KEY:-}"  # else LANGFUSE_GATEWAY_KEY
 
 
 def test_the_agent_image_copies_only_the_workspace(built):
