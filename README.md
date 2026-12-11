@@ -154,6 +154,16 @@ One job runs one agent (and one access mode or skill), so jobs stay comparable b
 | `claude-code` | through model-proxy and the Langfuse AI Gateway | validated |
 | `codex` | through model-proxy and the Langfuse AI Gateway (`/openai`) | discovery smoke run passes |
 
+### Weekly batch
+
+```bash
+python scripts/weekly.py            # discovery + usage (env, mcp, skill) for claude-code and codex, ~1.5-2 h, ~$40
+python scripts/weekly.py --smoke    # one task per job, to check the setup
+python scripts/weekly_report.py weekly-20261214   # summary from Langfuse, compared with the previous batch
+```
+
+`weekly.py` runs one lane per agent side by side: discovery (`-n 4`), then usage with each access mode (`-n 2`, so at most 4 usage trials at once). Jobs are named `weekly-<YYYYMMDD>-<dataset>-<agent>[-<access>]`. `weekly_report.py` reads the experiment-level scores, model cost and run links from Langfuse alone, so it works in a fresh container, and compares each job with the same job in the latest earlier batch. A scheduled task runs the batch every Monday morning.
+
 ## Results
 
 ```bash
@@ -264,7 +274,7 @@ sidecars/model-proxy/         skills: agent -> AI Gateway (or provider API); hol
 sidecars/langfuse-proxy/      skills: agent -> fresh, empty Langfuse project
 verifiers/                    skills: graders that run in the verifier container
 harbor_plugins/               agent_testing_langfuse: the Langfuse plugin for Harbor, set up for these datasets
-scripts/                      run_suite, build_tasks (skills), summarize, skill_sources
+scripts/                      run_suite, weekly + weekly_report, build_tasks (skills), summarize, skill_sources
 rubrics/                      harbor analyze rubrics
 build/  jobs/                 built skills tasks, job configs and Harbor output (gitignored)
 ```
