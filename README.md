@@ -79,11 +79,54 @@ cp .env.example .env    # fill in the keys, then: set -a && source .env && set +
 modal token new         # or MODAL_TOKEN_ID / MODAL_TOKEN_SECRET
 ```
 
-Usage and skills trials on Modal read the organization key (used by `langfuse-proxy` to create and delete throwaway per-trial projects) from a Modal secret (`langfuse-org` by default, configurable via `MODAL_ORG_SECRET` or `--modal-secret`):
+On Modal, every trial gets a Modal secret (`langfuse-org` by default, configurable via `MODAL_ORG_SECRET` or `--modal-secret`). It holds the organization key, which `langfuse-proxy` uses to create and delete throwaway per-trial projects in usage and skills, and the gateway key for `model-proxy` and the judge:
 
 ```bash
-modal secret create langfuse-org LANGFUSE_ORG_PUBLIC_KEY=pk-lf-... LANGFUSE_ORG_SECRET_KEY=sk-lf-...
+modal secret create langfuse-org LANGFUSE_PUBLIC_KEY=pk-lf-... LANGFUSE_SECRET_KEY=sk-lf-... \
+  LANGFUSE_BASE_URL=https://cloud.langfuse.com LANGFUSE_GATEWAY_KEY=sk-lf-...
 ```
+
+A `LANGFUSE_GATEWAY_KEY` (or `ANTHROPIC_API_KEY`) on the machine that runs `run_suite.py` still wins over the secret's, and `JUDGE_API_KEY` still wins for the judge. `--env docker` needs the keys on that machine.
+
+### Where the keys live
+
+```mermaid
+flowchart LR
+    subgraph host["Machine running run_suite.py and harbor"]
+        RS["run_suite.py"] --> HB["harbor run"]
+        HB --> PL["Langfuse plugin<br/>(results)"]
+        HOSTKEYS[/"MODAL_TOKEN_ID / MODAL_TOKEN_SECRET<br/>RESULTS_LANGFUSE_* or RESULTS_LANGFUSE_PROJECT_ID<br/>optional: LANGFUSE_GATEWAY_KEY, JUDGE_API_KEY"/]
+    end
+    subgraph modal["Modal"]
+        SECRET[/"Modal secret langfuse-org<br/>LANGFUSE_PUBLIC_KEY / SECRET_KEY / BASE_URL (org key)<br/>LANGFUSE_GATEWAY_KEY"/]
+        subgraph sandbox["Trial sandbox (Docker in Docker)"]
+            AG["Agent container<br/>placeholder keys only"]
+            MP["model-proxy"]
+            LP["langfuse sidecar<br/>(usage, skills)"]
+        end
+        subgraph vsandbox["Verifier sandbox"]
+            VF["verifier + judge"]
+        end
+    end
+    GW["Langfuse AI Gateway"]
+    LF["Langfuse Cloud"]
+    HOSTKEYS -.-> RS
+    HB -- "Modal token" --> sandbox
+    HB --> vsandbox
+    SECRET -. "env of both sandboxes" .-> sandbox
+    SECRET -.-> vsandbox
+    AG -- "model calls, placeholder key" --> MP
+    MP -- "gateway key" --> GW
+    AG -- "Langfuse calls, placeholder keys" --> LP
+    LP -- "org key: create, seed, delete trial project" --> LF
+    VF -- "gateway key" --> GW
+    PL -- "results key, or org key + langfuse-project-id" --> LF
+```
+
+- The agent container never gets a real key: its model and Langfuse calls go to the sidecars with placeholders, which swap in the real ones.
+- The Modal secret is in the environment of the sandboxes, and compose passes its keys only to `model-proxy` and the `langfuse` sidecar. The verifier's judge reads `LANGFUSE_GATEWAY_KEY` when `JUDGE_API_KEY` is empty.
+- Results go from the host. With an organization key, set `RESULTS_LANGFUSE_PROJECT_ID` to the project the results go to. If a proxy adds the key on the way out, no RESULTS keys are needed.
+- `LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY` / `_BASE_URL` on the host would override the secret's, so on Modal `run_suite.py` keeps them away from Harbor and uses them only for results.
 
 ## Run
 

@@ -129,7 +129,7 @@ def test_discovery_containers_are_vendor_neutral():
 def test_discovery_gets_the_judge_and_no_langfuse_sidecar():
     for task in tasks("discovery"):
         cfg = tomllib.loads((task / "task.toml").read_text())
-        assert cfg["verifier"]["env"]["JUDGE_API_KEY"] == "${JUDGE_API_KEY}"
+        assert cfg["verifier"]["env"]["JUDGE_API_KEY"] == "${JUDGE_API_KEY:-}"  # else LANGFUSE_GATEWAY_KEY
         assert "collect" not in cfg["verifier"]
         assert "langfuse:" not in (task / "environment/docker-compose.yaml").read_text()
         assert not (task / "environment/langfuse-proxy").exists()
@@ -161,7 +161,7 @@ def test_compose_vars_reach_modal_dind():
     for _, task in ALL:
         compose = (task / "environment/docker-compose.yaml").read_text()
         assert not re.search(r"\$\{[A-Za-z_][A-Za-z0-9_]*:?\?", compose), task
-        assert "${MODEL_PROXY_ANTHROPIC_KEY:-}" in compose
+        assert "${MODEL_PROXY_ANTHROPIC_KEY:-${LANGFUSE_GATEWAY_KEY:-}}" in compose  # or the Modal secret's
 
 
 def test_the_agent_image_copies_only_the_workspace():
