@@ -1,10 +1,12 @@
 import asyncio
+import base64
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
-from agent_testing_langfuse import AgentTestingLangfusePlugin
+from agent_testing_langfuse import (DEFAULT_RESULTS_PROJECT_ID, PLACEHOLDER_KEYS, AgentTestingLangfusePlugin,
+                                    results_project_id)
 
 TRAJECTORY = {
     "schema_version": "ATIF-v1.6",
@@ -59,8 +61,29 @@ def test_configuration_comes_from_the_job_environment(env):
     assert plugin._metadata["harbor_job"] == "skills-x"
 
 
-def test_without_keys_nothing_is_sent(env, capsys):
+def test_without_keys_results_go_to_the_default_project(env):
+    plugin = AgentTestingLangfusePlugin()  # a proxy adds the organization key
+    assert plugin._enabled
+    assert plugin._client.project_id == DEFAULT_RESULTS_PROJECT_ID == "cmq89cdm501bvad0d3ffeadia"
+    assert plugin._client._auth == "Basic " + base64.b64encode(":".join(PLACEHOLDER_KEYS).encode()).decode()
+
+
+def test_a_project_key_sends_no_project_id(env):
+    env.setenv("LANGFUSE_PUBLIC_KEY", "pk")
+    env.setenv("LANGFUSE_SECRET_KEY", "sk")
+    assert results_project_id() is None
+    env.setenv("RESULTS_LANGFUSE_PROJECT_ID", "proj-org")  # an organization key set here names its project
+    assert results_project_id() == "proj-org"
+
+
+@pytest.mark.parametrize("keys", [False, True])
+def test_project_id_none_sends_nothing(env, capsys, keys):
+    env.setenv("RESULTS_LANGFUSE_PROJECT_ID", "none")
+    if keys:  # even with keys on the host
+        env.setenv("RESULTS_LANGFUSE_PUBLIC_KEY", "pk")
+        env.setenv("RESULTS_LANGFUSE_SECRET_KEY", "sk")
     plugin = AgentTestingLangfusePlugin()
+    assert not plugin._enabled
     asyncio.run(plugin.on_job_start(object()))
     asyncio.run(plugin.on_job_end(None))
     assert "nothing is sent" in capsys.readouterr().err

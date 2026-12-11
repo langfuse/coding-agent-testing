@@ -95,7 +95,7 @@ flowchart LR
     subgraph host["Machine running run_suite.py and harbor"]
         RS["run_suite.py"] --> HB["harbor run"]
         HB --> PL["Langfuse plugin<br/>(results)"]
-        HOSTKEYS[/"MODAL_TOKEN_ID / MODAL_TOKEN_SECRET<br/>RESULTS_LANGFUSE_* or RESULTS_LANGFUSE_PROJECT_ID<br/>optional: LANGFUSE_GATEWAY_KEY, JUDGE_API_KEY"/]
+        HOSTKEYS[/"MODAL_TOKEN_ID / MODAL_TOKEN_SECRET<br/>optional: RESULTS_LANGFUSE_*, RESULTS_LANGFUSE_PROJECT_ID<br/>optional: LANGFUSE_GATEWAY_KEY, JUDGE_API_KEY"/]
     end
     subgraph modal["Modal"]
         SECRET[/"Modal secret langfuse-org<br/>LANGFUSE_PUBLIC_KEY / SECRET_KEY / BASE_URL (org key)<br/>LANGFUSE_GATEWAY_KEY"/]
@@ -125,7 +125,7 @@ flowchart LR
 
 - The agent container never gets a real key: its model and Langfuse calls go to the sidecars with placeholders, which swap in the real ones.
 - The Modal secret is in the environment of the sandboxes, and compose passes its keys only to `model-proxy` and the `langfuse` sidecar. The verifier's judge reads `LANGFUSE_GATEWAY_KEY` when `JUDGE_API_KEY` is empty.
-- Results go from the host. With an organization key, set `RESULTS_LANGFUSE_PROJECT_ID` to the project the results go to. If a proxy adds the key on the way out, no RESULTS keys are needed.
+- Results go from the host. Without keys, the plugin expects a proxy to add the organization key on the way out and sends the results to the project code-agent-testing (`cmq89cdm501bvad0d3ffeadia`). To send them elsewhere with an organization key, set `RESULTS_LANGFUSE_PROJECT_ID`. A project key needs no project ID. Set `RESULTS_LANGFUSE_PROJECT_ID=none` to send nothing.
 - `LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY` / `_BASE_URL` on the host would override the secret's, so on Modal `run_suite.py` keeps them away from Harbor and uses them only for results.
 
 ## Run
