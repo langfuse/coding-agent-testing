@@ -27,6 +27,8 @@ Host environment:
   JUDGE_API_KEY / JUDGE_BASE_URL  judge for discovery and skills; default: the Anthropic route above
   RESULTS_LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL   project the traces and scores go to
                                   (without that pair: LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL)
+  RESULTS_LANGFUSE_PROJECT_ID     results project for an organization key; without keys (a proxy adds
+                                  the organization key) it defaults to code-agent-testing; none: off
   SKILLS_LANGFUSE_* (or LANGFUSE_*)                        project holding Langfuse-managed skills
   LANGFUSE_ORG_PUBLIC_KEY / _SECRET_KEY                    usage/skills with --env docker only;
                                   on Modal the org key comes from the Modal secret
