@@ -1,0 +1,1 @@
+We want to ship the new system prompt in prompts/proposed.md. Build an evaluation from the conversations support flagged in logs/, run the current and proposed prompt on it, and show me where the proposed one is worse. We'll want to rerun this for every prompt change.

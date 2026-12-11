@@ -1,0 +1,11 @@
+{
+ "slug": "cost-top-user-production",
+ "expected_output": {
+  "contains": [
+   "u-017"
+  ],
+  "success_criteria": [
+   "Answers u-017 with about $0.78; does not answer qa-bot (staging)."
+  ]
+ }
+}

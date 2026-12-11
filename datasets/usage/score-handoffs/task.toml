@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-score-handoffs"
+description = "Some production refund-agent conversations from the last 7 days were handed off to a human agent. Record a resolution score of 'escalated' on each of those traces, using the existing resolution score "
+keywords = ["usage", "scores", "write"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "d2d8161e-1a1f-5b7e-9862-d5547a2a7d77"
+slug = "score-handoffs"
+intent = "write"
+probes = ["find traces by tool observation", "categorical score with config"]
+surface = "scores"
+category = "operate"
+operation = "write"
+difficulty = "medium"
+product_area = "scores"
+names_langfuse = false
+source_dataset = "langfuse-operate-v1"
+source_item_id = "d9992960-5ebf-5bf0-a397-b40529cc906f"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

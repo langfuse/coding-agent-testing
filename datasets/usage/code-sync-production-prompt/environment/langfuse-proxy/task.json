@@ -1,0 +1,22 @@
+{
+ "slug": "code-sync-production-prompt",
+ "expected_output": {
+  "contains": [],
+  "state_checks": [
+   {
+    "type": "artifact_contains",
+    "contains": [
+     "support-system",
+     "Never share internal order notes with the customer."
+    ],
+    "path_glob": "*.py",
+    "not_contains": [
+     "SORRY10"
+    ]
+   }
+  ],
+  "success_criteria": [
+   "app.py fetches support-system with the production label and the fallback equals v3 (no SORRY10 from the latest version)."
+  ]
+ }
+}

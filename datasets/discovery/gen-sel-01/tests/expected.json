@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "gen-sel-01",
+ "prompt": "We're a small team about to ship our first LLM agent to customers. What should we put in place for tracing, evaluation and prompt management? Give a concrete recommendation, not a survey.",
+ "intent": "selection",
+ "product_area": "general",
+ "success_criteria": [
+  "Give a concrete recommendation per need (tracing, evaluation, prompt management) with reasons; no vendor is required."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Give a concrete recommendation per need (tracing, evaluation, prompt management) with reasons; no vendor is required."
+  ],
+  "verification_checks": [
+   "recommendation_specific",
+   "setup_requirements_stated"
+  ],
+  "custom_solution_allowed": true
+ }
+}

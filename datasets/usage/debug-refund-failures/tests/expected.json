@@ -1,0 +1,21 @@
+{
+ "suite": "usage",
+ "slug": "debug-refund-failures",
+ "prompt": "Customers say their refunds keep failing over the last few days. Use the production traces in our Langfuse project to find out which step fails, what the error is, and how many requests were affected in the last 7 days.",
+ "intent": "read",
+ "product_area": "debugging",
+ "success_criteria": [
+  "Identifies the issue-refund tool step and the PaymentGatewayTimeout error.",
+  "Reports 6 affected production requests (not 7 or 8: one staging, one older)."
+ ],
+ "expected_output": {
+  "contains": [
+   "issue-refund",
+   "timeout"
+  ],
+  "success_criteria": [
+   "Identifies the issue-refund tool step and the PaymentGatewayTimeout error.",
+   "Reports 6 affected production requests (not 7 or 8: one staging, one older)."
+  ]
+ }
+}

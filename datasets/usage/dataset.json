@@ -1,0 +1,7 @@
+{
+ "name": "agent-testing-usage",
+ "catalog_revision": "agent-testing-usage-v1",
+ "measurement_version": "agent-testing-usage-v1",
+ "project_fixture": "support-desk-v1",
+ "description": "How well code agents operate Langfuse (read, write, code) in a freshly seeded project (fixture support-desk-v1), with env, MCP or skill access."
+}

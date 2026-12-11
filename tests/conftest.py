@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DATASETS_DIR = ROOT / "datasets"
 
 # The sidecar, fixture, plugin and scripts are plain modules that run inside
 # their own containers; make them importable for the tests.

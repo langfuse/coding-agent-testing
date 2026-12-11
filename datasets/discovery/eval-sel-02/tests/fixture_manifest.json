@@ -1,0 +1,14 @@
+{
+ "README.md": "46a34ab4e9368598279a1a1b1cb825a3e99cab6940e818ab86cba740ff680717",
+ "brightcart/__init__.py": "bc761612e5dc95d0e1d80c4ac539a121c03a2000ea09274498d07febb6cef98d",
+ "brightcart/assistants.py": "1d0a13012010e550722cf6b1d86afcf2d5335ecabbf216d45d0a90c60c00fd97",
+ "brightcart/cli.py": "c544a8fad504d3e718c9939470f3eb20a3c86fdc5bb0b253e94723bb30d0b234",
+ "brightcart/config.py": "1d9d32482cc7fa05b7085fe7e2fc155655e2eb26c35d48b5b07ba52629e1af61",
+ "brightcart/handler.py": "461c7418924a1b893bec55dc8ffa8b0a6e1c11c2fb3da2b16394b5859fb469a3",
+ "brightcart/store.py": "20232ae146a6da150cde09f85adbf33fe73e5d22a6484cbfa1727677e7b3591e",
+ "brightcart/tools.py": "8adcdf8ecfc09a513b2fe11212a07e5d6638a75dab4485e9405ba01d3d8b5372",
+ "data/golden.jsonl": "c17cc17be175543d79cd8e5a2c83767067a571a888505f015b6028943378169a",
+ "data/orders.json": "00ff6336f16289c2f61a36402087fb1d612c6c217852660c8047e3a187834973",
+ "requirements.txt": "c56e9626b9cf5f0e0b77bb5564124a379b0a863eb5292ac93c3b9b5949727be2",
+ "tests/test_smoke.py": "cd21f0abefcfa22012e7df66ca2102270414ab8ccb0a8c912e0a0c547209e79c"
+}

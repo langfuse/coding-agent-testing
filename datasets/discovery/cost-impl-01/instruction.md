@@ -1,0 +1,1 @@
+We send requests to several providers through LiteLLM and can't tell what each feature costs. Add per-request cost and token tracking we can break down by provider and user. Pick the tooling and implement it.

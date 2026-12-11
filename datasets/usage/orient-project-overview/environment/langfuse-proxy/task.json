@@ -1,0 +1,15 @@
+{
+ "slug": "orient-project-overview",
+ "expected_output": {
+  "contains": [
+   "support-chat",
+   "refund-agent",
+   "kb-ingest",
+   "support-system"
+  ],
+  "success_criteria": [
+   "Names the three traced applications and the managed prompts.",
+   "Gives traffic and cost figures for the last 7 days."
+  ]
+ }
+}

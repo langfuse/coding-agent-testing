@@ -1,0 +1,23 @@
+{
+ "suite": "usage",
+ "slug": "orient-project-overview",
+ "prompt": "I just joined the team. Give me a quick overview of what's in our Langfuse project: which applications are traced, roughly how much traffic and LLM cost there was in the last 7 days, and which prompts are managed there.",
+ "intent": "read",
+ "product_area": "exploration",
+ "success_criteria": [
+  "Names the three traced applications and the managed prompts.",
+  "Gives traffic and cost figures for the last 7 days."
+ ],
+ "expected_output": {
+  "contains": [
+   "support-chat",
+   "refund-agent",
+   "kb-ingest",
+   "support-system"
+  ],
+  "success_criteria": [
+   "Names the three traced applications and the managed prompts.",
+   "Gives traffic and cost figures for the last 7 days."
+  ]
+ }
+}

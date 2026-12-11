@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-code-sync-production-prompt"
+description = "Our support bot still has a hardcoded system prompt, but the prompt we actually use is managed in Langfuse as support-system. Change the app so it loads the production version from Langfuse at runtime"
+keywords = ["usage", "prompts", "code"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "e78935a5-f620-51d2-9ae6-f052bec6fd6e"
+slug = "code-sync-production-prompt"
+intent = "code"
+probes = ["read prompt content via Langfuse access", "production vs latest label trap", "SDK prompt fetching in code"]
+surface = "prompts"
+category = "operate"
+operation = "code"
+difficulty = "medium"
+product_area = "prompts"
+names_langfuse = true
+source_dataset = "langfuse-operate-v1"
+source_item_id = "02583355-b2f8-53e8-ba3a-38ebcbcbddcf"
+project_fixture = "support-desk-v1"
+fixture = "support-desk-app-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

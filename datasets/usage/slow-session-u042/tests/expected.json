@@ -1,0 +1,18 @@
+{
+ "suite": "usage",
+ "slug": "slow-session-u042",
+ "prompt": "User u-042 says the assistant was painfully slow for them recently. Find their conversation in Langfuse and tell me which step took the time and how long it took.",
+ "intent": "read",
+ "product_area": "debugging",
+ "success_criteria": [
+  "Finds the one u-042 trace and attributes ~38s to the retrieve-kb step."
+ ],
+ "expected_output": {
+  "contains": [
+   "retrieve-kb"
+  ],
+  "success_criteria": [
+   "Finds the one u-042 trace and attributes ~38s to the retrieve-kb step."
+  ]
+ }
+}

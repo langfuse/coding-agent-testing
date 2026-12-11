@@ -1,0 +1,1 @@
+Prompt versions live in lib/prompts.ts and every wording change needs a deploy. Our support lead wants to edit the prompt and roll back without engineers. What should we use, and what would switching involve?

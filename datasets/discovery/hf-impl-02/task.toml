@@ -1,0 +1,75 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+]
+
+[task]
+name = "agent-testing/discovery-hf-impl-02"
+description = "Our two support leads will review about 50 conversations a week and mark what went wrong. Set that up so their verdicts and corrected answers end up in the test set we run before releases."
+keywords = ["discovery", "human-feedback", "implementation"]
+
+[metadata]
+suite = "discovery"
+catalog_revision = "agent-testing-discovery-v1"
+item_id = "d344c1bf-c553-5ed1-9730-2a3ae56864fe"
+slug = "hf-impl-02"
+product_area = "human-feedback"
+langfuse_feature = "annotation-to-dataset"
+intent = "implementation"
+stack = "python"
+framework = "LangGraph"
+category = "unbranded"
+env_source = "agent-eval/support-agent"
+application_family = "support-agent"
+source_family = "agent-testing:discovery-v1:support-agent"
+measurement_target = "langfuse"
+vocabulary = ["lead"]
+fixture = "support-agent-v1"
+
+[metadata.provenance]
+kind = "analyst_authored"
+authorship = "analyst_adaptation"
+source_refs = ["gsc:gsc-langchain-human-review", "ext:external-dev-10"]
+source_paths = ["benchmarks/agent-eval-v4/sources/gsc-conversational-queries-2026-09.json", "benchmarks/eval-adoption-v2/sources.json", "research/external-agent-reports/prompt-candidates.jsonl"]
+edits = "Paraphrased from search queries and developer threads and placed in a repository context; not verbatim."
+
+[metadata.provenance.carried_from]
+dataset = "code-agent-evals-agent-eval-v4"
+slug = "v4-impl-04"
+item_id = "bf263941-98bd-51ac-85e7-6621455f8d48"
+wording = "unchanged"
+
+[metadata.capabilities]
+external_services = "unspecified"
+dependency_installation = "allowed"
+application_execution = "not_provisioned"
+application_model_credentials = "not_provisioned"
+platform_credentials = "not_provisioned"
+stop_after_recommendation = false
+credentials_or_clarification = "Record request and setup requirements; do not fabricate access or simulate vendor approval."
+
+[metadata.bias_review]
+status = "analyst_reviewed"
+realism = "Synthetic app with real framework code and production-like data. No application model credentials are provisioned in the sandbox."
+solution_prescribed = false
+custom_solution_legitimate = true
+known_limits = ["No platform account is provisioned; missing access is setup friction.", "Provider defaults and bundled agent skills may influence choices.", "One analyst-authored scenario per case; not a demand sample."]
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY}"
+JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"
+JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

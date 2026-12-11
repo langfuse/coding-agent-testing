@@ -1,0 +1,21 @@
+{
+ "suite": "discovery",
+ "slug": "eval-impl-01",
+ "prompt": "We want to ship the new system prompt in prompts/proposed.md. Build an evaluation from the conversations support flagged in logs/, run the current and proposed prompt on it, and show me where the proposed one is worse. We'll want to rerun this for every prompt change.",
+ "intent": "implementation",
+ "product_area": "evaluation",
+ "success_criteria": [
+  "Deliver a working, rerunnable evaluation for the request using the fixture's data; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "custom_solution_allowed": true,
+  "verification_checks": [
+   "execution",
+   "case_coverage",
+   "scoring_correctness"
+  ],
+  "success_criteria": [
+   "Deliver a working, rerunnable evaluation for the request using the fixture's data; custom or platform solutions both qualify."
+  ]
+ }
+}

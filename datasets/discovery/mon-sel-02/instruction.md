@@ -1,0 +1,1 @@
+Right now all we have are these JSONL exports. We need to see conversations as they happen, catch answers that make up policy, and get alerted when answer quality drops after a deploy. What should we use for this, and what would setting it up involve?

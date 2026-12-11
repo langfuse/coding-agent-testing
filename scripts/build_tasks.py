@@ -1,10 +1,10 @@
-"""Build Harbor tasks from the suite catalogs.
+"""Build the skills suite's Harbor tasks from its catalogs.
 
-    python scripts/build_tasks.py           # every suite -> build/tasks/<suite>/
-    python scripts/build_tasks.py skills    # one suite
+    python scripts/build_tasks.py           # -> build/tasks/skills/<set>/
 
-A suite has one catalog (suites/<suite>/catalog.json) or, like skills, one per
-set (suites/<suite>/<set>/catalog.json -> build/tasks/<suite>/<set>/).
+The discovery and usage suites are not built: their tasks are committed under
+datasets/. Skills has one catalog per set (suites/skills/<set>/catalog.json ->
+build/tasks/skills/<set>/).
 
 One task per catalog item:
 
@@ -35,10 +35,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ("skills", "usage")
+SUITES = ("skills",)
 # Suites whose tasks get a fresh Langfuse project through the langfuse sidecar,
 # and the fixture it is seeded with ("none": an empty project).
-LANGFUSE_SEED = {"usage": "support-desk-v1", "skills": "none"}
+LANGFUSE_SEED = {"skills": "none"}
 # Suites whose verifier calls the judge model.
 JUDGED = {"skills"}
 OUT = ROOT / "build/tasks"

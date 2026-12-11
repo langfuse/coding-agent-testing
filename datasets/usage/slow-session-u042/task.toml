@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-slow-session-u042"
+description = "User u-042 says the assistant was painfully slow for them recently. Find their conversation in Langfuse and tell me which step took the time and how long it took."
+keywords = ["usage", "debugging", "read"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "48fb11e4-3d77-5ffe-8c7e-e969eb301e81"
+slug = "slow-session-u042"
+intent = "read"
+probes = ["lookup by user id", "single-trace drill-down and latency breakdown"]
+surface = "debugging"
+category = "operate"
+operation = "read"
+difficulty = "easy"
+product_area = "debugging"
+names_langfuse = true
+source_dataset = "langfuse-operate-v1"
+source_item_id = "f6fbd989-2915-5932-806e-13b57bb506a7"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

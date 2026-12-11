@@ -1,0 +1,1 @@
+Finance wants us to move this agent to a cheaper model. Before we switch, run both models on the reviewed requests and give me quality, cost and latency side by side, with examples where the cheaper model gets it wrong.

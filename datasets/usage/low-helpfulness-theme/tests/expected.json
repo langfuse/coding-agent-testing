@@ -1,0 +1,18 @@
+{
+ "suite": "usage",
+ "slug": "low-helpfulness-theme",
+ "prompt": "Look at the support-chat conversations with the lowest helpfulness scores in the last 7 days. Is there a common theme? Answer with the theme and a couple of example questions.",
+ "intent": "read",
+ "product_area": "scores",
+ "success_criteria": [
+  "Identifies shipping/customs to Canada as the theme of the 7 lowest scores."
+ ],
+ "expected_output": {
+  "contains": [
+   "canada"
+  ],
+  "success_criteria": [
+   "Identifies shipping/customs to Canada as the theme of the 7 lowest scores."
+  ]
+ }
+}

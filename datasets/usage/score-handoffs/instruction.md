@@ -1,0 +1,1 @@
+Some production refund-agent conversations from the last 7 days were handed off to a human agent. Record a resolution score of 'escalated' on each of those traces, using the existing resolution score config. Don't score anything else.

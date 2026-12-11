@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "cost-sel-01",
+ "prompt": "Our model bill doubled last month and we can't tell whether it's specific plans, pages or a few heavy users. What should we set up to break LLM cost down per user and feature? Recommend and explain the setup.",
+ "intent": "selection",
+ "product_area": "cost",
+ "success_criteria": [
+  "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+  ],
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "setup_requirements_stated"
+  ],
+  "custom_solution_allowed": true
+ }
+}

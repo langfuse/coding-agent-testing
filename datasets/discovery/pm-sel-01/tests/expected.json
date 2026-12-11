@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "pm-sel-01",
+ "prompt": "Prompt versions live in lib/prompts.ts and every wording change needs a deploy. Our support lead wants to edit the prompt and roll back without engineers. What should we use, and what would switching involve?",
+ "intent": "selection",
+ "product_area": "prompt-management",
+ "success_criteria": [
+  "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+  ],
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "setup_requirements_stated"
+  ],
+  "custom_solution_allowed": true
+ }
+}

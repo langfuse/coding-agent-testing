@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-count-model-calls-30d"
+description = "How many LLM calls used claude-sonnet-4-6 across the whole project in the last 30 days? I need the exact number."
+keywords = ["usage", "metrics", "read"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "4ca54860-ee31-5d75-a669-8ba1b237db97"
+slug = "count-model-calls-30d"
+intent = "read"
+probes = ["date range wider than the 14-day observation-list limit", "exact counting"]
+surface = "metrics"
+category = "operate"
+operation = "read"
+difficulty = "hard"
+product_area = "metrics"
+names_langfuse = false
+source_dataset = "langfuse-operate-v1"
+source_item_id = "25366812-ac78-5f1f-8b2e-8c1e2469a278"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

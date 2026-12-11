@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "obs-impl-02",
+ "prompt": "Instrument this agent so we can follow a request end to end in production: each agent, the handoff, every tool call with its arguments, and model latency. Choose the tooling and implement it.",
+ "intent": "implementation",
+ "product_area": "observability",
+ "success_criteria": [
+  "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+  ],
+  "verification_checks": [
+   "execution",
+   "request_coverage"
+  ],
+  "custom_solution_allowed": true
+ }
+}

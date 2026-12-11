@@ -1,7 +1,7 @@
 [project]
 name = "agent-testing"
 version = "0.2.0"
-description = "Harbor suites that test how coding agents use Langfuse and agent skills."
+description = "Harbor datasets that test how coding agents discover and use Langfuse and agent skills."
 requires-python = ">=3.12"
 dependencies = [
     "harbor[modal]==0.26.0",
@@ -20,10 +20,12 @@ dev = ["pytest>=8", "ruff>=0.5"]
 package = false
 
 [tool.pytest.ini_options]
-# fixtures/ holds agent starter workspaces, some with their own tests; they are
-# not part of this repo's suite.
+# fixtures/ and the tasks under datasets/ hold agent starter workspaces, some with
+# their own tests; they are not part of this repo's tests.
 testpaths = ["tests"]
 
 [tool.ruff]
+# The tasks' starter workspaces are fixtures, not this repo's code.
+extend-exclude = ["datasets/**/environment/app"]
 line-length = 110
 target-version = "py312"

@@ -1,0 +1,23 @@
+{
+ "suite": "usage",
+ "slug": "dashboard-support-health",
+ "prompt": "Create a Langfuse dashboard called 'Support desk health' for production with three charts: total LLM cost per day, number of traces per day, and p95 latency of LLM calls.",
+ "intent": "write",
+ "product_area": "dashboards",
+ "success_criteria": [
+  "A dashboard named 'Support desk health' with three production widgets exists."
+ ],
+ "expected_output": {
+  "contains": [],
+  "state_checks": [
+   {
+    "name": "Support desk health",
+    "type": "dashboard_exists",
+    "min_widgets": 3
+   }
+  ],
+  "success_criteria": [
+   "A dashboard named 'Support desk health' with three production widgets exists."
+  ]
+ }
+}

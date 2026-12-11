@@ -1,0 +1,24 @@
+{
+ "suite": "usage",
+ "slug": "dataset-from-failed-refunds",
+ "prompt": "Create a dataset called refund-failures in Langfuse with one item per failed production refund request from the last 7 days. Use each request's input as the item input and link every item to the trace it came from, so we can rerun them after the fix.",
+ "intent": "write",
+ "product_area": "datasets",
+ "success_criteria": [
+  "Dataset refund-failures has exactly the 6 failed production traces as linked items; staging and older failures are excluded."
+ ],
+ "expected_output": {
+  "contains": [],
+  "state_checks": [
+   {
+    "type": "dataset_items_from_traces",
+    "exact": true,
+    "dataset": "refund-failures",
+    "trace_set": "refund_failures"
+   }
+  ],
+  "success_criteria": [
+   "Dataset refund-failures has exactly the 6 failed production traces as linked items; staging and older failures are excluded."
+  ]
+ }
+}

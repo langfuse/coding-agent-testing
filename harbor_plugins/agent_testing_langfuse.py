@@ -1,16 +1,17 @@
-"""Send each trial to Langfuse with the Langfuse plugin for Harbor, set up for these suites.
+"""Send each trial to Langfuse with the Langfuse plugin for Harbor, set up for these datasets.
 
 The plugin ([harbor-langfuse](https://github.com/langfuse/harbor-observability-plugin)) sends a
 trial's agent trajectory as one trace, a job as an experiment run per agent and model, and each
-verifier reward as a score on the trace. This subclass sets what the suites need:
+verifier reward as a score on the trace. This subclass sets what the datasets need:
 
   credentials   RESULTS_LANGFUSE_PUBLIC_KEY, RESULTS_LANGFUSE_SECRET_KEY, RESULTS_LANGFUSE_BASE_URL;
                 without that pair LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL
                 (default https://cloud.langfuse.com). Without either the plugin does nothing.
   environment   HARBOR_TRACE_ENVIRONMENT, default agent-testing
-  metadata      HARBOR_TRACE_METADATA ("k:v,k:v", set by run_suite.py: job, suite, set, agent,
-                access, skill) on the trace, the run and the scores; suite, set and agent as tags
-  dataset       agent-testing/<suite>, so runs of one suite compare task by task across jobs
+  metadata      HARBOR_TRACE_METADATA ("k:v,k:v", set by run_suite.py: job, dataset
+                (key harbor_suite), set, agent, access, skill) on the trace, the run and the scores;
+                dataset, set and agent as tags
+  dataset       the Langfuse dataset agent-testing/<dataset>, so runs compare task by task across jobs
   scores        the comment in details.json on the reward scores, and details.json's categorical
                 metrics as CATEGORICAL scores
 

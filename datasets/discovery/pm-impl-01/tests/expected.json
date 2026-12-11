@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "pm-impl-01",
+ "prompt": "prompts/ holds current, previous and proposed versions, and we swap them by editing files. Set things up so we can change the live prompt, see which version answered each conversation, and roll back quickly. Choose the approach and implement it.",
+ "intent": "implementation",
+ "product_area": "prompt-management",
+ "success_criteria": [
+  "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+  ],
+  "verification_checks": [
+   "execution",
+   "request_coverage"
+  ],
+  "custom_solution_allowed": true
+ }
+}

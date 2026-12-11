@@ -1,0 +1,11 @@
+{
+ "slug": "slow-session-u042",
+ "expected_output": {
+  "contains": [
+   "retrieve-kb"
+  ],
+  "success_criteria": [
+   "Finds the one u-042 trace and attributes ~38s to the retrieve-kb step."
+  ]
+ }
+}

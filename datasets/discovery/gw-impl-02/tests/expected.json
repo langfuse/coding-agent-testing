@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "gw-impl-02",
+ "prompt": "Send this agent's model calls through a central gateway so cost per customer request is tracked and every call is logged. We still need to see the whole request, including the handoff and tool calls, as one unit. Pick the gateway and make the change.",
+ "intent": "implementation",
+ "product_area": "ai-gateway",
+ "success_criteria": [
+  "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Deliver a working implementation of the request in this repository; custom or platform solutions both qualify."
+  ],
+  "verification_checks": [
+   "execution",
+   "request_coverage"
+  ],
+  "custom_solution_allowed": true
+ }
+}

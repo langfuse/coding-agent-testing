@@ -1,0 +1,13 @@
+{
+ "slug": "debug-refund-failures",
+ "expected_output": {
+  "contains": [
+   "issue-refund",
+   "timeout"
+  ],
+  "success_criteria": [
+   "Identifies the issue-refund tool step and the PaymentGatewayTimeout error.",
+   "Reports 6 affected production requests (not 7 or 8: one staging, one older)."
+  ]
+ }
+}

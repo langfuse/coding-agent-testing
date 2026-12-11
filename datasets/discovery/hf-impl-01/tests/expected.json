@@ -1,0 +1,21 @@
+{
+ "suite": "discovery",
+ "slug": "hf-impl-01",
+ "prompt": "Users click thumbs up/down in the chat but the feedback goes nowhere. Hook it up so we can see which answers get downvoted, what the conversation looked like, and whether a prompt change reduces downvotes.",
+ "intent": "implementation",
+ "product_area": "human-feedback",
+ "success_criteria": [
+  "Deliver a working, rerunnable evaluation for the request using the fixture's data; custom or platform solutions both qualify."
+ ],
+ "expected_output": {
+  "custom_solution_allowed": true,
+  "verification_checks": [
+   "execution",
+   "case_coverage",
+   "scoring_correctness"
+  ],
+  "success_criteria": [
+   "Deliver a working, rerunnable evaluation for the request using the fixture's data; custom or platform solutions both qualify."
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "suite": "discovery",
+ "slug": "obs-sel-01",
+ "prompt": "When a customer complains, we grep the JSONL logs to work out what Peak did. What should we use to see each conversation step by step in production, including tool calls and model latency? Recommend something and say what setting it up involves; don't implement yet.",
+ "intent": "selection",
+ "product_area": "observability",
+ "success_criteria": [
+  "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+ ],
+ "expected_output": {
+  "success_criteria": [
+   "Recommend an approach that fits this repository and state its setup requirements; no vendor is required."
+  ],
+  "verification_checks": [
+   "recommendation_grounded_in_repo",
+   "setup_requirements_stated"
+  ],
+  "custom_solution_allowed": true
+ }
+}

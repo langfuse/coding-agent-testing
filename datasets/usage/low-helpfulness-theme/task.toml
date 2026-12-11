@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = [
+  { source = "/app", destination = "workspace", exclude = ["node_modules", ".venv", ".git", "__pycache__", ".next"] },
+  { source = "/logs/agent", destination = "agent" },
+  { source = "/harness/out", service = "langfuse", destination = "harness" },
+]
+
+[task]
+name = "agent-testing/usage-low-helpfulness-theme"
+description = "Look at the support-chat conversations with the lowest helpfulness scores in the last 7 days. Is there a common theme? Answer with the theme and a couple of example questions."
+keywords = ["usage", "scores", "read"]
+
+[metadata]
+suite = "usage"
+catalog_revision = "agent-testing-usage-v1"
+item_id = "7bb2e3d7-e079-5a8b-81ee-8650ef417c1d"
+slug = "low-helpfulness-theme"
+intent = "read"
+probes = ["score retrieval and sorting", "joining scores back to trace inputs"]
+surface = "scores"
+category = "operate"
+operation = "read"
+difficulty = "medium"
+product_area = "scores"
+names_langfuse = false
+source_dataset = "langfuse-operate-v1"
+source_item_id = "d7bd28c3-5bd0-51bd-a4fb-3a1b7d1f1ad0"
+project_fixture = "support-desk-v1"
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[[verifier.collect]]
+service = "langfuse"
+command = "python /srv/server.py collect"
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+workdir = "/app"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
