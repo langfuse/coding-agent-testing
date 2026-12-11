@@ -4,9 +4,9 @@ The plugin ([harbor-langfuse](https://github.com/langfuse/harbor-observability-p
 trial's agent trajectory as one trace, a job as an experiment run per agent and model, and each
 verifier reward as a score on the trace. This subclass sets what the datasets need:
 
-  credentials   RESULTS_LANGFUSE_PUBLIC_KEY, RESULTS_LANGFUSE_SECRET_KEY, RESULTS_LANGFUSE_BASE_URL;
-                without that pair LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL
-                (default https://cloud.langfuse.com).
+  credentials   LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_BASE_URL (default
+                https://cloud.langfuse.com); run_suite.py passes them as RESULTS_LANGFUSE_* on Modal,
+                where the LANGFUSE_* names are kept for the Modal secret.
   project       RESULTS_LANGFUSE_PROJECT_ID (or LANGFUSE_PROJECT_ID): for an organization key, the
                 project the results go to, sent as the langfuse-project-id header on every request.
                 Without keys, placeholder keys are sent, for a proxy that adds the real organization

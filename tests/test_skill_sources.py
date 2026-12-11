@@ -30,8 +30,8 @@ def test_fetch_writes_the_version_and_checks_hashes(tmp_path, monkeypatch):
         return body
 
     monkeypatch.setattr(skill_sources, "_get", fake_get)
-    monkeypatch.setenv("SKILLS_LANGFUSE_PUBLIC_KEY", "pk")
-    monkeypatch.setenv("SKILLS_LANGFUSE_SECRET_KEY", "sk")
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "pk")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk")
     skill = skill_sources.fetch_langfuse("langfuse:langfuse@latest", tmp_path)
     assert skill.tag == "managed/langfuse@v3" and skill.source == str(tmp_path / "langfuse-v3/langfuse")
     assert (tmp_path / "langfuse-v3/langfuse/references/cli.md").read_text() == "cli"
@@ -53,3 +53,14 @@ def test_git_and_local_sources_pass_through(tmp_path):
     local = skill_sources.resolve(str(tmp_path / "my-skill"))
     assert local.tag == "local/my-skill"
     assert skill_sources.tag_slug("managed/langfuse@v3") == "managed-langfuse-v3"
+
+
+def test_an_organization_key_names_the_skills_project(monkeypatch):
+    for var in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "SKILLS_LANGFUSE_PROJECT_ID",
+                "RESULTS_LANGFUSE_PROJECT_ID", "LANGFUSE_PROJECT_ID", "RESULTS_LANGFUSE_PUBLIC_KEY",
+                "RESULTS_LANGFUSE_SECRET_KEY"):
+        monkeypatch.delenv(var, raising=False)
+    assert skill_sources.project_id() == "cmq89cdm501bvad0d3ffeadia"  # no key: the proxy's org key, results project
+    monkeypatch.setenv("SKILLS_LANGFUSE_PROJECT_ID", "proj-skills")
+    assert skill_sources.project_id() == "proj-skills"
+    assert skill_sources._credentials()[1].startswith("Basic ")  # placeholder keys for the proxy

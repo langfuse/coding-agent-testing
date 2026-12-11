@@ -162,6 +162,7 @@ def test_compose_vars_reach_modal_dind():
         compose = (task / "environment/docker-compose.yaml").read_text()
         assert not re.search(r"\$\{[A-Za-z_][A-Za-z0-9_]*:?\?", compose), task
         assert "${MODEL_PROXY_ANTHROPIC_KEY:-${LANGFUSE_GATEWAY_KEY:-}}" in compose  # or the Modal secret's
+        assert "${MODEL_PROXY_OPENAI_KEY:-${LANGFUSE_GATEWAY_KEY:-}}" in compose
 
 
 def test_the_agent_image_copies_only_the_workspace():

@@ -55,7 +55,7 @@ async def handle(req: web.Request) -> web.StreamResponse:
         return web.Response(text="ok")
     target = route(req.path)
     if target is None:
-        # No key for this provider (e.g. an oracle run): set ANTHROPIC_API_KEY / OPENAI_API_KEY on the host.
+        # No key for this provider (e.g. an oracle run): set LANGFUSE_GATEWAY_KEY on the host or in the Modal secret.
         return web.json_response({"error": f"model-proxy has no provider key for {req.path}"}, status=503)
     url, auth = target
     if req.query_string:
