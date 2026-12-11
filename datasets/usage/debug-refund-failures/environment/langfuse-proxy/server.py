@@ -214,6 +214,9 @@ def make_app():
             except Exception as exc:  # noqa: BLE001 - reported through /healthz
                 app_state["error"] = f"setup failed: {type(exc).__name__}: {exc}"
                 print(app_state["error"], traceback.format_exc(), sep="\n", flush=True)
+                # The collect hook runs in another process: leave the reason where it can report it.
+                OUT.mkdir(parents=True, exist_ok=True)
+                (OUT / "setup_error.txt").write_text(app_state["error"])
                 await asyncio.to_thread(delete_project)
 
         app["prepare"] = asyncio.create_task(prepare())
@@ -288,6 +291,8 @@ def collect() -> int:
         result = {"ok": True, **verdict, "calls": summarize_calls(entries), "project": state["project"]["name"]}
     except Exception as exc:  # noqa: BLE001 - the verifier reports it
         result["error"] = f"{type(exc).__name__}: {exc}"
+        if (OUT / "setup_error.txt").exists():
+            result["setup_error"] = (OUT / "setup_error.txt").read_text()
         print(traceback.format_exc(), flush=True)
     finally:
         try:
