@@ -79,10 +79,10 @@ cp .env.example .env    # optional on Modal; then: set -a && source .env && set 
 modal token new         # or MODAL_TOKEN_ID / MODAL_TOKEN_SECRET
 ```
 
-On Modal, every trial gets a Modal secret (`internal-ax-org` by default, configurable via `MODAL_ORG_SECRET` or `--modal-secret`). It holds the organization key, which `langfuse-proxy` uses to create and delete throwaway per-trial projects in usage and skills, and the gateway key for `model-proxy` and the judge:
+On Modal, every trial gets a Modal secret (`agent-testing` by default, configurable via `MODAL_ORG_SECRET` or `--modal-secret`). It holds the organization key, which `langfuse-proxy` uses to create and delete throwaway per-trial projects in usage and skills, and the gateway key for `model-proxy` and the judge:
 
 ```bash
-modal secret create internal-ax-org LANGFUSE_PUBLIC_KEY=pk-lf-... LANGFUSE_SECRET_KEY=sk-lf-... \
+modal secret create agent-testing LANGFUSE_PUBLIC_KEY=pk-lf-... LANGFUSE_SECRET_KEY=sk-lf-... \
   LANGFUSE_BASE_URL=https://cloud.langfuse.com LANGFUSE_GATEWAY_KEY=sk-lf-...
 ```
 
@@ -98,7 +98,7 @@ flowchart LR
         HOSTKEYS[/"MODAL_TOKEN_ID / MODAL_TOKEN_SECRET<br/>optional: LANGFUSE_* org key, RESULTS_ / SKILLS_LANGFUSE_PROJECT_ID<br/>optional: LANGFUSE_GATEWAY_KEY"/]
     end
     subgraph modal["Modal"]
-        SECRET[/"Modal secret internal-ax-org<br/>LANGFUSE_PUBLIC_KEY / SECRET_KEY / BASE_URL (org key)<br/>LANGFUSE_GATEWAY_KEY"/]
+        SECRET[/"Modal secret agent-testing<br/>LANGFUSE_PUBLIC_KEY / SECRET_KEY / BASE_URL (org key)<br/>LANGFUSE_GATEWAY_KEY"/]
         subgraph sandbox["Trial sandbox (Docker in Docker)"]
             AG["Agent container<br/>placeholder keys only"]
             MP["model-proxy"]
@@ -151,9 +151,8 @@ One job runs one agent (and one access mode or skill), so jobs stay comparable b
 
 | Agent | Model calls | Status |
 |---|---|---|
-| `claude-code` | through model-proxy and the Langfuse AI Gateway (or the Anthropic API) | validated |
-| `codex` | through model-proxy to OpenAI at `/openai/v1` | not yet validated |
-| `cursor` | Cursor's own endpoint (`CURSOR_API_KEY`) | not yet validated |
+| `claude-code` | through model-proxy and the Langfuse AI Gateway | validated |
+| `codex` | through model-proxy and the Langfuse AI Gateway (`/openai`) | discovery smoke run passes |
 
 ## Results
 
@@ -231,7 +230,7 @@ tests/                  verifier image: never enters the agent's container
   verify.py, common/, judge_prompt.md, expected.json, fixture_manifest.json, Dockerfile, test.sh
 ```
 
-`datasets/<dataset>/dataset.json` holds the dataset's name, description and revision, used when publishing.
+`datasets/<dataset>/dataset.json` holds the dataset's name, description and revision.
 
 These tasks deliberately repeat what they share: the model-proxy and `tests/common/` are the same in every task, `tests/verify.py` and the langfuse sidecar are the same within a dataset, and tasks with the same `metadata.fixture` start from the same `environment/app/`. So a change to shared code is a bulk edit across the task folders. `pytest` ([`tests/test_datasets.py`](tests/test_datasets.py)) fails when the copies drift apart.
 
@@ -253,28 +252,6 @@ Skills tasks are built for each job by [`scripts/build_tasks.py`](scripts/build_
 2. A new fixture goes in `fixtures/workspaces/skills/<name>`. Never edit an existing `-vN` folder: copy it to the next version and point the items at it.
 3. Run `python scripts/build_tasks.py` and `pytest`, then run the task with `--tasks <slug>`.
 
-## Testing a change with your own job config
-
-Teams testing a new MCP feature or skill write one Harbor job config and run it with the wrapper:
-
-```bash
-python scripts/run_suite.py usage --config configs/examples/mcp-preview.yaml
-```
-
-The example runs three usage tasks with Claude Code and Codex over MCP, three attempts each. Change the agents, models, `mcp_servers`, `skills` or task list; the wrapper adds the Modal environment, the org-key secret and the scores plugin. Harbor requires credentials in MCP headers as `${VAR}`; the wrapper sets `LANGFUSE_MCP_TOKEN` to the placeholder keys.
-
-## Publish to Harbor Hub
-
-The datasets can be published to [Harbor Hub](https://hub.harborframework.com), private and versioned: `<org>/agent-testing-discovery`, `<org>/agent-testing-usage` and one `<org>/agent-testing-skills-<set>` per skills set.
-
-```bash
-harbor auth login                                    # GitHub sign-in, once per machine (or set HARBOR_API_KEY)
-python scripts/publish_datasets.py --org <harbor-org> --dry-run
-python scripts/publish_datasets.py --org <harbor-org> --share <other-org>
-```
-
-The script stages each dataset in `build/hub/` with your organization in the task names. Each dataset's `dataset.toml` pins every task by content hash and is tagged with the dataset's revision; unchanged tasks are not uploaded again. Publishing uploads the task folders themselves (prompt, fixture, sidecars, verifier with expected answers), never keys. Datasets stay private unless you change them with `harbor datasets visibility`.
-
 ## Layout
 
 ```
@@ -287,8 +264,7 @@ sidecars/model-proxy/         skills: agent -> AI Gateway (or provider API); hol
 sidecars/langfuse-proxy/      skills: agent -> fresh, empty Langfuse project
 verifiers/                    skills: graders that run in the verifier container
 harbor_plugins/               agent_testing_langfuse: the Langfuse plugin for Harbor, set up for these datasets
-scripts/                      run_suite, build_tasks (skills), summarize, skill_sources, publish_datasets
-configs/examples/             job configs to copy
+scripts/                      run_suite, build_tasks (skills), summarize, skill_sources
 rubrics/                      harbor analyze rubrics
 build/  jobs/                 built skills tasks, job configs and Harbor output (gitignored)
 ```

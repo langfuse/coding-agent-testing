@@ -43,7 +43,7 @@ def dry_run(*args: str) -> dict:
 def test_every_dataset_gets_the_modal_secret(env):
     for args in (["discovery"], ["usage", "--access", "env"]):
         cfg = dry_run(*args)
-        assert cfg["environment"]["kwargs"]["secrets"] == ["internal-ax-org"], args
+        assert cfg["environment"]["kwargs"]["secrets"] == ["agent-testing"], args
     env.setenv("MODAL_ORG_SECRET", "my-secret")
     assert dry_run("discovery")["environment"]["kwargs"]["secrets"] == ["my-secret"]
     assert "kwargs" not in dry_run("discovery", "--env", "docker")["environment"]
