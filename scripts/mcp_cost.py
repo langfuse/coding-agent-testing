@@ -156,11 +156,12 @@ PREVIEW_LOGIN = ("demo@langfuse.com", "password")
 PREVIEW_PROJECT = "mcp-cost-bench"
 
 
-def preview(pr: int, create: bool = False) -> dict[str, str]:
+def preview(pr: int, create: bool = False, new_project: bool = False) -> dict[str, str]:
     """URL and key of the benchmark's project in a Langfuse pull request's preview deployment.
 
     The key is kept in build/mcp-cost/previews/, because a secret key is shown only once. With
-    create, a missing project and key are made through the demo account.
+    create, a missing project and key are made through the demo account; with new_project, a
+    further project replaces one whose import failed part of the way.
     """
     import http.cookiejar
     import urllib.error
@@ -183,7 +184,7 @@ def preview(pr: int, create: bool = False) -> dict[str, str]:
             f"the preview of Langfuse PR {pr} does not answer at {base} ({error}). It needs the `preview` label "
             "and a finished build, and previews are stopped at night and on weekends.") from error
     state = WORK / "previews" / f"pr-{pr}.json"
-    if state.exists():
+    if state.exists() and not new_project:
         return json.loads(state.read_text())
     if not create:
         raise SystemExit(f"no project key for the preview of PR {pr}: run `python scripts/mcp_cost.py seed --langfuse-pr {pr}`")
@@ -191,8 +192,9 @@ def preview(pr: int, create: bool = False) -> dict[str, str]:
         "csrfToken": call("/api/auth/csrf")["csrfToken"], "email": PREVIEW_LOGIN[0], "password": PREVIEW_LOGIN[1],
         "json": "true"})
     org = call("/api/auth/session")["user"]["organizations"][0]
-    project = next((p for p in org["projects"] if p["name"] == PREVIEW_PROJECT), None) or call(
-        "/api/trpc/projects.create", {"json": {"name": PREVIEW_PROJECT, "orgId": org["id"]}})["result"]["data"]["json"]
+    name = f"{PREVIEW_PROJECT}-{dt.datetime.now(dt.UTC):%m%d-%H%M}" if new_project else PREVIEW_PROJECT
+    project = next((p for p in org["projects"] if p["name"] == name), None) or call(
+        "/api/trpc/projects.create", {"json": {"name": name, "orgId": org["id"]}})["result"]["data"]["json"]
     key = call("/api/trpc/projectApiKeys.create",
                {"json": {"projectId": project["id"], "name": "mcp-cost"}})["result"]["data"]["json"]
     target = {"base_url": base, "project_id": project["id"], "public_key": key["publicKey"], "secret_key": key["secretKey"]}
@@ -512,6 +514,8 @@ def main() -> int:
     p = sub.add_parser("seed", help="import the fixture into an empty Langfuse project")
     p.add_argument("--project-id", help="target project, for an organization key")
     p.add_argument("--langfuse-pr", type=int, help="seed a project in the preview deployment of this Langfuse pull request")
+    p.add_argument("--new-project", action="store_true",
+                   help="with --langfuse-pr: start over in a further project, after an import that failed part of the way")
     p.add_argument("--wait-minutes", type=int, default=45, help="how long to wait for the data to become queryable")
     sub.add_parser("catalog", help="rewrite suites/mcp-cost/ from the prepared fixture")
     p = sub.add_parser("compare", help="compare jobs: tokens, cost, accuracy and MCP traffic")
@@ -523,7 +527,7 @@ def main() -> int:
         prepare(args.anchor)
     elif args.command == "seed":
         if args.langfuse_pr:
-            target = preview(args.langfuse_pr, create=True)
+            target = preview(args.langfuse_pr, create=True, new_project=args.new_project)
             os.environ.update(LANGFUSE_BASE_URL=target["base_url"], LANGFUSE_PUBLIC_KEY=target["public_key"],
                               LANGFUSE_SECRET_KEY=target["secret_key"])
         seed(args.project_id, args.wait_minutes)

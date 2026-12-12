@@ -24,8 +24,9 @@ globalThis.fetch = async (input, init = {}) => {
   }
   for (let attempt = 0; ; attempt += 1) {
     const response = await original(input, init);
-    if ((response.status !== 429 && response.status < 500) || attempt >= 8) return response;
-    const wait = Number(response.headers.get("retry-after") ?? 5);
+    // A preview deployment can be unavailable for a few minutes while it rolls out.
+    if ((response.status !== 429 && response.status < 500) || attempt >= 60) return response;
+    const wait = Number(response.headers.get("retry-after") ?? 10);
     await new Promise((resolve) => setTimeout(resolve, (wait + 1) * 1000));
   }
 };
