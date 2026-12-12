@@ -146,6 +146,8 @@ One job runs one agent (and one access mode or skill), so jobs stay comparable b
 
 `mcp-cost` needs a key of its seeded project (`MCP_COST_LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY`) and takes `--ttl-ms`, `--mcp-tools` and `--langfuse-pr <number>` (run against the preview deployment of a Langfuse pull request); compare two jobs with `python scripts/mcp_cost.py compare jobs/<a> jobs/<b>`. See [`suites/mcp-cost`](suites/mcp-cost/).
 
+`--agent halo` asks [Halo](suites/mcp-cost/README.md#halo-the-in-app-assistant), the Langfuse in-app assistant, the mcp-cost questions inside a pull request preview: `python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr <number>`.
+
 `--skill` installs a skill for the agent: a version managed in [Langfuse skill management](https://langfuse.com/docs/skill-management/overview) (`langfuse:<name>@<label>` or `@v<N>`), a GitHub source (`langfuse/skills@<ref>`) or a local folder. See [`suites/skills`](suites/skills/).
 
 | Access mode | What the agent gets |
@@ -158,6 +160,7 @@ One job runs one agent (and one access mode or skill), so jobs stay comparable b
 |---|---|---|
 | `claude-code` | through model-proxy and the Langfuse AI Gateway | validated |
 | `codex` | through model-proxy and the Langfuse AI Gateway (`/openai`) | discovery smoke run passes |
+| `halo` | inside a Langfuse pull request preview, on the preview's model (mcp-cost only) | client checked against a preview; no full run yet |
 
 ## Results
 
@@ -271,6 +274,7 @@ sidecars/langfuse-proxy/      skills: agent -> fresh, empty Langfuse project
 sidecars/mcp-proxy/           mcp-cost: agent -> live MCP server of the seeded project; replaces ttlMs, logs requests
 verifiers/                    skills: graders that run in the verifier container
 harbor_plugins/               agent_testing_langfuse: the Langfuse plugin for Harbor, set up for these datasets
+                              halo_agent: Harbor agent that drives Halo, the Langfuse in-app assistant (mcp-cost)
 scripts/                      run_suite, build_tasks (skills), mcp_cost (build, seed, compare), summarize, skill_sources
 rubrics/                      harbor analyze rubrics
 build/  jobs/                 built skills tasks, job configs and Harbor output (gitignored)

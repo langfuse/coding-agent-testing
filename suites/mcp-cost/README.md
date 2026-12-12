@@ -94,6 +94,48 @@ isolate the change. `seed` signs in with the preview's demo account, creates an 
 there, because the demo project already holds data. Use synthetic data only; a preview is not a
 place for real credentials.
 
+## Halo, the in-app assistant
+
+Halo is Langfuse's own assistant inside the product. `--agent halo` asks it the same questions,
+next to Claude Code and Codex:
+
+```bash
+python scripts/mcp_cost.py seed --langfuse-pr 21998                     # once per preview
+python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr 21998
+python scripts/mcp_cost.py compare jobs/mcp-cost-claude-code-pr21998-* jobs/mcp-cost-halo-pr21998-*
+```
+
+Halo does not run in the trial's sandbox. It runs in the worker of a Langfuse deployment and has
+no public API, so [`harbor_plugins/halo_agent.py`](../../harbor_plugins/halo_agent.py) drives it
+from the machine that runs Harbor with the calls the Langfuse UI makes: it signs in with the
+preview's demo account, starts a Halo run on the benchmark's project with the question, polls the
+conversation until the run ends and rejects every tool approval, so Halo cannot write. That needs
+password sign-in without a captcha, which is why Halo runs in a preview only (`--langfuse-pr` is
+required) and not on Langfuse Cloud. The client is adapted from `packages/mcp-bench` in
+`langfuse/langfuse`.
+
+What differs from the other agents:
+
+- **Model.** Halo answers with the model its deployment is configured with, not one the harness
+  picks. `--model` only labels the results (default `anthropic/claude-opus-5-5`); the model that
+  actually ran is in the score `halo_model` and on the trace. A difference to Claude Code or Codex
+  is therefore a difference of agent and model together.
+- **Tools.** Halo calls Langfuse's MCP tools inside the deployment, all of them, and not through
+  `mcp-proxy`. `--ttl-ms` and `--mcp-tools` do not apply. `mcp_tool_calls`,
+  `mcp_tool_call_errors` and `mcp_tool_result_bytes` are counted from Halo's conversation (its
+  `langfuse_*` tools); the transport metrics (`mcp_tools_list_*`, `mcp_requests`,
+  `mcp_protocol_version`, `mcp_ttl_ms`) are 0 or `none`.
+- **Tokens and cost.** Halo writes a trace of each run into the preview's demo project. The agent
+  reads the run's model calls from there with the demo key. Where the deployment computed no cost,
+  the cost is estimated from the tokens with Langfuse's default model prices (`halo_cost_source`:
+  `trace`, `estimated` or `none`).
+- **Limits.** Langfuse allows 5 Halo runs in progress per user, so at most 4 trials run at once,
+  and a run ends after 15 minutes or 20 model calls.
+
+A trial's `agent/` folder holds `trajectory.json` (the conversation, sent to Langfuse as the
+trial's trace like for every agent), `halo.txt` (the final answer) and `halo.json` (status, model,
+tool calls, tokens, cost and the ids of the conversation, run and trace in the preview).
+
 About `ttlMs`: in MCP 2026-07-28 a server tells clients how long a list result stays fresh
 ([Caching](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching)).
 `0` means "immediately stale", so a client may fetch the tool list again whenever it needs it.
