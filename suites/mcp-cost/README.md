@@ -89,8 +89,10 @@ python scripts/mcp_cost.py compare jobs/mcp-cost-claude-code-pr<baseline>-* jobs
 
 Compare against a preview of unchanged `main` (a pull request without changes) rather than
 against Langfuse Cloud: a preview differs from Cloud in size and data, so only two previews
-isolate the change. The data goes into the preview's demo project, with the demo key every
-preview has. Use synthetic data only; a preview is not a place for real credentials.
+isolate the change. `seed` signs in with the preview's demo account, creates an empty project
+`mcp-cost-bench` and a key for it (kept in `build/mcp-cost/previews/`), and imports the fixture
+there, because the demo project already holds data. Use synthetic data only; a preview is not a
+place for real credentials.
 
 About `ttlMs`: in MCP 2026-07-28 a server tells clients how long a list result stays fresh
 ([Caching](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching)).

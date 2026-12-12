@@ -256,11 +256,12 @@ def main() -> int:
     }
     if args.langfuse_pr:
         # The mcp-proxy sidecar reads its upstream from these; Harbor forwards them to the sandbox.
-        target = {"base_url": mcp_cost.PREVIEW_URL.format(pr=args.langfuse_pr)} if args.dry_run \
-            else mcp_cost.preview(args.langfuse_pr)
-        env.update(MCP_COST_LANGFUSE_BASE_URL=target["base_url"],
-                   MCP_COST_LANGFUSE_PUBLIC_KEY=mcp_cost.PREVIEW_KEYS[0],
-                   MCP_COST_LANGFUSE_SECRET_KEY=mcp_cost.PREVIEW_KEYS[1])
+        if args.dry_run:
+            target = {"base_url": mcp_cost.PREVIEW_URL.format(pr=args.langfuse_pr)}
+        else:
+            target = mcp_cost.preview(args.langfuse_pr)
+            env.update(MCP_COST_LANGFUSE_BASE_URL=target["base_url"], MCP_COST_LANGFUSE_PUBLIC_KEY=target["public_key"],
+                       MCP_COST_LANGFUSE_SECRET_KEY=target["secret_key"])
         print(f"Langfuse PR {args.langfuse_pr}: {target['base_url']}")
     # harbor next to this Python (an unactivated venv), else from PATH.
     local = Path(sys.executable).parent / "harbor"
