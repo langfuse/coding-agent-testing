@@ -153,6 +153,12 @@ def test_cost_comes_from_the_trace_or_is_estimated_from_tokens():
     assert regional["cost_source"] == "estimated" and regional["cost_usd"] == pytest.approx((4 + 20 + 5 + 0.2) * 1.1)
     assert halo_agent.estimated_cost("anthropic/claude-opus-5-5", {"input": 1e6, "output": 0, "cache_read": 0, "cache_write": 0}) == pytest.approx(4)
     assert halo_agent.estimated_cost("global.anthropic.claude-sonnet-5-5-v1:0", {"input": 0, "output": 1e6, "cache_read": 0, "cache_write": 0}) == pytest.approx(10)
+    # The title call on a smaller model: priced on its own, and an unpriced one does not drop the rest.
+    title = dict(input=1_000_000, output=0, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+    mixed = halo_agent.summarize_usage([generation(cost=1.5, **tokens), generation(model="eu.anthropic.claude-haiku-5-5", **title)])
+    assert mixed["cost_source"] == "estimated" and mixed["cost_usd"] == pytest.approx(1.5 + 0.1 * 1.1) and mixed["model"] == OPUS
+    partial = halo_agent.summarize_usage([generation(cost=1.5, **tokens), generation(model="some-model", **title)])
+    assert (partial["cost_usd"], partial["cost_source"]) == (1.5, "partial")
     unknown = halo_agent.summarize_usage([generation(model="some-model", **tokens)])
     assert unknown["cost_usd"] is None and unknown["cost_source"] == "none" and unknown["input_tokens"] == 3_000_000
 

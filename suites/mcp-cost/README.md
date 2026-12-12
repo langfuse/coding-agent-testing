@@ -128,7 +128,7 @@ What differs from the other agents:
 - **Tokens and cost.** Halo writes a trace of each run into the preview's demo project. The agent
   reads the run's model calls from there with the demo key. Where the deployment computed no cost,
   the cost is estimated from the tokens with Langfuse's default model prices (`halo_cost_source`:
-  `trace`, `estimated` or `none`).
+  `trace`, `estimated`, `partial` when a model call has neither and the cost is a lower bound, or `none`).
 - **Limits.** Langfuse allows 5 Halo runs in progress per user, so at most 4 trials run at once,
   and a run ends after 15 minutes or 20 model calls.
 

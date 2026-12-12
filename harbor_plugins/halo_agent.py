@@ -20,7 +20,8 @@ copy comes from):
 
 Tokens and cost come from the trace Halo writes of each run into the deployment's AI
 features project (``<run id>-trace``), read with a key of that project. A cost the
-deployment did not compute is estimated from the tokens (``cost_source`` says which).
+deployment did not compute is estimated from the tokens (``cost_source``: trace, estimated,
+partial when a model call has neither, or none).
 
 Environment, set by run_suite.py:
   HALO_HOST, HALO_EMAIL, HALO_PASSWORD, HALO_PROJECT_ID
@@ -59,6 +60,8 @@ MCP_PREFIX = "langfuse_"
 PRICES = {
     "claude-opus-5-5": {"input": 4e-6, "output": 2e-5, "cache_write": 5e-6, "cache_read": 2e-7},
     "claude-sonnet-5-5": {"input": 2e-6, "output": 1e-5, "cache_write": 2.5e-6, "cache_read": 1e-7},
+    # The usual small model, for the conversation title.
+    "claude-haiku-5-5": {"input": 1e-7, "output": 5e-7, "cache_write": 1.25e-7, "cache_read": 1e-8},
 }
 # Amazon Bedrock adds 10% for a regional inference profile (eu., us., ...), none for global.
 BEDROCK_REGIONAL = 1.1
@@ -204,18 +207,24 @@ def summarize_usage(generations: list[dict]) -> dict:
         if name:
             models[name] = models.get(name, 0) + int((g.get("usageDetails") or {}).get("total") or 0)
     model = max(models, key=models.get) if models else None
-    costs = [g["totalCost"] for g in generations if isinstance(g.get("totalCost"), (int, float)) and g["totalCost"] > 0]
-    if len(costs) == len(generations) and costs:
-        cost, source = float(sum(costs)), "trace"
-    else:
-        # Priced per generation, each with its own model (the title comes from a smaller one).
-        parts = [estimated_cost(g.get("providedModelName") or g.get("model"), {
-            "input": (g.get("usageDetails") or {}).get("input") or 0,
-            "output": (g.get("usageDetails") or {}).get("output") or 0,
-            "cache_read": (g.get("usageDetails") or {}).get("cache_read_input_tokens") or 0,
-            "cache_write": (g.get("usageDetails") or {}).get("cache_creation_input_tokens") or 0}) for g in generations]
-        known = [p for p in parts if p is not None]
-        cost, source = (float(sum(known)), "estimated") if known and len(known) == len(parts) else (None, "none")
+    # Per model call: the cost Langfuse computed, else an estimate from that call's tokens and model
+    # (the conversation title comes from a smaller model). A call with neither leaves the total a
+    # lower bound ("partial") instead of dropping the cost of the whole run.
+    parts = []
+    for g in generations:
+        usage = g.get("usageDetails") or {}
+        if isinstance(g.get("totalCost"), (int, float)) and g["totalCost"] > 0:
+            parts.append(("trace", float(g["totalCost"])))
+            continue
+        estimate = estimated_cost(g.get("providedModelName") or g.get("model"), {
+            "input": usage.get("input") or 0, "output": usage.get("output") or 0,
+            "cache_read": usage.get("cache_read_input_tokens") or 0,
+            "cache_write": usage.get("cache_creation_input_tokens") or 0})
+        parts.append(("estimated", estimate) if estimate is not None else ("none", None))
+    kinds = {kind for kind, _ in parts}
+    known = [value for _, value in parts if value is not None]
+    cost = float(sum(known)) if known else None
+    source = "none" if not known else "partial" if "none" in kinds else "estimated" if "estimated" in kinds else "trace"
     return {"input_tokens": tokens["input"] + tokens["cache_read"] + tokens["cache_write"],
             "output_tokens": tokens["output"], "cache_tokens": tokens["cache_read"], "cost_usd": cost,
             "cost_source": source, "model": model, "model_calls": len(generations)}

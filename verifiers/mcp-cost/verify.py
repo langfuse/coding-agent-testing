@@ -27,7 +27,7 @@ Metrics:
   mcp_ttl_ms                categorical: the ttlMs the client was sent on list results
   mcp_ttl_ms_upstream       categorical: the ttlMs the server itself sent
   halo_model                categorical, Halo only: the model its deployment ran it on
-  halo_cost_source          categorical, Halo only: trace (computed by Langfuse), estimated (from tokens) or none
+  halo_cost_source          categorical, Halo only: trace (computed by Langfuse), estimated (from tokens), partial (a lower bound) or none
 """
 
 from __future__ import annotations
