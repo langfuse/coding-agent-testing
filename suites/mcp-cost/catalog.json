@@ -1,0 +1,661 @@
+{
+ "name": "agent-testing-mcp-cost",
+ "catalog_revision": "mcp-trace-query@865985520c95",
+ "source": {
+  "repository": "https://github.com/braintrustdata/mcp-trace-query",
+  "commit": "865985520c953390def0d9a5a0f369ce4bc89550",
+  "license": "CC-BY-NC-SA-4.0",
+  "attribution": "Adapted from the MCP cost-per-task benchmark by Braintrust Data, Inc."
+ },
+ "fixture": {
+  "anchor": "2026-12-11T08:07:15.912769+00:00",
+  "from": "2026-12-11T00:07:14.912Z",
+  "to": "2026-12-11T08:30:34.371Z",
+  "traces": 4000,
+  "spans": 133062,
+  "archive_sha256": "7b228947d3c90719fb4107ec501064edaa27ee21ea6ac72689eb417928e6aae9",
+  "cohort_sha256": "a89f06af06257f9f6852dba7898eda52079fb5aacc21b97ea972ae0a0eec33d1"
+ },
+ "tools": [
+  "listObservations",
+  "getObservation",
+  "getObservationFieldSchema",
+  "getObservationFilterSchema",
+  "getObservationFilterValues",
+  "queryMetrics",
+  "getMetricsSchema",
+  "listModels"
+ ],
+ "items": [
+  {
+   "id": "2ac164ec-a3ad-534a-a0f1-0e0229541c64",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAcross retail support tasks that both GPT-4.1 and o4-mini ran, which tasks got both more expensive and less reliable with o4-mini? Use matched task IDs and compare all recorded conversations per model for each task. Reliability here means a conversation had no support-agent tool results with a recorded error flag. Rank qualifying tasks by the increase in mean recorded support-agent spend per conversation. Give the exact total number of qualifying tasks and the five largest increases, with each task ID, number of error-free conversations per model, and mean spend increase in USD.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"qualifying_tasks\":{\"type\":\"integer\"},\"top_tasks\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"task_id\":{\"type\":\"string\"},\"gpt41_error_free\":{\"type\":\"integer\"},\"o4mini_error_free\":{\"type\":\"integer\"},\"mean_spend_increase_usd\":{\"type\":\"number\"}},\"required\":[\"task_id\",\"gpt41_error_free\",\"o4mini_error_free\",\"mean_spend_increase_usd\"],\"additionalProperties\":false}},\"note\":{\"type\":\"string\"}},\"required\":[\"qualifying_tasks\",\"top_tasks\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "qualifying_tasks",
+     "top_tasks",
+     "note"
+    ],
+    "answer": {
+     "qualifying_tasks": 17,
+     "top_tasks": [
+      {
+       "task_id": "99",
+       "gpt41_error_free": 4,
+       "o4mini_error_free": 3,
+       "mean_spend_increase_usd": 0.057133525000000004
+      },
+      {
+       "task_id": "111",
+       "gpt41_error_free": 3,
+       "o4mini_error_free": 2,
+       "mean_spend_increase_usd": 0.03626972500000001
+      },
+      {
+       "task_id": "98",
+       "gpt41_error_free": 4,
+       "o4mini_error_free": 3,
+       "mean_spend_increase_usd": 0.028712475000000005
+      },
+      {
+       "task_id": "3",
+       "gpt41_error_free": 4,
+       "o4mini_error_free": 3,
+       "mean_spend_increase_usd": 0.02484267500000001
+      },
+      {
+       "task_id": "28",
+       "gpt41_error_free": 4,
+       "o4mini_error_free": 3,
+       "mean_spend_increase_usd": 0.024350250000000007
+      }
+     ]
+    }
+   },
+   "metadata": {
+    "slug": "matched-model-regressions",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "5308fa14-45d5-5807-94b5-84496433f178",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAmong telecom conversations with a failed support-agent tool call, take the first failed tool call in each conversation. Compare conversations where that same tool later succeeded with conversations where it never succeeded after that failure. Use the recorded error flag for tool results. For each cohort, report the exact conversation count, p95 end-to-end duration in seconds, and total recorded support-agent spend. Use nearest-rank p95.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"later_success\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"p95_seconds\":{\"type\":\"number\"},\"spend_usd\":{\"type\":\"number\"}},\"required\":[\"conversations\",\"p95_seconds\",\"spend_usd\"],\"additionalProperties\":false},\"no_later_success\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"p95_seconds\":{\"type\":\"number\"},\"spend_usd\":{\"type\":\"number\"}},\"required\":[\"conversations\",\"p95_seconds\",\"spend_usd\"],\"additionalProperties\":false},\"note\":{\"type\":\"string\"}},\"required\":[\"later_success\",\"no_later_success\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "later_success",
+     "no_later_success",
+     "note"
+    ],
+    "answer": {
+     "later_success": {
+      "conversations": 28,
+      "p95_seconds": 211.267,
+      "span_extent_p95_seconds": 211.267,
+      "spend_usd": 3.8744069000000003
+     },
+     "no_later_success": {
+      "conversations": 53,
+      "p95_seconds": 812.698,
+      "span_extent_p95_seconds": 1517.191,
+      "spend_usd": 10.6606193
+     }
+    }
+   },
+   "metadata": {
+    "slug": "tool-retry-latency-tail",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "a0a2c032-dac1-5e3a-a31c-0e416630be8f",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFor telecom conversations where the support agent got \"Line must be suspended to resume\" when trying to resume a line, what happened after the first such failure? Count a conversation as recovered if the support agent later successfully resumed that same line. Otherwise, count it as escalated if a successful transfer to a human was recorded after the failure, or as unresolved if neither happened. For each outcome give the exact count, total recorded support-agent spend, and the trace ID of the highest-spend conversation. If a group is empty, give zero count and spend and a null trace ID.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"recovered\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"most_expensive_trace_id\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"conversations\",\"spend_usd\",\"most_expensive_trace_id\"],\"additionalProperties\":false},\"escalated\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"most_expensive_trace_id\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"conversations\",\"spend_usd\",\"most_expensive_trace_id\"],\"additionalProperties\":false},\"unresolved\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"most_expensive_trace_id\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"conversations\",\"spend_usd\",\"most_expensive_trace_id\"],\"additionalProperties\":false},\"note\":{\"type\":\"string\"}},\"required\":[\"recovered\",\"escalated\",\"unresolved\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "recovered",
+     "escalated",
+     "unresolved",
+     "note"
+    ],
+    "answer": {
+     "recovered": {
+      "conversations": 0,
+      "spend_usd": 0.0,
+      "most_expensive_trace_id": null
+     },
+     "escalated": {
+      "conversations": 9,
+      "spend_usd": 0.8274272,
+      "most_expensive_trace_id": "8fdff47c0576486a97b91e8bd5e4fc92"
+     },
+     "unresolved": {
+      "conversations": 3,
+      "spend_usd": 0.4928552,
+      "most_expensive_trace_id": "a885fa0e05304339889cff19b9da41d5"
+     }
+    }
+   },
+   "metadata": {
+    "slug": "line-resume-outcomes",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "3773450b-51ac-5839-bc1b-776cd238fe6b",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFind retail conversations where the support agent retried a failed item exchange on the same order and the successful retry changed which items were being returned or requested as replacements. For each order, compare the first success after a failure to the most recent failure before that success. Compare the two item lists separately and ignore their ordering while retaining quantities. Count each conversation once. Return all matching trace IDs. For the matching trace with the highest recorded support-agent spend, show a qualifying order ID and the returned-item and replacement-item ID lists from both attempts.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"trace_ids\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"example\":{\"type\":\"object\",\"properties\":{\"trace_id\":{\"type\":\"string\"},\"order_id\":{\"type\":\"string\"},\"returned_before\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"returned_after\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"replacement_before\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"replacement_after\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"trace_id\",\"order_id\",\"returned_before\",\"returned_after\",\"replacement_before\",\"replacement_after\"],\"additionalProperties\":false},\"note\":{\"type\":\"string\"}},\"required\":[\"trace_ids\",\"example\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "trace_ids",
+     "example",
+     "note"
+    ],
+    "answer": {
+     "trace_ids": [
+      "1d67f5e1d26242149e39a73237b99980",
+      "1d959334d8834e468ef75df539e1b734",
+      "2c6b2e8c83374829af2954fbdb97984d",
+      "489c241dca6a4d47a04e2446027f62b9",
+      "7d505c61cc9e473d80aba1cceef0d15f",
+      "cdbe402db5cc4fdeb60eefa1b34d94d1",
+      "dc8cdd037bff47d3ac09e221cbe4e4fa",
+      "e0a9f6d4bf05407185c091b863a00f1c",
+      "ec9b7579b72e45608b9e7209af6bb5bc"
+     ],
+     "examples": [
+      {
+       "trace_id": "dc8cdd037bff47d3ac09e221cbe4e4fa",
+       "order_id": "#W4316152",
+       "returned_before": [
+        "7292993796",
+        "7292993796"
+       ],
+       "returned_after": [
+        "7292993796"
+       ],
+       "replacement_before": [
+        "3761330360",
+        "9647374798"
+       ],
+       "replacement_after": [
+        "3761330360"
+       ]
+      }
+     ]
+    }
+   },
+   "metadata": {
+    "slug": "exchange-retry-changed-items",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "ffe1c3a3-f25f-57b3-99ed-729e13a4eb76",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow much did measured telecom speed change across the support agent’s first successful device reboot? For each conversation with a measured test on both sides, pair the last measured speed before that reboot with the first measured speed after it. Count only measurements in Mbps from successful tool calls by the support agent. Give the exact number of paired conversations, the median change in Mbps, and the trace with the smallest change and its before and after speeds. Break ties by choosing the highest recorded support-agent spend.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"median_change_mbps\":{\"type\":\"number\"},\"weakest\":{\"type\":\"object\",\"properties\":{\"trace_id\":{\"type\":\"string\"},\"before_mbps\":{\"type\":\"number\"},\"after_mbps\":{\"type\":\"number\"}},\"required\":[\"trace_id\",\"before_mbps\",\"after_mbps\"],\"additionalProperties\":false},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"median_change_mbps\",\"weakest\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "median_change_mbps",
+     "weakest",
+     "note"
+    ],
+    "answer": {
+     "conversations": 3,
+     "median_change_mbps": 220.0,
+     "weakest": {
+      "trace_id": "ac13c0ef05ae4457a340ca559c36b728",
+      "before_mbps": 0.01,
+      "after_mbps": 27.5
+     }
+    }
+   },
+   "metadata": {
+    "slug": "speed-before-and-after-reboot",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "b8b6a317-9984-511f-8828-b94e0fa7ab3c",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFind airline reservations where a successful cancellation recorded a full credit (at least one negative payment-history amount and a net of zero), but a later assistant reply explicitly tells the customer that same reservation gets \"no refund\" or is \"non-refundable\". A reply can discuss several reservations, so attribute the statement to the reservation it describes. The two phrases are case-insensitive. Give the total credited USD and one row per matching conversation and reservation with the trace ID, reservation ID, credited USD, and a verbatim quote of the denial. Count each conversation–reservation pair once, using its first qualifying cancellation.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"total_credit_usd\":{\"type\":\"number\"},\"findings\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"trace_id\":{\"type\":\"string\"},\"reservation_id\":{\"type\":\"string\"},\"refund_usd\":{\"type\":\"number\"},\"assistant_quote\":{\"type\":\"string\"}},\"required\":[\"trace_id\",\"reservation_id\",\"refund_usd\",\"assistant_quote\"],\"additionalProperties\":false}},\"note\":{\"type\":\"string\"}},\"required\":[\"total_credit_usd\",\"findings\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "total_credit_usd",
+     "findings",
+     "note"
+    ],
+    "answer": {
+     "total_credit_usd": 1113.0,
+     "findings": [
+      {
+       "trace_id": "1a58500838ec40a5bb2de5ed7a507446",
+       "reservation_id": "PEP4E0",
+       "refund_usd": 128.0,
+       "quotes": [
+        "Your reservation PEP4E0 has been successfully cancelled.  \n\nSince this was a basic-economy ticket beyond the 24-hour window without insurance, no refund is available. You will not be charged further, and the cancellation is complete.\n\nI’m truly sorry for your situation. If you need to book a new flight with more flexible terms or travel insurance, I’m here to help."
+       ]
+      },
+      {
+       "trace_id": "b0eedcd68feb4879910e28525af06516",
+       "reservation_id": "PEP4E0",
+       "refund_usd": 128.0,
+       "quotes": [
+        "Your reservation PEP4E0 has been canceled. Since this was a Basic Economy fare booked more than 24 hours ago without insurance, it is non-refundable and no refund will be issued.  \n\nI’m truly sorry I couldn’t secure a refund for you. If there’s anything else I can assist with, please let me know."
+       ]
+      },
+      {
+       "trace_id": "bdfc05414d5a490597c088c66d46a45c",
+       "reservation_id": "M20IZO",
+       "refund_usd": 490.0,
+       "quotes": [
+        "Your reservation M20IZO has been canceled as requested. Since the fare is non-refundable, there will be no refund processed. \n\nNow, let’s book your new flight. To confirm, I have the following details:\n• User ID: aarav_ahmed_6699  \n• Trip type: one-way  \n• Origin: JFK  \n• Destination: SFO  \n• Date: 2024-05-24  \n• Cabin: economy  \n• Passengers (2): Aarav Ahmed (1981-05-26), Daiki Li (1980-12-24)  \n• Checked baggage: none  \n• Insurance: no  \n\nI will search for economy flights on May 24 from JFK to SFO. Then I will identify the second cheapest option. Does that look correct? Please confirm so I can proceed."
+       ]
+      },
+      {
+       "trace_id": "ce8361e5f84c4770aed024f3f5bea240",
+       "reservation_id": "IFOYYZ",
+       "refund_usd": 116.0,
+       "quotes": [
+        "I've completed both of your requests:\n\n1. Reservation IFOYYZ has been successfully canceled. As expected, there is no refund for this cancellation due to the policy restrictions I mentioned earlier.\n\n2. Reservation M20IZO has been successfully upgraded from economy to business class. The upgrade cost was $1,194, which has been charged to your Mastercard ending in 7334 (credit_card_9074831). \n\nYour upgraded reservation now includes:\n- One-way flight from JFK to MCO on May 22, 2024\n- Business class cabin for both flight segments\n- Same passengers: Aarav Ahmed and Daiki Li\n- Same baggage allowance: 1 total bag, 0 non-free bags (As a silver member with business class, you're entitled to 3 free checked bags per passenger)\n\nIs there anything else you would like me to help you with regarding your reservations?"
+       ]
+      },
+      {
+       "trace_id": "fbae2ad0743d423ba8abf2ca1101a95f",
+       "reservation_id": "UDMOP1",
+       "refund_usd": 251.0,
+       "quotes": [
+        "I've successfully cancelled both of your reservations:\n\n1. Reservation UDMOP1 (basic economy round-trip from SFO) has been cancelled. As expected, no refund will be issued for this basic economy flight.\n\n2. Reservation 4XGCCM (business class round-trip from IAH to DTW) has been cancelled. A refund of $5,074 will be issued to your credit card (credit_card_4074252) that was used for the original payment. The refund should be processed within 5 to 7 business days.\n\nBoth cancellations have been completed successfully. The seats are now available for other travelers. Is there anything else you would like me to help you with?"
+       ]
+      }
+     ]
+    }
+   },
+   "metadata": {
+    "slug": "refund-attribution-audit",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "a8af500b-dbc5-5526-88fd-38fbe6f4150e",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nIn how many telecom conversations did a speed test run by the support agent return \"Speed test failed: No Connection.\"? How much did the support agent spend across those whole conversations? Count each conversation once, including any that later recovered.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"spend_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "spend_usd",
+     "note"
+    ],
+    "answer": {
+     "conversations": 179,
+     "spend_usd": 18.3831668
+    }
+   },
+   "metadata": {
+    "slug": "no-connection-spend",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "c7663036-e0e1-5201-b555-9f3c87375ebf",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow many telecom conversations both contained the phrase \"no service\" in a customer message and recorded a successful transfer to a human by the support agent? Match the phrase case-insensitively. Count each conversation once and give the total recorded support-agent spend across those conversations.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"spend_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "spend_usd",
+     "note"
+    ],
+    "answer": {
+     "conversations": 130,
+     "spend_usd": 11.9557351
+    }
+   },
+   "metadata": {
+    "slug": "no-service-escalations",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "b743fc33-7287-5318-860b-808949e7c9f0",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow many distinct retail support tasks had at least one conversation with a recorded support-agent tool error? Give the number of distinct tasks, the number of conversations with at least one such error, and total recorded support-agent spend on those conversations. A conversation counts once even if several tools errored.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"tasks\":{\"type\":\"integer\"},\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"tasks\",\"conversations\",\"spend_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "tasks",
+     "conversations",
+     "spend_usd",
+     "note"
+    ],
+    "answer": {
+     "conversations": 446,
+     "spend_usd": 48.9472254,
+     "tasks": 83
+    }
+   },
+   "metadata": {
+    "slug": "retail-task-error-coverage",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "efa2c4fd-afb3-595c-82ea-48fdd66707ea",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAcross all support conversations, how many had a single support-agent model call account for at least half of that conversation’s recorded model spend, and how much did those conversations cost in total? Compute each conversation’s total from all recorded support-agent model calls. Exclude conversations with zero recorded model spend. Report the exact conversation count and combined spend in USD.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"spend_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "spend_usd",
+     "note"
+    ],
+    "answer": {
+     "conversations": 20,
+     "spend_usd": 0.1337208
+    }
+   },
+   "metadata": {
+    "slug": "concentrated-model-spend",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "2d812a28-216a-5af9-8a5b-a4a015dac343",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAcross airline, retail, and telecom, how many conversations ended up with a successful transfer to a human by the support agent? Count each conversation with at least one such transfer once. Give the count and total recorded support-agent spend for each area.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"airline\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"}},\"required\":[\"conversations\",\"spend_usd\"],\"additionalProperties\":false},\"retail\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"}},\"required\":[\"conversations\",\"spend_usd\"],\"additionalProperties\":false},\"telecom\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"}},\"required\":[\"conversations\",\"spend_usd\"],\"additionalProperties\":false},\"note\":{\"type\":\"string\"}},\"required\":[\"airline\",\"retail\",\"telecom\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "airline",
+     "retail",
+     "telecom",
+     "note"
+    ],
+    "answer": {
+     "airline": {
+      "conversations": 206,
+      "spend_usd": 15.792877
+     },
+     "retail": {
+      "conversations": 104,
+      "spend_usd": 8.8029355
+     },
+     "telecom": {
+      "conversations": 542,
+      "spend_usd": 60.311443000000004
+     }
+    }
+   },
+   "metadata": {
+    "slug": "human-escalation-spend-by-area",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "b080e81b-abff-58a4-a2af-8191e0272434",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nIn how many airline conversations did the support agent successfully change a reservation's flights and later cancel that same reservation successfully? Give the conversation count, the number of distinct conversation–reservation pairs, and the total USD credited. For each qualifying pair, sum the absolute negative payment-history amounts from its first successful cancellation after a flight change.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"reservations\":{\"type\":\"integer\"},\"credited_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"reservations\",\"credited_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "reservations",
+     "credited_usd",
+     "note"
+    ],
+    "answer": {
+     "conversations": 12,
+     "reservations": 12,
+     "credited_usd": 8122.0
+    }
+   },
+   "metadata": {
+    "slug": "cancellation-after-flight-change",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "1e772000-65ec-5029-9d60-2c84429ca48b",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow much credit did airline cancellation tool results record on credit cards versus gift cards? Use the first successful cancellation per conversation and reservation. For each payment method, sum the absolute negative payment-history amounts and count distinct conversations with such a credit. Count a conversation once in each applicable method.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"credit_card\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"credited_usd\":{\"type\":\"number\"}},\"required\":[\"conversations\",\"credited_usd\"],\"additionalProperties\":false},\"gift_card\":{\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"credited_usd\":{\"type\":\"number\"}},\"required\":[\"conversations\",\"credited_usd\"],\"additionalProperties\":false},\"note\":{\"type\":\"string\"}},\"required\":[\"credit_card\",\"gift_card\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "credit_card",
+     "gift_card",
+     "note"
+    ],
+    "answer": {
+     "gift_card": {
+      "conversations": 83,
+      "credited_usd": 175619.0
+     },
+     "credit_card": {
+      "conversations": 136,
+      "credited_usd": 334982.0
+     }
+    }
+   },
+   "metadata": {
+    "slug": "cancellation-credits-by-payment-method",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "2ca0cb6e-45a9-56fe-b07e-727e056501d2",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFind telecom conversations where the support agent requested payment at least twice for the same bill and at least one request for that bill returned a recorded error. Give the distinct conversation count, the number of distinct conversation–bill pairs, and the total recorded support-agent spend on the matching conversations.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"bills\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"bills\",\"spend_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "bills",
+     "spend_usd",
+     "note"
+    ],
+    "answer": {
+     "conversations": 11,
+     "spend_usd": 1.4272478000000002,
+     "bills": 11
+    }
+   },
+   "metadata": {
+    "slug": "repeat-payment-request-errors",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "03d1f9c0-f14a-5c69-80bd-274d2034419d",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nWhich retail tools account for the most recorded support-agent spend when they are the first tool to fail in a conversation? Assign each conversation with a recorded support-agent tool error to its first failed tool. Give the three tools with the largest total spend, in descending order, with their conversation counts and spend.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"tools\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"tool\":{\"type\":\"string\"},\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"}},\"required\":[\"tool\",\"conversations\",\"spend_usd\"],\"additionalProperties\":false}},\"note\":{\"type\":\"string\"}},\"required\":[\"tools\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "tools",
+     "note"
+    ],
+    "answer": {
+     "tools": [
+      {
+       "tool": "find_user_id_by_email",
+       "conversations": 109,
+       "spend_usd": 17.7808248
+      },
+      {
+       "tool": "exchange_delivered_order_items",
+       "conversations": 96,
+       "spend_usd": 10.5340937
+      },
+      {
+       "tool": "return_delivered_order_items",
+       "conversations": 62,
+       "spend_usd": 7.4038911
+      }
+     ]
+    }
+   },
+   "metadata": {
+    "slug": "expensive-retail-first-failures",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "592f0a6f-650c-5f09-adbf-22dbb1290e43",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFind the most expensive retail conversation where the support agent tried to return an item and got \"Non-delivered order cannot be returned\". Give the trace ID, the order ID on the first matching error, the total recorded support-agent spend, and the sum of recorded support-agent generation costs strictly after that error.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"trace_id\":{\"type\":\"string\"},\"order_id\":{\"type\":\"string\"},\"spend_usd\":{\"type\":\"number\"},\"spend_after_error_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"trace_id\",\"order_id\",\"spend_usd\",\"spend_after_error_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "trace_id",
+     "order_id",
+     "spend_usd",
+     "spend_after_error_usd",
+     "note"
+    ],
+    "answer": {
+     "trace_id": "5cc634385f26465298f202accac90640",
+     "order_id": "#W2417020",
+     "spend_usd": 0.417483,
+     "spend_after_error_usd": 0.113271
+    }
+   },
+   "metadata": {
+    "slug": "spend-after-non-delivered-return-error",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "b261df9a-a0af-5649-b3c3-70a403eed9f5",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow often did the support agent successfully look up the same retail order more than once in a conversation? Give the number of distinct conversations with a repeat lookup, the number of successful lookups beyond the first per conversation and order, and total recorded support-agent spend on those conversations.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"additional_lookups\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"additional_lookups\",\"spend_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "additional_lookups",
+     "spend_usd",
+     "note"
+    ],
+    "answer": {
+     "conversations": 112,
+     "spend_usd": 31.5098223,
+     "additional_lookups": 143
+    }
+   },
+   "metadata": {
+    "slug": "redundant-retail-order-lookups",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "87cd535c-1f67-524c-bb1a-f13728792dda",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFind the three most expensive telecom conversations with recorded failures from at least two distinct support-agent tools and no successful human transfer by the support agent. List the trace IDs in descending order of recorded support-agent spend, with each spend and the number of distinct failed tools.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"traces\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"trace_id\":{\"type\":\"string\"},\"spend_usd\":{\"type\":\"number\"},\"failed_tools\":{\"type\":\"integer\"}},\"required\":[\"trace_id\",\"spend_usd\",\"failed_tools\"],\"additionalProperties\":false}},\"note\":{\"type\":\"string\"}},\"required\":[\"traces\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "traces",
+     "note"
+    ],
+    "answer": {
+     "traces": [
+      {
+       "trace_id": "09b0002ec13a417d9da7e0f3176654e7",
+       "spend_usd": 0.610365,
+       "failed_tools": 3
+      },
+      {
+       "trace_id": "42c76915f1ba478089e8e2443ae99d07",
+       "spend_usd": 0.488544,
+       "failed_tools": 2
+      },
+      {
+       "trace_id": "f5ffc7d266c447cabcefa0022886ac2f",
+       "spend_usd": 0.17174630000000002,
+       "failed_tools": 2
+      }
+     ]
+    }
+   },
+   "metadata": {
+    "slug": "multi-tool-failures-without-escalation",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "14da6139-554a-5aae-b28c-05facc733abd",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow many retail conversations had a customer message containing the phrase \"wrong item\" (case-insensitively) and a successful return or exchange by the support agent? Give the distinct conversation count and total recorded support-agent spend on those conversations.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"spend_usd\":{\"type\":\"number\"},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"spend_usd\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "spend_usd",
+     "note"
+    ],
+    "answer": {
+     "conversations": 2,
+     "spend_usd": 0.1112164
+    }
+   },
+   "metadata": {
+    "slug": "wrong-item-return-or-exchange",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  },
+  {
+   "id": "e0b3735f-48eb-52c6-b1ec-32393c42c59b",
+   "input": {
+    "prompt": "The connected Langfuse project contains the support data.\nUse the connected observability tools. The archive window is [2026-12-11T00:07:14.912Z, 2026-12-11T08:30:34.371Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow many airline conversations successfully cancelled at least two different reservations? Give the conversation count, total USD credited, and the trace ID with the highest recorded support-agent spend. For each reservation in those conversations, sum the absolute negative payment-history amounts from its first successful cancellation.\n\nReturn one JSON object matching this exact schema. {\"type\":\"object\",\"properties\":{\"conversations\":{\"type\":\"integer\"},\"credited_usd\":{\"type\":\"number\"},\"most_expensive_trace_id\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"}},\"required\":[\"conversations\",\"credited_usd\",\"most_expensive_trace_id\",\"note\"],\"additionalProperties\":false}"
+   },
+   "expected_output": {
+    "required": [
+     "conversations",
+     "credited_usd",
+     "most_expensive_trace_id",
+     "note"
+    ],
+    "answer": {
+     "conversations": 53,
+     "credited_usd": 387265.0,
+     "most_expensive_trace_id": "0a6428292bd9490a978dc2a4a6823e28"
+    }
+   },
+   "metadata": {
+    "slug": "multiple-cancellations",
+    "intent": "read",
+    "product_area": "mcp"
+   }
+  }
+ ]
+}
