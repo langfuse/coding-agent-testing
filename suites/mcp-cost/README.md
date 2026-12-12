@@ -74,6 +74,24 @@ The project key must be a project-scoped key: with an organization key the MCP t
 `projectId` argument on every call. It reaches only the sidecar. On Modal it can also live in the
 Modal secret under the same two names.
 
+## Testing a Langfuse pull request
+
+A pull request in `langfuse/langfuse` with the `preview` label is deployed with its own database at
+`https://pr-<number>.preview.langfuse.com` (same-repo branches only; previews are stopped at night
+and on weekends). `--langfuse-pr` points the benchmark at that deployment, so a change to the MCP
+server, the API or the product can be measured before it merges:
+
+```bash
+python scripts/mcp_cost.py seed --langfuse-pr 21997                     # once per preview
+python scripts/run_suite.py mcp-cost --agent claude-code --langfuse-pr 21997
+python scripts/mcp_cost.py compare jobs/mcp-cost-claude-code-pr<baseline>-* jobs/mcp-cost-claude-code-pr21997-* --by-task
+```
+
+Compare against a preview of unchanged `main` (a pull request without changes) rather than
+against Langfuse Cloud: a preview differs from Cloud in size and data, so only two previews
+isolate the change. The data goes into the preview's demo project, with the demo key every
+preview has. Use synthetic data only; a preview is not a place for real credentials.
+
 About `ttlMs`: in MCP 2026-07-28 a server tells clients how long a list result stays fresh
 ([Caching](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching)).
 `0` means "immediately stale", so a client may fetch the tool list again whenever it needs it.

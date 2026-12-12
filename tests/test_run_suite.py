@@ -47,3 +47,15 @@ def test_every_dataset_gets_the_modal_secret(env):
     env.setenv("MODAL_ORG_SECRET", "my-secret")
     assert dry_run("discovery")["environment"]["kwargs"]["secrets"] == ["my-secret"]
     assert "kwargs" not in dry_run("discovery", "--env", "docker")["environment"]
+
+
+def test_a_langfuse_pr_points_mcp_cost_at_its_preview(env):
+    out = subprocess.run([sys.executable, str(SCRIPT), "mcp-cost", "--langfuse-pr", "123", "--dry-run"],
+                         capture_output=True, text=True, check=True).stdout
+    job = out.split("job ")[1].split(":")[0]
+    (run_suite.ROOT / "build/configs" / f"{job}.json").unlink()
+    assert job.startswith("mcp-cost-claude-code-pr123-live-")
+    assert "Langfuse PR 123: https://pr-123.preview.langfuse.com" in out
+    refused = subprocess.run([sys.executable, str(SCRIPT), "discovery", "--langfuse-pr", "123", "--dry-run"],
+                             capture_output=True, text=True, check=False)
+    assert refused.returncode != 0 and "--langfuse-pr" in refused.stderr

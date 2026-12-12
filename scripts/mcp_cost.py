@@ -148,6 +148,28 @@ def node_env(extra: dict | None = None) -> dict:
     return {**os.environ, "NODE_OPTIONS": options, **(extra or {})}
 
 
+# A Langfuse pull request with the `preview` label is deployed at this URL with its own
+# database, and every preview has the same demo project with this key.
+PREVIEW_URL = "https://pr-{pr}.preview.langfuse.com"
+PREVIEW_KEYS = ("pk-lf-1234567890", "sk-lf-1234567890")
+
+
+def preview(pr: int) -> dict[str, str]:
+    """URL and demo project key of a Langfuse pull request's preview deployment, once it answers."""
+    import urllib.error
+    import urllib.request
+
+    base = PREVIEW_URL.format(pr=pr)
+    try:
+        with urllib.request.urlopen(f"{base}/api/public/health", timeout=30) as response:
+            response.read()
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise SystemExit(
+            f"the preview of Langfuse PR {pr} does not answer at {base} ({error}). It needs the `preview` label "
+            "and a finished build, and previews are stopped at night and on weekends.") from error
+    return {"base_url": base, "public_key": PREVIEW_KEYS[0], "secret_key": PREVIEW_KEYS[1]}
+
+
 def observation_count(project_id: str | None, info: dict) -> int:
     """Observations in the fixture's time window, from the Metrics API."""
     import base64
@@ -458,6 +480,7 @@ def main() -> int:
     p.add_argument("--anchor", help="UTC time the 8-hour data window ends at (default: now minus one day)")
     p = sub.add_parser("seed", help="import the fixture into an empty Langfuse project")
     p.add_argument("--project-id", help="target project, for an organization key")
+    p.add_argument("--langfuse-pr", type=int, help="seed the demo project of this Langfuse pull request's preview")
     p.add_argument("--wait-minutes", type=int, default=45, help="how long to wait for the data to become queryable")
     sub.add_parser("catalog", help="rewrite suites/mcp-cost/ from the prepared fixture")
     p = sub.add_parser("compare", help="compare jobs: tokens, cost, accuracy and MCP traffic")
@@ -468,6 +491,10 @@ def main() -> int:
     if args.command == "prepare":
         prepare(args.anchor)
     elif args.command == "seed":
+        if args.langfuse_pr:
+            target = preview(args.langfuse_pr)
+            os.environ.update(LANGFUSE_BASE_URL=target["base_url"], LANGFUSE_PUBLIC_KEY=target["public_key"],
+                              LANGFUSE_SECRET_KEY=target["secret_key"])
         seed(args.project_id, args.wait_minutes)
     elif args.command == "catalog":
         write_catalog()
