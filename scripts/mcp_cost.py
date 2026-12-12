@@ -203,6 +203,18 @@ def preview(pr: int, create: bool = False, new_project: bool = False) -> dict[st
     return target
 
 
+# Every preview is seeded with the demo project llm-app and this key of it. Halo writes the trace
+# of each of its runs, with tokens and cost, into that project (LANGFUSE_AI_FEATURES_PROJECT_ID).
+PREVIEW_DEMO_KEY = ("pk-lf-1234567890", "sk-lf-1234567890")
+
+
+def halo_env(target: dict[str, str]) -> dict[str, str]:
+    """What harbor_plugins/halo_agent.py needs to run Halo on the benchmark's project of a preview."""
+    return {"HALO_HOST": target["base_url"], "HALO_EMAIL": PREVIEW_LOGIN[0], "HALO_PASSWORD": PREVIEW_LOGIN[1],
+            "HALO_PROJECT_ID": target["project_id"],
+            "HALO_TRACES_PUBLIC_KEY": PREVIEW_DEMO_KEY[0], "HALO_TRACES_SECRET_KEY": PREVIEW_DEMO_KEY[1]}
+
+
 def observation_count(project_id: str | None, info: dict) -> int:
     """Observations in the fixture's time window, from the Metrics API."""
     import base64
