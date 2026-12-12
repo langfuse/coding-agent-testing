@@ -4,12 +4,14 @@
     python scripts/run_suite.py skills --set prompt-migration                         # baseline
     python scripts/run_suite.py skills --set prompt-migration --skill langfuse:langfuse@staging
     python scripts/run_suite.py usage --agent claude-code --access mcp --tasks debug-refund-failures
+    python scripts/run_suite.py mcp-cost --agent claude-code                          # the live MCP server
+    python scripts/run_suite.py mcp-cost --agent claude-code --ttl-ms 3600000         # same, ttlMs replaced
 
 --skill takes a Langfuse-managed skill (langfuse:<name>[@<label>|@v<N>]), a GitHub
 source (langfuse/skills@<ref>) or a local folder; see scripts/skill_sources.py.
 
 It points Harbor at the dataset's tasks (discovery and usage: committed in datasets/;
-skills, a group of datasets picked with --set: built for the job by scripts/build_tasks.py), writes the job config to
+skills, a group of datasets picked with --set, and mcp-cost: built for the job from their catalogs), writes the job config to
 build/configs/<job>.json and runs `harbor run` with the Langfuse plugin for Harbor
 (harbor_plugins/agent_testing_langfuse.py): each trial's agent trajectory becomes a
 Langfuse trace with the trial's results as scores, tagged with the job via
@@ -29,6 +31,9 @@ Host environment (all optional; see .env.example):
                                   without a key here; none: send nothing)
   SKILLS_LANGFUSE_PROJECT_ID      project holding Langfuse-managed skills (default: the results project)
   JUDGE_MODEL                     judge model, default claude-sonnet-5-5
+  MCP_COST_LANGFUSE_PUBLIC_KEY / _SECRET_KEY (_BASE_URL)
+                                  mcp-cost: a key of the seeded Langfuse project, for the mcp-proxy
+                                  sidecar. On Modal without it here, it comes from the Modal secret.
   MODAL_ORG_SECRET / --modal-secret   Modal secret attached to every trial on Modal (default
                                   agent-testing): the organization key (LANGFUSE_* or LANGFUSE_ORG_*,
                                   for the usage and skills sidecar) and LANGFUSE_GATEWAY_KEY
@@ -49,13 +54,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_tasks
+import mcp_cost
 import skill_sources
 
 DATASETS_DIR = ROOT / "datasets"
 # Datasets whose tasks are committed as Harbor tasks in datasets/<dataset>/<slug>/.
 COMMITTED = ("discovery", "usage")
 # Datasets whose tasks scripts/build_tasks.py builds from catalogs for each job.
-BUILT = build_tasks.SUITES
+BUILT = (*build_tasks.SUITES, mcp_cost.SUITE)
 DATASETS = (*COMMITTED, *BUILT)
 
 
@@ -136,6 +142,10 @@ def main() -> int:
                    help="how the agent reaches Langfuse (usage: required; skills: default env)")
     p.add_argument("--set", help="skills: which set, e.g. prompt-migration")
     p.add_argument("--skill", help="skill to install: langfuse:<name>[@<label>|@v<N>], <org>/<repo>[@<ref>] or ./path")
+    p.add_argument("--ttl-ms", type=int,
+                   help="mcp-cost: ttlMs the agent is sent on MCP list results (default: the server's own value)")
+    p.add_argument("--mcp-tools", default="bench",
+                   help="mcp-cost: tools the agent sees: bench (the benchmark's scope), all, or a comma list")
     p.add_argument("--tasks", nargs="+", help="task slugs to run (default: all)")
     p.add_argument("--attempts", type=int, default=1)
     p.add_argument("--concurrency", "-n", type=int, default=4)
@@ -159,6 +169,17 @@ def main() -> int:
         args.access = args.access or "env"
     elif args.set:
         p.error("--set applies to the skills dataset")
+    if args.dataset == mcp_cost.SUITE:
+        if args.access not in (None, "mcp") or args.skill:
+            p.error("mcp-cost runs with MCP access and no skill")
+        args.access = "mcp"
+        if args.ttl_ms is not None and args.ttl_ms < 0:
+            p.error("--ttl-ms must be 0 or more")
+        unknown = sorted(set(args.tasks or []) - set(mcp_cost.slugs()))
+        if unknown:
+            p.error(f"unknown task(s) {', '.join(unknown)} in suites/mcp-cost/catalog.json")
+    elif args.ttl_ms is not None or args.mcp_tools != "bench":
+        p.error("--ttl-ms and --mcp-tools apply to the mcp-cost dataset")
     if args.tasks and args.dataset in COMMITTED:
         unknown = sorted(set(args.tasks) - {t.name for t in task_dirs(args.dataset)})
         if unknown:
@@ -171,7 +192,10 @@ def main() -> int:
     spec = args.skill or (DEFAULT_SKILL if args.access == "skill" else None)
     skill = skill_sources.resolve(spec) if spec else None
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M")
-    parts = [args.set, args.agent, args.access if args.dataset != "skills" else None]
+    parts = [args.set, args.agent, args.access if args.dataset not in BUILT else None]
+    if args.dataset == mcp_cost.SUITE:
+        parts.append("live" if args.ttl_ms is None else f"ttl{args.ttl_ms}")
+        parts.append(None if args.mcp_tools == "bench" else "all-tools" if args.mcp_tools == "all" else "custom-tools")
     if args.dataset == "skills":
         parts.append(skill_sources.tag_slug(skill.tag) if skill else "baseline")
     variant = "-".join(filter(None, parts))
@@ -183,7 +207,10 @@ def main() -> int:
     tasks_dir = None
     if args.dataset in BUILT:
         tasks_dir = ROOT / "build/runs" / job_name
-        build_tasks.build_suite(args.dataset, tasks_dir)
+        if args.dataset == mcp_cost.SUITE:
+            mcp_cost.build_suite(tasks_dir, args.ttl_ms, args.mcp_tools)
+        else:
+            build_tasks.build_suite(args.dataset, tasks_dir)
     cfg = job_config(args, job_name, skill.source if skill else None, tasks_dir)
     cfg_path = ROOT / "build/configs" / f"{job_name}.json"
     cfg_path.parent.mkdir(parents=True, exist_ok=True)
@@ -196,6 +223,9 @@ def main() -> int:
     metadata = {"harbor_job": job_name, "harbor_suite": args.dataset, "harbor_set": args.set or "",
                 "harbor_agent": agents, "harbor_access": args.access or "",
                 "harbor_skill": skill.tag if skill else ("none" if args.dataset == "skills" else "")}
+    if args.dataset == mcp_cost.SUITE:
+        metadata.update(mcp_ttl_ms="live" if args.ttl_ms is None else str(args.ttl_ms), 
+                        mcp_tools=args.mcp_tools if args.mcp_tools in ("bench", "all") else "custom")
     env = {k: v for k, v in os.environ.items() if k not in PROVIDER_VARS}
     # The Langfuse key on this machine is for the results plugin. On Modal, Harbor would forward
     # host values of the LANGFUSE_* names the compose files use and they would win over the Modal
