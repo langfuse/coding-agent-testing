@@ -144,7 +144,7 @@ python scripts/run_suite.py mcp-cost --agent claude-code --ttl-ms 3600000    # s
 
 One job runs one agent (and one access mode or skill), so jobs stay comparable by name. `run_suite.py` points Harbor at the dataset's tasks (discovery and usage: the committed tasks in `datasets/`; skills and mcp-cost: built into `build/runs/<job>/` for each job), writes the Harbor job config to `build/configs/` and runs `harbor run` with the Langfuse plugin, which tags every trace with the job name. Options: `--model`, `--tasks`, `--attempts`, `-n` (concurrency), `--env docker`, `--job-name`, `--dry-run`.
 
-`mcp-cost` needs a key of its seeded project (`MCP_COST_LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY`) and takes `--ttl-ms` and `--mcp-tools`; compare two jobs with `python scripts/mcp_cost.py compare jobs/<a> jobs/<b>`. See [`suites/mcp-cost`](suites/mcp-cost/).
+`mcp-cost` needs a key of its seeded project (`MCP_COST_LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY`) and takes `--ttl-ms`, `--mcp-tools` and `--langfuse-pr <number>` (run against the preview deployment of a Langfuse pull request); compare two jobs with `python scripts/mcp_cost.py compare jobs/<a> jobs/<b>`. See [`suites/mcp-cost`](suites/mcp-cost/).
 
 `--skill` installs a skill for the agent: a version managed in [Langfuse skill management](https://langfuse.com/docs/skill-management/overview) (`langfuse:<name>@<label>` or `@v<N>`), a GitHub source (`langfuse/skills@<ref>`) or a local folder. See [`suites/skills`](suites/skills/).
 

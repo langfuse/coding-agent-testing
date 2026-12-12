@@ -146,6 +146,9 @@ def main() -> int:
                    help="mcp-cost: ttlMs the agent is sent on MCP list results (default: the server's own value)")
     p.add_argument("--mcp-tools", default="bench",
                    help="mcp-cost: tools the agent sees: bench (the benchmark's scope), all, or a comma list")
+    p.add_argument("--langfuse-pr", type=int,
+                   help="mcp-cost: run against the preview deployment of this Langfuse pull request, "
+                        "seeded with `mcp_cost.py seed --langfuse-pr`, instead of Langfuse Cloud")
     p.add_argument("--tasks", nargs="+", help="task slugs to run (default: all)")
     p.add_argument("--attempts", type=int, default=1)
     p.add_argument("--concurrency", "-n", type=int, default=4)
@@ -178,8 +181,8 @@ def main() -> int:
         unknown = sorted(set(args.tasks or []) - set(mcp_cost.slugs()))
         if unknown:
             p.error(f"unknown task(s) {', '.join(unknown)} in suites/mcp-cost/catalog.json")
-    elif args.ttl_ms is not None or args.mcp_tools != "bench":
-        p.error("--ttl-ms and --mcp-tools apply to the mcp-cost dataset")
+    elif args.ttl_ms is not None or args.mcp_tools != "bench" or args.langfuse_pr:
+        p.error("--ttl-ms, --mcp-tools and --langfuse-pr apply to the mcp-cost dataset")
     if args.tasks and args.dataset in COMMITTED:
         unknown = sorted(set(args.tasks) - {t.name for t in task_dirs(args.dataset)})
         if unknown:
@@ -194,6 +197,7 @@ def main() -> int:
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M")
     parts = [args.set, args.agent, args.access if args.dataset not in BUILT else None]
     if args.dataset == mcp_cost.SUITE:
+        parts.append(f"pr{args.langfuse_pr}" if args.langfuse_pr else None)
         parts.append("live" if args.ttl_ms is None else f"ttl{args.ttl_ms}")
         parts.append(None if args.mcp_tools == "bench" else "all-tools" if args.mcp_tools == "all" else "custom-tools")
     if args.dataset == "skills":
@@ -224,8 +228,9 @@ def main() -> int:
                 "harbor_agent": agents, "harbor_access": args.access or "",
                 "harbor_skill": skill.tag if skill else ("none" if args.dataset == "skills" else "")}
     if args.dataset == mcp_cost.SUITE:
-        metadata.update(mcp_ttl_ms="live" if args.ttl_ms is None else str(args.ttl_ms), 
-                        mcp_tools=args.mcp_tools if args.mcp_tools in ("bench", "all") else "custom")
+        metadata.update(mcp_ttl_ms="live" if args.ttl_ms is None else str(args.ttl_ms),
+                        mcp_tools=args.mcp_tools if args.mcp_tools in ("bench", "all") else "custom",
+                        langfuse_pr=str(args.langfuse_pr or ""))
     env = {k: v for k, v in os.environ.items() if k not in PROVIDER_VARS}
     # The Langfuse key on this machine is for the results plugin. On Modal, Harbor would forward
     # host values of the LANGFUSE_* names the compose files use and they would win over the Modal
@@ -249,6 +254,15 @@ def main() -> int:
         "LANGFUSE_MCP_TOKEN": base64.b64encode(":".join(PLACEHOLDER).encode()).decode(),
         "PYTHONPATH": os.pathsep.join(filter(None, [str(ROOT / "harbor_plugins"), os.environ.get("PYTHONPATH")])),
     }
+    if args.langfuse_pr:
+        # The mcp-proxy sidecar reads its upstream from these; Harbor forwards them to the sandbox.
+        if args.dry_run:
+            target = {"base_url": mcp_cost.PREVIEW_URL.format(pr=args.langfuse_pr)}
+        else:
+            target = mcp_cost.preview(args.langfuse_pr)
+            env.update(MCP_COST_LANGFUSE_BASE_URL=target["base_url"], MCP_COST_LANGFUSE_PUBLIC_KEY=target["public_key"],
+                       MCP_COST_LANGFUSE_SECRET_KEY=target["secret_key"])
+        print(f"Langfuse PR {args.langfuse_pr}: {target['base_url']}")
     # harbor next to this Python (an unactivated venv), else from PATH.
     local = Path(sys.executable).parent / "harbor"
     harbor = str(local) if local.exists() else "harbor"
