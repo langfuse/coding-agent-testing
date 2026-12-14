@@ -101,7 +101,8 @@ def gateway_key() -> str:
 def agent_config(agent: str, model: str, access: str | None, skill: str | None) -> dict:
     env: dict[str, str] = {}
     if agent == HALO:
-        return {"import_path": "halo_agent:HaloAgent", "model_name": model}
+        # The name labels the results (experiment run, trace); Harbor loads the class from import_path.
+        return {"name": HALO, "import_path": "halo_agent:HaloAgent", "model_name": model}
     if agent == "claude-code":
         env.update(ANTHROPIC_BASE_URL=f"{PROXY}/anthropic", ANTHROPIC_API_KEY="placeholder")
     elif agent == "codex":

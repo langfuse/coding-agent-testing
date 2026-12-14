@@ -224,7 +224,7 @@ def test_run_suite_runs_halo_on_mcp_cost_in_a_preview_only():
     cfg = json.loads(path.read_text())
     path.unlink()
     assert job.startswith("mcp-cost-halo-pr123-2")
-    assert cfg["agents"] == [{"import_path": "halo_agent:HaloAgent", "model_name": "anthropic/claude-opus-5-5"}]
+    assert cfg["agents"] == [{"name": "halo", "import_path": "halo_agent:HaloAgent", "model_name": "anthropic/claude-opus-5-5"}]
     assert cfg["n_concurrent_trials"] == 4 and "concurrency 8 lowered to 4" in done.stdout
     for args in (["mcp-cost", "--agent", "halo"], ["discovery", "--agent", "halo"],
                  ["mcp-cost", "--agent", "halo", "--langfuse-pr", "123", "--ttl-ms", "0"]):
