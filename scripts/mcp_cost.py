@@ -5,17 +5,17 @@
     # Only to seed a new Langfuse project (the committed catalog matches the seeded one):
     python scripts/mcp_cost.py prepare [--anchor <UTC time>]   # fetch the benchmark, build fixture and answer key
     python scripts/mcp_cost.py seed --project-id <id>          # import the fixture into a Langfuse project
-    python scripts/mcp_cost.py catalog                         # rewrite suites/mcp-cost/ for that fixture
+    python scripts/mcp_cost.py catalog                         # rewrite datasets/mcp-cost/ for that fixture
 
 The benchmark (https://github.com/braintrustdata/mcp-trace-query, CC BY-NC-SA 4.0) asks 20
 trace-investigation questions over 4,000 public tau2-bench conversations and scores the
-answers against the exports. suites/mcp-cost/ holds what a run needs, adapted from it
+answers against the exports. datasets/mcp-cost/ holds what a run needs, adapted from it
 under the same license: the questions with the benchmark's prompt wording, the answer key,
 the tool scope (catalog.json) and the scorer (tau2_investigation_cases.py, unchanged).
 ``run_suite.py mcp-cost`` builds the Harbor tasks for each job from that catalog.
 
 Seeding uses the benchmark's own code: ``prepare`` clones it at the commit pinned in
-suites/mcp-cost/upstream.json into build/mcp-cost/ (gitignored).
+datasets/mcp-cost/upstream.json into build/mcp-cost/ (gitignored).
 
 What this repo adds is the Harbor wrapping: the agent reaches the live Langfuse MCP server
 of the seeded project through sidecars/mcp-proxy, which can replace the ``ttlMs`` caching
@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_tasks
 
 SUITE = "mcp-cost"
-SUITE_DIR = ROOT / "suites" / SUITE
+SUITE_DIR = ROOT / "datasets" / SUITE
 PIN = SUITE_DIR / "upstream.json"
 CATALOG = SUITE_DIR / "catalog.json"
 SCORER = "tau2_investigation_cases.py"
@@ -289,7 +289,7 @@ def fixture_info() -> dict:
 
 
 def write_catalog() -> None:
-    """Rewrite suites/mcp-cost/ from the prepared fixture: questions, answer key, tool scope, scorer."""
+    """Rewrite datasets/mcp-cost/ from the prepared fixture: questions, answer key, tool scope, scorer."""
     info_path = FIXTURE / "fixture-info.json"
     if not info_path.exists():
         raise SystemExit(f"{info_path} is missing: run `python scripts/mcp_cost.py prepare` first")
@@ -529,7 +529,7 @@ def main() -> int:
     p.add_argument("--new-project", action="store_true",
                    help="with --langfuse-pr: start over in a further project, after an import that failed part of the way")
     p.add_argument("--wait-minutes", type=int, default=45, help="how long to wait for the data to become queryable")
-    sub.add_parser("catalog", help="rewrite suites/mcp-cost/ from the prepared fixture")
+    sub.add_parser("catalog", help="rewrite datasets/mcp-cost/ from the prepared fixture")
     p = sub.add_parser("compare", help="compare jobs: tokens, cost, accuracy and MCP traffic")
     p.add_argument("jobs", nargs="+", type=Path)
     p.add_argument("--by-task", action="store_true")

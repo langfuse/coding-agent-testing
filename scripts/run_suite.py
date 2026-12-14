@@ -194,7 +194,7 @@ def main() -> int:
             p.error("--ttl-ms must be 0 or more")
         unknown = sorted(set(args.tasks or []) - set(mcp_cost.slugs()))
         if unknown:
-            p.error(f"unknown task(s) {', '.join(unknown)} in suites/mcp-cost/catalog.json")
+            p.error(f"unknown task(s) {', '.join(unknown)} in datasets/mcp-cost/catalog.json")
     elif args.ttl_ms is not None or args.mcp_tools != "bench" or args.langfuse_pr:
         p.error("--ttl-ms, --mcp-tools and --langfuse-pr apply to the mcp-cost dataset")
     if args.agent == HALO and args.dataset != mcp_cost.SUITE:

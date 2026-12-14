@@ -5,9 +5,9 @@ Harbor datasets that test how coding agents discover and use Langfuse and agent 
 | Dataset | Question | Tasks |
 |---|---|---|
 | [`discovery`](datasets/discovery/) | Do agents find and choose Langfuse when nobody names it? | 25 unbranded prompts on vendor-free fixtures |
-| [`skills`](suites/skills/) | Does a skill version change what agents do? | 93 items in 4 datasets (one per set), run with and without a skill |
+| [`skills`](datasets/skills/) | Does a skill version change what agents do? | 93 items in 4 datasets (one per set), run with and without a skill |
 | [`usage`](datasets/usage/) | How well do agents operate a real Langfuse project? | 12 read, write and code tasks on a seeded project |
-| [`mcp-cost`](suites/mcp-cost/) | What does answering trace questions through the Langfuse MCP server cost, and does a server change make it cheaper? | 20 questions on 4,000 seeded conversations, adapted from Braintrust's MCP cost-per-task benchmark (CC BY-NC-SA 4.0) |
+| [`mcp-cost`](datasets/mcp-cost/) | What does answering trace questions through the Langfuse MCP server cost, and does a server change make it cheaper? | 20 questions on 4,000 seeded conversations, adapted from Braintrust's MCP cost-per-task benchmark (CC BY-NC-SA 4.0) |
 
 Every trial runs in a [Harbor](https://github.com/harbor-framework/harbor) sandbox on Modal (or Docker) and is graded by the task's own verifier.
 After each trial, the [Langfuse plugin for Harbor](https://github.com/langfuse/harbor-observability-plugin), set up for these datasets in [`harbor_plugins/agent_testing_langfuse.py`](harbor_plugins/agent_testing_langfuse.py), sends the agent's trajectory to Langfuse as one trace with the trial's results as scores. Each job becomes an experiment run on the Langfuse dataset `agent-testing/<dataset>`, so jobs compare task by task.
@@ -144,11 +144,11 @@ python scripts/run_suite.py mcp-cost --agent claude-code --ttl-ms 3600000    # s
 
 One job runs one agent (and one access mode or skill), so jobs stay comparable by name. `run_suite.py` points Harbor at the dataset's tasks (discovery and usage: the committed tasks in `datasets/`; skills and mcp-cost: built into `build/runs/<job>/` for each job), writes the Harbor job config to `build/configs/` and runs `harbor run` with the Langfuse plugin, which tags every trace with the job name. Options: `--model`, `--tasks`, `--attempts`, `-n` (concurrency), `--env docker`, `--job-name`, `--dry-run`.
 
-`mcp-cost` needs a key of its seeded project (`MCP_COST_LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY`) and takes `--ttl-ms`, `--mcp-tools` and `--langfuse-pr <number>` (run against the preview deployment of a Langfuse pull request); compare two jobs with `python scripts/mcp_cost.py compare jobs/<a> jobs/<b>`. See [`suites/mcp-cost`](suites/mcp-cost/).
+`mcp-cost` needs a key of its seeded project (`MCP_COST_LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY`) and takes `--ttl-ms`, `--mcp-tools` and `--langfuse-pr <number>` (run against the preview deployment of a Langfuse pull request); compare two jobs with `python scripts/mcp_cost.py compare jobs/<a> jobs/<b>`. See [`datasets/mcp-cost`](datasets/mcp-cost/).
 
-`--agent halo` asks [Halo](suites/mcp-cost/README.md#halo-the-in-app-assistant), the Langfuse in-app assistant, the mcp-cost questions inside a pull request preview: `python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr <number>`.
+`--agent halo` asks [Halo](datasets/mcp-cost/README.md#halo-the-in-app-assistant), the Langfuse in-app assistant, the mcp-cost questions inside a pull request preview: `python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr <number>`.
 
-`--skill` installs a skill for the agent: a version managed in [Langfuse skill management](https://langfuse.com/docs/skill-management/overview) (`langfuse:<name>@<label>` or `@v<N>`), a GitHub source (`langfuse/skills@<ref>`) or a local folder. See [`suites/skills`](suites/skills/).
+`--skill` installs a skill for the agent: a version managed in [Langfuse skill management](https://langfuse.com/docs/skill-management/overview) (`langfuse:<name>@<label>` or `@v<N>`), a GitHub source (`langfuse/skills@<ref>`) or a local folder. See [`datasets/skills`](datasets/skills/).
 
 | Access mode | What the agent gets |
 |---|---|
@@ -203,7 +203,7 @@ The judge is the same as for skills ([prompt](datasets/discovery/gen-sel-01/test
 | `used_correctly` | judge: the expected tool is used the expected way |
 | `judge_ok` | the judge returned a valid verdict |
 
-The judge is `claude-sonnet-5-5` through the same gateway ([prompt](verifiers/skills/judge_prompt.md)). Set `JUDGE_MODEL` to change it; keep it fixed within a comparison. Full details are in [`suites/skills`](suites/skills/README.md#metrics-verifier).
+The judge is `claude-sonnet-5-5` through the same gateway ([prompt](verifiers/skills/judge_prompt.md)). Set `JUDGE_MODEL` to change it; keep it fixed within a comparison. Full details are in [`datasets/skills`](datasets/skills/README.md#metrics-verifier).
 
 ### Usage metrics ([verifier](datasets/usage/orient-project-overview/tests/verify.py))
 
@@ -256,7 +256,7 @@ To add or change a task:
 
 Skills tasks are built for each job by [`scripts/build_tasks.py`](scripts/build_tasks.py) from the set's catalog, the shared sidecars and verifier, and a fixture.
 
-1. Add an item to `suites/skills/<set>/catalog.json`: `id` (a UUID), `input.prompt`, `expected_output` and `metadata` (`slug`, `intent`, `product_area`, optional `fixture`). Items can specify `contains`, `answer`, `rubric`, `tool`, `invoked_reference_file` and notes.
+1. Add an item to `datasets/skills/<set>/catalog.json`: `id` (a UUID), `input.prompt`, `expected_output` and `metadata` (`slug`, `intent`, `product_area`, optional `fixture`). Items can specify `contains`, `answer`, `rubric`, `tool`, `invoked_reference_file` and notes.
 2. A new fixture goes in `fixtures/workspaces/skills/<name>`. Never edit an existing `-vN` folder: copy it to the next version and point the items at it.
 3. Run `python scripts/build_tasks.py` and `pytest`, then run the task with `--tasks <slug>`.
 
@@ -265,8 +265,8 @@ Skills tasks are built for each job by [`scripts/build_tasks.py`](scripts/build_
 ```
 datasets/<dataset>/<slug>/    discovery and usage: the committed Harbor tasks, each self-contained
 datasets/<dataset>/README.md  what the dataset measures and how it is graded
-suites/skills/<set>/          skills: task definitions (catalog.json per set)
-suites/mcp-cost/              mcp-cost: questions, answer key and scorer, adapted from Braintrust's benchmark under CC BY-NC-SA 4.0
+datasets/skills/<set>/        skills: task definitions (catalog.json per set), built into Harbor tasks for each job
+datasets/mcp-cost/            mcp-cost: questions, answer key and scorer, adapted from Braintrust's benchmark under CC BY-NC-SA 4.0
 fixtures/workspaces/          skills: starting workspaces, copied to /app
 fixtures/langfuse/            skills: seed module the langfuse sidecar loads (skills projects start empty)
 sidecars/model-proxy/         skills: agent -> AI Gateway (or provider API); holds the key
