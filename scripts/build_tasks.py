@@ -1,9 +1,9 @@
-"""Build the skills suite's Harbor tasks from its catalogs.
+"""Build the skills dataset's Harbor tasks from its catalogs.
 
     python scripts/build_tasks.py           # -> build/tasks/skills/<set>/
 
-The discovery and usage suites are not built: their tasks are committed under
-datasets/. Skills has one catalog per set (suites/skills/<set>/catalog.json ->
+The discovery and usage datasets are not built: their tasks are committed under
+datasets/. Skills has one catalog per set (datasets/skills/<set>/catalog.json ->
 build/tasks/skills/<set>/).
 
 One task per catalog item:
@@ -20,7 +20,7 @@ One task per catalog item:
       tests/                verifier image: never enters the agent's container
         Dockerfile, test.sh, verify.py, common/, expected.json, fixture_manifest.json
 
-Generated tasks are not committed. Rebuild after changing anything under suites/,
+Generated tasks are not committed. Rebuild after changing a catalog under datasets/,
 fixtures/, sidecars/ or verifiers/.
 """
 
@@ -134,14 +134,14 @@ def toml_value(value) -> str:
 
 def sets(suite: str) -> list[str | None]:
     """The suite's sets: [None] for a single-catalog suite, else the set names."""
-    root = ROOT / "suites" / suite
+    root = ROOT / "datasets" / suite
     if (root / "catalog.json").exists():
         return [None]
     return sorted(p.parent.name for p in root.glob("*/catalog.json"))
 
 
 def load_catalog(suite: str, set_name: str | None = None) -> dict:
-    path = ROOT / "suites" / suite / (f"{set_name}/catalog.json" if set_name else "catalog.json")
+    path = ROOT / "datasets" / suite / (f"{set_name}/catalog.json" if set_name else "catalog.json")
     catalog = json.loads(path.read_text())
     slugs = [i["metadata"]["slug"] for i in catalog["items"]]
     if len(set(slugs)) != len(slugs):

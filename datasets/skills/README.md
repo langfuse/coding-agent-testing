@@ -63,7 +63,7 @@ configured".
 
 ## Add an item or a set
 
-Add the item to `suites/skills/<set>/catalog.json` with a unique `slug` (sets use a
+Add the item to `datasets/skills/<set>/catalog.json` with a unique `slug` (sets use a
 prefix: `ref-`, `v4-`, `instr-`, `pm-`). A new set is a new folder with a
 `catalog.json`. `expected_output` can use any of `contains`, `answer`, `rubric`, `tool`,
 `invoked_reference_file` and free-text notes.
