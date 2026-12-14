@@ -6,6 +6,7 @@
     python scripts/run_suite.py usage --agent claude-code --access mcp --tasks debug-refund-failures
     python scripts/run_suite.py mcp-cost --agent claude-code                          # the live MCP server
     python scripts/run_suite.py mcp-cost --agent claude-code --ttl-ms 3600000         # same, ttlMs replaced
+    python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr 123               # Halo, in a PR preview
 
 --skill takes a Langfuse-managed skill (langfuse:<name>[@<label>|@v<N>]), a GitHub
 source (langfuse/skills@<ref>) or a local folder; see scripts/skill_sources.py.
@@ -73,7 +74,13 @@ PROXY = "http://model-proxy:8080"
 LANGFUSE_URL = "http://langfuse:3000"
 PLACEHOLDER = ("pk-lf-sandbox", "sk-lf-sandbox")
 DEFAULT_SKILL = "langfuse/skills"  # usage --access skill without --skill
-DEFAULT_MODELS = {"claude-code": "anthropic/claude-sonnet-5-5", "codex": "openai/gpt-5.5"}
+DEFAULT_MODELS = {"claude-code": "anthropic/claude-sonnet-5-5", "codex": "openai/gpt-5.5",
+                  # Halo runs on its deployment's model; this only labels the results (--model).
+                  "halo": "anthropic/claude-opus-5-5"}
+# Halo, the Langfuse in-app assistant: runs inside a Langfuse deployment (harbor_plugins/halo_agent.py).
+HALO = "halo"
+# Langfuse caps a user's active Halo runs at 5.
+HALO_MAX_CONCURRENCY = 4
 ACCESS_MODES = ("env", "mcp", "skill")
 
 
@@ -93,6 +100,8 @@ def gateway_key() -> str:
 
 def agent_config(agent: str, model: str, access: str | None, skill: str | None) -> dict:
     env: dict[str, str] = {}
+    if agent == HALO:
+        return {"import_path": "halo_agent:HaloAgent", "model_name": model}
     if agent == "claude-code":
         env.update(ANTHROPIC_BASE_URL=f"{PROXY}/anthropic", ANTHROPIC_API_KEY="placeholder")
     elif agent == "codex":
@@ -176,6 +185,10 @@ def main() -> int:
         if args.access not in (None, "mcp") or args.skill:
             p.error("mcp-cost runs with MCP access and no skill")
         args.access = "mcp"
+        if args.agent == HALO and not args.langfuse_pr:
+            p.error("--agent halo needs --langfuse-pr: Halo runs in the preview deployment of a Langfuse pull request")
+        if args.agent == HALO and (args.ttl_ms is not None or args.mcp_tools != "bench"):
+            p.error("--ttl-ms and --mcp-tools do not apply to halo: it calls Langfuse's MCP tools inside the deployment")
         if args.ttl_ms is not None and args.ttl_ms < 0:
             p.error("--ttl-ms must be 0 or more")
         unknown = sorted(set(args.tasks or []) - set(mcp_cost.slugs()))
@@ -183,6 +196,11 @@ def main() -> int:
             p.error(f"unknown task(s) {', '.join(unknown)} in suites/mcp-cost/catalog.json")
     elif args.ttl_ms is not None or args.mcp_tools != "bench" or args.langfuse_pr:
         p.error("--ttl-ms, --mcp-tools and --langfuse-pr apply to the mcp-cost dataset")
+    if args.agent == HALO and args.dataset != mcp_cost.SUITE:
+        p.error("--agent halo runs the mcp-cost dataset only")
+    if args.agent == HALO and args.concurrency > HALO_MAX_CONCURRENCY:
+        print(f"halo: concurrency {args.concurrency} lowered to {HALO_MAX_CONCURRENCY} (active runs per user)")
+        args.concurrency = HALO_MAX_CONCURRENCY
     if args.tasks and args.dataset in COMMITTED:
         unknown = sorted(set(args.tasks) - {t.name for t in task_dirs(args.dataset)})
         if unknown:
@@ -198,7 +216,7 @@ def main() -> int:
     parts = [args.set, args.agent, args.access if args.dataset not in BUILT else None]
     if args.dataset == mcp_cost.SUITE:
         parts.append(f"pr{args.langfuse_pr}" if args.langfuse_pr else None)
-        parts.append("live" if args.ttl_ms is None else f"ttl{args.ttl_ms}")
+        parts.append(None if args.agent == HALO else "live" if args.ttl_ms is None else f"ttl{args.ttl_ms}")
         parts.append(None if args.mcp_tools == "bench" else "all-tools" if args.mcp_tools == "all" else "custom-tools")
     if args.dataset == "skills":
         parts.append(skill_sources.tag_slug(skill.tag) if skill else "baseline")
@@ -223,9 +241,8 @@ def main() -> int:
         cfg_path.with_suffix(".skill.json").write_text(json.dumps(skill.info, indent=2))
         print(f"skill {skill.tag}")
 
-    agents = ";".join(a["name"] for a in cfg.get("agents", []))
     metadata = {"harbor_job": job_name, "harbor_suite": args.dataset, "harbor_set": args.set or "",
-                "harbor_agent": agents, "harbor_access": args.access or "",
+                "harbor_agent": args.agent, "harbor_access": args.access or "",
                 "harbor_skill": skill.tag if skill else ("none" if args.dataset == "skills" else "")}
     if args.dataset == mcp_cost.SUITE:
         metadata.update(mcp_ttl_ms="live" if args.ttl_ms is None else str(args.ttl_ms),
@@ -262,6 +279,8 @@ def main() -> int:
             target = mcp_cost.preview(args.langfuse_pr)
             env.update(MCP_COST_LANGFUSE_BASE_URL=target["base_url"], MCP_COST_LANGFUSE_PUBLIC_KEY=target["public_key"],
                        MCP_COST_LANGFUSE_SECRET_KEY=target["secret_key"])
+            if args.agent == HALO:
+                env.update(mcp_cost.halo_env(target))
         print(f"Langfuse PR {args.langfuse_pr}: {target['base_url']}")
     # harbor next to this Python (an unactivated venv), else from PATH.
     local = Path(sys.executable).parent / "harbor"
