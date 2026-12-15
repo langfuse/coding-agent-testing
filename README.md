@@ -142,6 +142,7 @@ python scripts/run_suite.py usage --agent claude-code --access skill
 python scripts/run_suite.py mcp-cost --agent claude-code                     # the live MCP server
 python scripts/run_suite.py mcp-cost --agent claude-code --ttl-ms 3600000    # same, with ttlMs replaced
 python scripts/run_suite.py langfuse-knowledge --agent ask-ai                # Ask AI, the docs assistant
+python scripts/run_suite.py langfuse-knowledge --agent ask-ai --ask-ai-site  # same, through langfuse.com's chat route
 python scripts/run_suite.py langfuse-knowledge --agent halo --langfuse-pr <number>
 ```
 
@@ -151,7 +152,7 @@ One job runs one agent (and one access mode or skill), so jobs stay comparable b
 
 `--agent halo` asks [Halo](datasets/mcp-cost/README.md#halo-the-in-app-assistant), the Langfuse in-app assistant, the mcp-cost or langfuse-knowledge questions inside a pull request preview: `python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr <number>`.
 
-`--agent ask-ai` asks Ask AI, the docs assistant on langfuse.com (hosted by Inkeep), the [langfuse-knowledge](datasets/langfuse-knowledge/) questions. It needs `INKEEP_API_KEY`, or a proxy that adds it.
+`--agent ask-ai` asks Ask AI, the docs assistant on langfuse.com (hosted by Inkeep), the [langfuse-knowledge](datasets/langfuse-knowledge/) questions. It needs `INKEEP_API_KEY`, or a proxy that adds it. With `--ask-ai-site [URL]` the questions go through the chat route of the docs site instead (default `https://langfuse.com`, or a local `pnpm dev` of [langfuse-docs](https://github.com/langfuse/langfuse-docs)), so the answer comes from the model and rules the site uses; that needs no key.
 
 `--skill` installs a skill for the agent: a version managed in [Langfuse skill management](https://langfuse.com/docs/skill-management/overview) (`langfuse:<name>@<label>` or `@v<N>`), a GitHub source (`langfuse/skills@<ref>`) or a local folder. See [`datasets/skills`](datasets/skills/).
 

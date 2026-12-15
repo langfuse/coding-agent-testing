@@ -8,6 +8,7 @@
     python scripts/run_suite.py mcp-cost --agent claude-code --ttl-ms 3600000         # same, ttlMs replaced
     python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr 123               # Halo, in a PR preview
     python scripts/run_suite.py langfuse-knowledge --agent ask-ai                     # Ask AI, the docs assistant
+    python scripts/run_suite.py langfuse-knowledge --agent ask-ai --ask-ai-site       # same, as langfuse.com asks it
     python scripts/run_suite.py langfuse-knowledge --agent halo --langfuse-pr 123
 
 --skill takes a Langfuse-managed skill (langfuse:<name>[@<label>|@v<N>]), a GitHub
@@ -87,6 +88,9 @@ HALO = "halo"
 HALO_MAX_CONCURRENCY = 4
 # Ask AI, the docs assistant on langfuse.com, hosted by Inkeep (harbor_plugins/ask_ai_agent.py).
 ASK_AI = "ask-ai"
+# --ask-ai-site: ask through the docs site's chat route, which picks the model and adds its rules.
+ASK_AI_SITE = "https://langfuse.com"
+ASK_AI_SITE_MODEL = "langfuse-docs/docs-site"
 KNOWLEDGE = "langfuse-knowledge"
 # Datasets Halo can run: it needs a pull request preview (--langfuse-pr).
 HALO_DATASETS = (mcp_cost.SUITE, KNOWLEDGE)
@@ -170,6 +174,9 @@ def main() -> int:
     p.add_argument("--langfuse-pr", type=int,
                    help="mcp-cost: run against the preview deployment of this Langfuse pull request, "
                         "seeded with `mcp_cost.py seed --langfuse-pr`, instead of Langfuse Cloud")
+    p.add_argument("--ask-ai-site", nargs="?", const=ASK_AI_SITE, metavar="URL",
+                   help=f"ask-ai: ask through the chat route of the docs site (default {ASK_AI_SITE}), "
+                        "as its visitors do, instead of Inkeep's API")
     p.add_argument("--tasks", nargs="+", help="task slugs to run (default: all)")
     p.add_argument("--attempts", type=int, default=1)
     p.add_argument("--concurrency", "-n", type=int, default=4)
@@ -214,6 +221,10 @@ def main() -> int:
         p.error("--agent halo needs --langfuse-pr: Halo runs in the preview deployment of a Langfuse pull request")
     if args.agent == ASK_AI and args.dataset != KNOWLEDGE:
         p.error(f"--agent ask-ai runs the {KNOWLEDGE} dataset only")
+    if args.ask_ai_site and args.agent != ASK_AI:
+        p.error("--ask-ai-site applies to --agent ask-ai")
+    if args.ask_ai_site and not args.model:
+        args.model = ASK_AI_SITE_MODEL
     if args.agent == HALO and args.concurrency > HALO_MAX_CONCURRENCY:
         print(f"halo: concurrency {args.concurrency} lowered to {HALO_MAX_CONCURRENCY} (active runs per user)")
         args.concurrency = HALO_MAX_CONCURRENCY
@@ -236,6 +247,8 @@ def main() -> int:
         parts.append(None if args.mcp_tools == "bench" else "all-tools" if args.mcp_tools == "all" else "custom-tools")
     if args.dataset == KNOWLEDGE and args.langfuse_pr:
         parts.append(f"pr{args.langfuse_pr}")
+    if args.ask_ai_site:
+        parts.append("site")
     if args.dataset == "skills":
         parts.append(skill_sources.tag_slug(skill.tag) if skill else "baseline")
     variant = "-".join(filter(None, parts))
@@ -268,7 +281,12 @@ def main() -> int:
                         langfuse_pr=str(args.langfuse_pr or ""))
     if args.dataset == KNOWLEDGE and args.langfuse_pr:
         metadata.update(langfuse_pr=str(args.langfuse_pr))
+    if args.ask_ai_site:
+        metadata.update(ask_ai_site=args.ask_ai_site.split("//")[-1].rstrip("/"))
     env = {k: v for k, v in os.environ.items() if k not in PROVIDER_VARS}
+    env.pop("ASK_AI_SITE_URL", None)
+    if args.ask_ai_site:
+        env["ASK_AI_SITE_URL"] = args.ask_ai_site
     # The Langfuse key on this machine is for the results plugin. On Modal, Harbor would forward
     # host values of the LANGFUSE_* names the compose files use and they would win over the Modal
     # secret's organization key, so the plugin gets it under RESULTS_LANGFUSE_* instead.
