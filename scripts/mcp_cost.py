@@ -208,6 +208,40 @@ def preview(pr: int, create: bool = False, new_project: bool = False) -> dict[st
 PREVIEW_DEMO_KEY = ("pk-lf-1234567890", "sk-lf-1234567890")
 
 
+# The demo project every preview is seeded with: where Halo is asked questions that need no project data.
+PREVIEW_DEMO_PROJECT = "llm-app"
+
+
+def preview_demo_project(pr: int) -> dict[str, str]:
+    """URL and demo project of a Langfuse pull request's preview deployment, for Halo runs that read no project data."""
+    import http.cookiejar
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    base = PREVIEW_URL.format(pr=pr)
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+    def call(path: str, form: dict | None = None):
+        data = urllib.parse.urlencode(form).encode() if form else None
+        with opener.open(urllib.request.Request(base + path, data=data), timeout=60) as response:
+            return json.load(response)
+
+    try:
+        call("/api/auth/callback/credentials", {
+            "csrfToken": call("/api/auth/csrf")["csrfToken"], "email": PREVIEW_LOGIN[0], "password": PREVIEW_LOGIN[1],
+            "json": "true"})
+        projects = [p for org in call("/api/auth/session")["user"]["organizations"] for p in org["projects"]]
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
+        raise SystemExit(
+            f"the preview of Langfuse PR {pr} does not answer at {base} ({error}). It needs the `preview` label "
+            "and a finished build, and previews are stopped at night and on weekends.") from error
+    if not projects:
+        raise SystemExit(f"the demo account has no project in the preview of PR {pr}")
+    project = next((p for p in projects if p["name"] == PREVIEW_DEMO_PROJECT), projects[0])
+    return {"base_url": base, "project_id": project["id"]}
+
+
 def halo_env(target: dict[str, str]) -> dict[str, str]:
     """What harbor_plugins/halo_agent.py needs to run Halo on the benchmark's project of a preview."""
     return {"HALO_HOST": target["base_url"], "HALO_EMAIL": PREVIEW_LOGIN[0], "HALO_PASSWORD": PREVIEW_LOGIN[1],

@@ -352,7 +352,7 @@ class HaloAgent(BaseAgent):
     async def setup(self, environment: BaseEnvironment) -> None:
         missing = [name for name in ENV if not os.environ.get(name)]
         if missing:
-            raise ValueError(f"Halo needs {', '.join(missing)}: run it with `run_suite.py mcp-cost --agent halo --langfuse-pr <n>`")
+            raise ValueError(f"Halo needs {', '.join(missing)}: run it with `run_suite.py <mcp-cost|langfuse-knowledge> --agent halo --langfuse-pr <n>`")
 
     async def run(self, instruction: str, environment: BaseEnvironment, context: AgentContext) -> None:
         keys = (os.environ.get("HALO_TRACES_PUBLIC_KEY"), os.environ.get("HALO_TRACES_SECRET_KEY"))

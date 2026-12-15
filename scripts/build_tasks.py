@@ -1,10 +1,11 @@
-"""Build the skills dataset's Harbor tasks from its catalogs.
+"""Build the Harbor tasks of the skills and langfuse-knowledge datasets from their catalogs.
 
-    python scripts/build_tasks.py           # -> build/tasks/skills/<set>/
+    python scripts/build_tasks.py           # -> build/tasks/skills/<set>/, build/tasks/langfuse-knowledge/
 
 The discovery and usage datasets are not built: their tasks are committed under
 datasets/. Skills has one catalog per set (datasets/skills/<set>/catalog.json ->
-build/tasks/skills/<set>/).
+build/tasks/skills/<set>/); langfuse-knowledge has one catalog
+(datasets/langfuse-knowledge/catalog.json -> build/tasks/langfuse-knowledge/).
 
 One task per catalog item:
 
@@ -35,12 +36,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ("skills",)
+SUITES = ("skills", "langfuse-knowledge")
 # Suites whose tasks get a fresh Langfuse project through the langfuse sidecar,
 # and the fixture it is seeded with ("none": an empty project).
 LANGFUSE_SEED = {"skills": "none"}
 # Suites whose verifier calls the judge model.
-JUDGED = {"skills"}
+JUDGED = {"skills", "langfuse-knowledge"}
 OUT = ROOT / "build/tasks"
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 FIXTURE_PART = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
