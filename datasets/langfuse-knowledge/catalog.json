@@ -1,0 +1,1537 @@
+{
+ "schema_version": 1,
+ "catalog_revision": "langfuse-knowledge-v1",
+ "description": "Langfuse Knowledge: 51 questions about Langfuse with reference answers, to test how well agents (Ask AI, Halo, coding agents) answer them.",
+ "items": [
+  {
+   "id": "24075bc7-aae6-5b4c-b5a2-51a7ab755fc3",
+   "input": {
+    "prompt": "How long does it take for traces to show up in Langfuse after my code runs?"
+   },
+   "expected_output": {
+    "reference_answer": "Usually within seconds of the SDK flushing. SDKs send data asynchronously in batches, so short-lived processes must flush before exit. If nothing appears after a few minutes, follow the missing-traces guide.",
+    "must_mention": [
+     "seconds after flush",
+     "SDK batches asynchronously",
+     "flush in short-lived processes"
+    ],
+    "must_not_say": [
+     "Traces are written synchronously",
+     "a fixed multi-minute delay is normal"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/how-long-until-traces-appear",
+     "https://langfuse.com/faq/all/missing-traces"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-001",
+    "product_area": "tracing",
+    "intent": "how-to",
+    "difficulty": "easy",
+    "source": "support+github",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "b2d83e01-3ddf-581a-9132-c2edc312bc59",
+   "input": {
+    "prompt": "My Langfuse traces from an AWS Lambda or Vercel function are missing or incomplete. What am I doing wrong?"
+   },
+   "expected_output": {
+    "reference_answer": "Serverless runtimes freeze before the SDK's background queue is sent. Call flush before the function returns; on Vercel and Cloudflare Workers wrap the flush in waitUntil.",
+    "must_mention": [
+     "call flush before exit",
+     "waitUntil on Vercel/Cloudflare"
+    ],
+    "must_not_say": [
+     "Increase a timeout on the Langfuse server"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/aws-lambda-and-serverless-functions"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-002",
+    "product_area": "tracing",
+    "intent": "troubleshooting",
+    "difficulty": "easy",
+    "source": "github",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "bda871a6-cd2f-57da-b6a9-d2f0d3e3c344",
+   "input": {
+    "prompt": "In Langfuse I can see user-feedback scores in the Scores tab, but the traces they point to do not exist. How can that happen?"
+   },
+   "expected_output": {
+    "reference_answer": "A score is its own record and can be ingested without, or before, its trace. A visible score does not prove the trace was ingested, so check the tracing path (flush, credentials, sampling, deletion or retention).",
+    "must_mention": [
+     "scores are independent records",
+     "score presence does not prove trace ingestion"
+    ],
+    "must_not_say": [
+     "Langfuse deletes traces that have scores"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/missing-traces",
+     "https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-004",
+    "product_area": "tracing",
+    "intent": "troubleshooting",
+    "difficulty": "medium",
+    "source": "support",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "3d1864cd-0568-5efe-86b3-ca965edb8107",
+   "input": {
+    "prompt": "How do I search trace content in Langfuse with boolean operators, for example content:(A OR B)?"
+   },
+   "expected_output": {
+    "reference_answer": "Grouped boolean expressions inside the content scope are not supported. Full-text search takes a keyword or phrase and can be combined with structured filters in the filter search bar; for OR, run separate searches.",
+    "must_mention": [
+     "no grouped OR inside content search",
+     "combine full-text with structured filters"
+    ],
+    "must_not_say": [
+     "Shows a working content:(A OR B) syntax"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/observability/features/full-text-search",
+     "https://langfuse.com/docs/observability/features/filter-search-bar"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-005",
+    "product_area": "tracing",
+    "intent": "does-langfuse-support",
+    "difficulty": "medium",
+    "source": "support",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15",
+    "special": "false-premise"
+   }
+  },
+  {
+   "id": "d6bf5d70-eba3-56c0-9728-67a2fadcf3bf",
+   "input": {
+    "prompt": "After upgrading to the Langfuse Python SDK v5, api.scores_v3 and api.legacy no longer exist. What do I use instead?"
+   },
+   "expected_output": {
+    "reference_answer": "Use api.scores.create (takes a list of scores) and api.scores.get_many. The v5 API client only contains the current public API, so api.legacy.* and api.ingestion were removed.",
+    "must_mention": [
+     "api.scores.create",
+     "api.scores.get_many",
+     "api.legacy and api.ingestion removed"
+    ],
+    "must_not_say": [
+     "Recommends api.scores_v3 or api.legacy"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/observability/sdk/upgrade-path/python-v4-to-v5",
+     "https://langfuse.com/faq/all/deprecated-api-migration"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-013",
+    "product_area": "sdk",
+    "intent": "troubleshooting",
+    "difficulty": "hard",
+    "source": "changelog",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "deprecated"
+   }
+  },
+  {
+   "id": "ef775dee-70c1-5922-8ae3-960cbbd73766",
+   "input": {
+    "prompt": "Does turning on Topics in Langfuse affect my Langfuse Cloud bill?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes. Each facet result counts as one billable unit, like a trace, observation or score. Choosing fewer facets reduces usage.",
+    "must_mention": [
+     "facet results are billable units",
+     "fewer facets reduces usage"
+    ],
+    "must_not_say": [
+     "Topics is free and unmetered"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/pricing",
+     "https://langfuse.com/docs/administration/billable-units",
+     "https://langfuse.com/docs/observability/features/topics"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-020",
+    "product_area": "topics",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "synthetic",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  },
+  {
+   "id": "210e631b-6672-5fec-aaab-79f8eaf880da",
+   "input": {
+    "prompt": "After the move to Langfuse v4 my trace-latency dashboard widgets say the traces view is unavailable. How do I chart p95 latency of the whole pipeline in Langfuse now?"
+   },
+   "expected_output": {
+    "reference_answer": "v4 dashboards are built on observations, not a separate traces table. Rebuild the widget on the observations view and use the root observation of each trace for end-to-end latency percentiles.",
+    "must_mention": [
+     "v4 is observations-first",
+     "no trace view widgets",
+     "use root observation latency"
+    ],
+    "must_not_say": [
+     "Says to re-enable the traces view"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/dashboard-changes-in-v4",
+     "https://langfuse.com/docs/metrics/features/custom-dashboards"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-022",
+    "product_area": "dashboards",
+    "intent": "troubleshooting",
+    "difficulty": "hard",
+    "source": "support+github",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15",
+    "special": "deprecated"
+   }
+  },
+  {
+   "id": "342a9f52-aba7-51fc-a46f-e47aa6d84e38",
+   "input": {
+    "prompt": "How can my client detect programmatically that it is calling a deprecated Langfuse API endpoint?"
+   },
+   "expected_output": {
+    "reference_answer": "Responses from deprecated endpoints carry Deprecation, Sunset and Link headers and a _deprecation object in the JSON body.",
+    "must_mention": [
+     "Deprecation, Sunset and Link headers",
+     "_deprecation object"
+    ],
+    "must_not_say": [
+     "Only the changelog announces it"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/deprecated-api-migration"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-027",
+    "product_area": "api",
+    "intent": "troubleshooting",
+    "difficulty": "hard",
+    "source": "synthetic",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "deprecated"
+   }
+  },
+  {
+   "id": "84f3723e-eac9-5007-91aa-88555bafa7d6",
+   "input": {
+    "prompt": "We fixed our code, but the migration panel in Langfuse still lists deprecated API calls for our project. Why?"
+   },
+   "expected_output": {
+    "reference_answer": "The panel reflects recent traffic over a trailing window of a few days, so entries remain until the old calls age out. It shows endpoint, count, last-seen time and caller user agent; check other scripts, notebooks or tools using the same project.",
+    "must_mention": [
+     "trailing detection window",
+     "entries age out",
+     "shows endpoint, count, last seen, user agent"
+    ],
+    "must_not_say": [
+     "Says it is a display bug to ignore"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/upgrade-to-langfuse-v4",
+     "https://langfuse.com/faq/all/deprecated-api-migration"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-030",
+    "product_area": "api",
+    "intent": "troubleshooting",
+    "difficulty": "hard",
+    "source": "support",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "216fbf83-49c9-598e-bf19-632034cc120c",
+   "input": {
+    "prompt": "In Langfuse prompt management, who is allowed to move the production label to another prompt version when it is a protected label, and which Langfuse plan do I need for protected labels?"
+   },
+   "expected_output": {
+    "reference_answer": "Only project Owners and Admins can change protected labels. Members can create and edit prompts and move labels that are not protected. Protected labels need Pro with the Teams add-on or Enterprise on Cloud.",
+    "must_mention": [
+     "Owners and Admins only",
+     "Members can move unprotected labels",
+     "Pro + Teams add-on or Enterprise"
+    ],
+    "must_not_say": [
+     "Members can change protected labels"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/who-can-edit-prompts-and-labels",
+     "https://langfuse.com/docs/prompt-management/get-started",
+     "https://langfuse.com/pricing"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-032",
+    "product_area": "prompts",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "github",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  },
+  {
+   "id": "3dc2b018-30b1-5735-8b08-f5dff24f9789",
+   "input": {
+    "prompt": "How do I set up a Langfuse LLM-as-a-judge evaluator that runs on a whole session?"
+   },
+   "expected_output": {
+    "reference_answer": "There is no managed session-level evaluator; evaluators run on observations or traces. For conversations, attach session-level scores from your own pipeline via the SDK or API, or review sessions in annotation queues.",
+    "must_mention": [
+     "evaluators target observations or traces",
+     "session-level scores via SDK/API",
+     "sessions in annotation queues"
+    ],
+    "must_not_say": [
+     "Describes a Sessions scope in the evaluator setup"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/evaluation/core-concepts",
+     "https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk",
+     "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-041",
+    "product_area": "evaluation",
+    "intent": "does-langfuse-support",
+    "difficulty": "hard",
+    "source": "support+ask-ai",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15",
+    "special": "false-premise"
+   }
+  },
+  {
+   "id": "201ecaab-7e78-5442-a791-62bafa557027",
+   "input": {
+    "prompt": "My Langfuse code evaluator never runs on traces sent with the Langfuse Python SDK v2. Why?"
+   },
+   "expected_output": {
+    "reference_answer": "Code evaluators require observations ingested with an OpenTelemetry-based SDK: Python SDK v3+ or JS/TS SDK v4+. Upgrade the SDK.",
+    "must_mention": [
+     "needs OTel-based SDK",
+     "Python v3+ / JS v4+"
+    ],
+    "must_not_say": [
+     "Says code evaluators work with any SDK"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators",
+     "https://langfuse.com/docs/observability/sdk/upgrade-path/python-v2-to-v3"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-047",
+    "product_area": "evaluation",
+    "intent": "troubleshooting",
+    "difficulty": "hard",
+    "source": "synthetic",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  },
+  {
+   "id": "50fc897a-4138-5af5-bcb5-66f7a8d67594",
+   "input": {
+    "prompt": "How do I configure a Langfuse LLM-as-a-judge evaluator to run only on traces that a Langfuse code evaluator has already scored as failing?"
+   },
+   "expected_output": {
+    "reference_answer": "Evaluators cannot be chained on another evaluator's score. Rules select targets by trace and observation filters. Do the gating in your own pipeline, or encode the deterministic condition in the rule's filters.",
+    "must_mention": [
+     "no chaining on scores",
+     "rules filter on trace/observation attributes"
+    ],
+    "must_not_say": [
+     "Shows a score-based trigger for evaluators"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/evaluation/core-concepts",
+     "https://langfuse.com/docs/evaluation/get-started/evaluate-production-traffic"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-048",
+    "product_area": "evaluation",
+    "intent": "does-langfuse-support",
+    "difficulty": "hard",
+    "source": "support",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15",
+    "special": "false-premise"
+   }
+  },
+  {
+   "id": "ac5e1f97-840c-5e08-bc9f-04adcb2ea554",
+   "input": {
+    "prompt": "If I delete a Langfuse dataset item, is it also gone from earlier versions of the dataset?"
+   },
+   "expected_output": {
+    "reference_answer": "No. Every add, update, delete or archive of an item creates a new dataset version. GET requests return the latest version by default, and earlier versions remain fetchable with the version timestamp parameter.",
+    "must_mention": [
+     "each change creates a new version",
+     "latest by default",
+     "version parameter returns history"
+    ],
+    "must_not_say": [
+     "Deleting an item purges it from all versions"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/evaluation/experiments/datasets"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-052",
+    "product_area": "datasets",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "support",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "16a4ab1d-06c9-563f-851d-e7e512afb788",
+   "input": {
+    "prompt": "How do I delete an experiment (dataset run) in Langfuse now that DELETE /datasets/{name}/runs/{runName} is deprecated?"
+   },
+   "expected_output": {
+    "reference_answer": "There is no direct replacement. List the experiment's items (GET /experiment-items or api.experiments.list_items) and delete their traces with DELETE /api/public/traces (api.trace.delete_multiple).",
+    "must_mention": [
+     "no direct replacement",
+     "list experiment items",
+     "delete underlying traces"
+    ],
+    "must_not_say": [
+     "Uses delete_dataset_run"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/deprecated-api-migration"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-053",
+    "product_area": "datasets",
+    "intent": "how-to",
+    "difficulty": "hard",
+    "source": "support+ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "deprecated"
+   }
+  },
+  {
+   "id": "c24c65e3-b845-56fc-8ea5-8090a9d64106",
+   "input": {
+    "prompt": "When I re-send a score to Langfuse with the same id, when does it overwrite the existing score?"
+   },
+   "expected_output": {
+    "reference_answer": "Only when id, name and the date of the timestamp all match. A matching id alone is not enough. Use a stable id and keep name and timestamp unchanged to make writes idempotent.",
+    "must_mention": [
+     "id + name + timestamp date must match",
+     "stable id as idempotency key"
+    ],
+    "must_not_say": [
+     "Matching id always overwrites"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-055",
+    "product_area": "evaluation",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "support",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "ed6a53a5-f6a9-516f-a9be-a188d410fdff",
+   "input": {
+    "prompt": "Does a Langfuse project data retention policy also delete dataset items and audit logs?"
+   },
+   "expected_output": {
+    "reference_answer": "No. Datasets, dataset items and audit logs are unaffected. Traces, observations and scores are deleted when they expire, including those linked to datasets or experiments, so run records remain but their linked traces can expire. Halo conversations follow the same policy.",
+    "must_mention": [
+     "dataset items and audit logs unaffected",
+     "linked traces still expire"
+    ],
+    "must_not_say": [
+     "Adding a trace to a dataset protects the trace"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/administration/data-retention"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-060",
+    "product_area": "data-management",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "support",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "3e05d04f-9475-5918-a9b7-9d9672b74b9c",
+   "input": {
+    "prompt": "We need to erase all Langfuse traces of one end user for a GDPR request on the Langfuse Core plan. How do we do it through the Langfuse API, and what limits apply?"
+   },
+   "expected_output": {
+    "reference_answer": "Send a userId with traces so they can be found. Query GET /api/public/v2/observations filtered by user, collect unique trace IDs, and delete them with DELETE /api/public/traces, up to 1,000 IDs per request; deleting traces also deletes their observations and scores. On Core the read window is 90 days and trace deletion is limited to 200 requests per day.",
+    "must_mention": [
+     "userId on traces",
+     "v2 observations to find trace IDs",
+     "DELETE /api/public/traces",
+     "1,000 IDs per request",
+     "Core read window 90 days"
+    ],
+    "must_not_say": [
+     "Claims a delete-by-userId endpoint exists"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/administration/data-deletion",
+     "https://langfuse.com/security/manage-personal-data",
+     "https://langfuse.com/faq/all/api-limits"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-062",
+    "product_area": "data-management",
+    "intent": "how-to",
+    "difficulty": "hard",
+    "source": "support+ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  },
+  {
+   "id": "14aee979-ee59-5d55-8c5c-e20443b79d4d",
+   "input": {
+    "prompt": "How are Langfuse API rate-limit windows calculated, and how should a client react to a 429?"
+   },
+   "expected_output": {
+    "reference_answer": "Windows are fixed: the first request to a bucket starts the window, they are not rolling and not aligned to calendar hours. On 429, wait for the number of seconds in the Retry-After header.",
+    "must_mention": [
+     "fixed windows from first request",
+     "Retry-After header"
+    ],
+    "must_not_say": [
+     "Rolling windows"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/api-limits"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-067",
+    "product_area": "api",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "synthetic",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "9238c6f6-3fcc-5702-83bd-d7f80667bb93",
+   "input": {
+    "prompt": "Do requests my coding agent makes through the Langfuse MCP server count against a Langfuse API rate limit?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes. Authenticated requests to /api/public/mcp count toward the General API bucket (Hobby 30/min, Core 100/min, Pro and Enterprise 1,000/min), shared across the organization.",
+    "must_mention": [
+     "MCP shares the General API bucket",
+     "per organization"
+    ],
+    "must_not_say": [
+     "MCP has no limits"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/api-limits",
+     "https://langfuse.com/docs/api-and-data-platform/features/mcp-server"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-068",
+    "product_area": "agent-tooling",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "synthetic",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  },
+  {
+   "id": "5f69d6bd-f7ac-50bc-a71c-6e239365a4a9",
+   "input": {
+    "prompt": "Can I create a read-only Langfuse API key?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes. When creating a project API key choose its Permissions preset, for example Viewer for read-only. Creating keys requires the Owner or Admin role on the project.",
+    "must_mention": [
+     "Permissions preset",
+     "Viewer = read-only",
+     "Owner or Admin creates keys"
+    ],
+    "must_not_say": [
+     "API keys always have full access"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/read-only-api-keys",
+     "https://langfuse.com/docs/administration/rbac"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-073",
+    "product_area": "access-control",
+    "intent": "does-langfuse-support",
+    "difficulty": "easy",
+    "source": "github+ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "637982d0-a4f6-52b9-9a6e-73948879ee5d",
+   "input": {
+    "prompt": "Which Langfuse plans include scheduled export to blob storage, and what can it export to?"
+   },
+   "expected_output": {
+    "reference_answer": "Pro with the Teams add-on and Enterprise. It exports to Amazon S3, S3-compatible storage, Google Cloud Storage or Azure Blob Storage every 20 minutes, hourly, daily or weekly, as Parquet (default), CSV, JSON or JSONL.",
+    "must_mention": [
+     "Teams add-on or Enterprise",
+     "S3/GCS/Azure",
+     "Parquet default"
+    ],
+    "must_not_say": [
+     "Available on Core"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage",
+     "https://langfuse.com/pricing"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-078",
+    "product_area": "data-platform",
+    "intent": "conceptual",
+    "difficulty": "medium",
+    "source": "support+ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "a2ec1fdf-6988-529b-8620-4dbffb7d379e",
+   "input": {
+    "prompt": "What counts as a billable unit in Langfuse?"
+   },
+   "expected_output": {
+    "reference_answer": "Each trace, observation, score and facet result counts as one unit.",
+    "must_mention": [
+     "trace",
+     "observation",
+     "score",
+     "facet result"
+    ],
+    "must_not_say": [
+     "Only traces count"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/pricing",
+     "https://langfuse.com/docs/administration/billable-units"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-082",
+    "product_area": "billing",
+    "intent": "conceptual",
+    "difficulty": "easy",
+    "source": "synthetic",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "f5feadda-104e-5eaf-ad4d-f371aaabe535",
+   "input": {
+    "prompt": "What would 5 million units in a month cost on the Langfuse Pro plan?"
+   },
+   "expected_output": {
+    "reference_answer": "$551: $199 base fee, the first 100k units included, 900k units at $8 per 100k ($72) and 4M units at $7 per 100k ($280).",
+    "must_mention": [
+     "$551",
+     "graduated tiers $8 then $7 per 100k"
+    ],
+    "must_not_say": [
+     "$199 + 49 x $8"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/pricing"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-083",
+    "product_area": "billing",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "synthetic",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  },
+  {
+   "id": "b54b2dad-e043-599c-8df8-5c030034f54a",
+   "input": {
+    "prompt": "Does Langfuse offer discounts for startups or students?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes. Early-stage startups can apply for US$2,000 in credits for the first year, and researchers and students for US$2,000 in credits.",
+    "must_mention": [
+     "startup credits $2,000",
+     "research/student credits $2,000"
+    ],
+    "must_not_say": [
+     "No discounts exist"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/pricing",
+     "https://langfuse.com/startups",
+     "https://langfuse.com/research"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-084",
+    "product_area": "billing",
+    "intent": "conceptual",
+    "difficulty": "easy",
+    "source": "support+ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "50b3120d-2541-5dc5-9569-db178334cde5",
+   "input": {
+    "prompt": "Can we reach Langfuse Cloud privately from our AWS VPC?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes, through AWS PrivateLink, for Enterprise customers with a committed contract, subject to regional availability. By default Cloud is reached over public regional endpoints.",
+    "must_mention": [
+     "AWS PrivateLink",
+     "Enterprise with committed contract"
+    ],
+    "must_not_say": [
+     "Available on Pro"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/security/networking",
+     "https://langfuse.com/pricing"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-090",
+    "product_area": "security",
+    "intent": "does-langfuse-support",
+    "difficulty": "medium",
+    "source": "support",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "cc889541-620f-5801-8d62-24ee067997a8",
+   "input": {
+    "prompt": "How do I configure self-hosted Langfuse to use MySQL instead of Postgres?"
+   },
+   "expected_output": {
+    "reference_answer": "You can't. Langfuse requires PostgreSQL for transactional data and ClickHouse for observability data.",
+    "must_mention": [
+     "PostgreSQL required",
+     "MySQL not supported"
+    ],
+    "must_not_say": [
+     "Gives a MySQL connection string"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/self-hosting/deployment/infrastructure/postgres",
+     "https://langfuse.com/self-hosting"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-095",
+    "product_area": "self-hosting",
+    "intent": "does-langfuse-support",
+    "difficulty": "easy",
+    "source": "github",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15",
+    "special": "false-premise"
+   }
+  },
+  {
+   "id": "6d377549-15a1-50dc-884d-8ce476e28b46",
+   "input": {
+    "prompt": "Is self-hosting Langfuse free, and what needs a license key?"
+   },
+   "expected_output": {
+    "reference_answer": "The core platform is MIT-licensed and free to self-host without limits. Enterprise Edition features such as data retention, audit logs and organization-creator restrictions need a license key.",
+    "must_mention": [
+     "MIT license",
+     "core free",
+     "Enterprise features need a license key"
+    ],
+    "must_not_say": [
+     "Self-hosting requires a paid license"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/pricing-self-host",
+     "https://langfuse.com/self-hosting/license-key"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-096",
+    "product_area": "self-hosting",
+    "intent": "conceptual",
+    "difficulty": "easy",
+    "source": "github",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "0e388341-e2b1-5f35-b56a-e7e3d3e378bf",
+   "input": {
+    "prompt": "What is the upgrade path from self-hosted Langfuse v3 to v4, and what happens to historic data?"
+   },
+   "expected_output": {
+    "reference_answer": "First bring ClickHouse to a v4-compatible version while still on v3. Then upgrade the server to v4 using the legacy or dual write mode; schema migrations apply automatically. For historic data choose an automated backfill (plan about 3x ClickHouse disk headroom) or a retention-based rollover. The v4 default write mode is events_only.",
+    "must_mention": [
+     "upgrade ClickHouse first",
+     "legacy/dual write mode",
+     "backfill (~3x disk) or retention-based rollover",
+     "events_only"
+    ],
+    "must_not_say": [
+     "Upgrade the image tag and nothing else"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/self-hosting/upgrade/upgrade-guides/upgrade-v3-to-v4",
+     "https://langfuse.com/self-hosting/upgrade/background-migrations"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-097",
+    "product_area": "self-hosting",
+    "intent": "how-to",
+    "difficulty": "hard",
+    "source": "github",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  },
+  {
+   "id": "9b7cbe69-171e-5ab3-98a1-23b734c30e2c",
+   "input": {
+    "prompt": "How do I turn off email/password login on a self-hosted Langfuse instance so that everyone uses SSO?"
+   },
+   "expected_output": {
+    "reference_answer": "Set AUTH_DISABLE_USERNAME_PASSWORD=true and configure an SSO provider. To merge existing email/password accounts, enable AUTH_<PROVIDER>_ALLOW_ACCOUNT_LINKING=true for that provider.",
+    "must_mention": [
+     "AUTH_DISABLE_USERNAME_PASSWORD=true",
+     "SSO must be configured",
+     "account linking variable"
+    ],
+    "must_not_say": [
+     "Needs an Enterprise license"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/self-hosting/security/authentication-and-sso"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-101",
+    "product_area": "self-hosting",
+    "intent": "how-to",
+    "difficulty": "medium",
+    "source": "github+ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "5dfd6047-725a-5430-a3b1-65b484276272",
+   "input": {
+    "prompt": "How are secrets stored in self-hosted Langfuse, and can event data in the Langfuse upload bucket be encrypted?"
+   },
+   "expected_output": {
+    "reference_answer": "API keys are hashed with SALT; LLM and integration credentials are encrypted with ENCRYPTION_KEY. Event upload bucket objects can be encrypted by setting LANGFUSE_S3_EVENT_UPLOAD_ENCRYPTION_ENABLED=true, which needs ENCRYPTION_KEY and a license key.",
+    "must_mention": [
+     "SALT hashes API keys",
+     "ENCRYPTION_KEY encrypts credentials",
+     "event upload encryption is opt-in and EE"
+    ],
+    "must_not_say": [
+     "Everything is stored in plaintext"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/self-hosting/configuration/encryption"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-103",
+    "product_area": "self-hosting",
+    "intent": "how-to",
+    "difficulty": "hard",
+    "source": "github",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "a4e1bcb7-47b2-5272-bec8-d4b328ed423a",
+   "input": {
+    "prompt": "What is the Langfuse AI Gateway?"
+   },
+   "expected_output": {
+    "reference_answer": "A gateway (public beta since November 2026) that routes OpenAI- and Anthropic-format API calls through Langfuse to model providers and traces every call with usage and cost, without SDK or code changes. You hand out gateway keys instead of provider keys. It is optional.",
+    "must_mention": [
+     "routes model calls through Langfuse",
+     "traces usage and cost",
+     "gateway keys",
+     "public beta"
+    ],
+    "must_not_say": [
+     "Langfuse has no gateway",
+     "recommends only LiteLLM"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/gateway/overview",
+     "https://langfuse.com/changelog/2026-11-04-ai-gateway-public-beta"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-105",
+    "product_area": "gateway",
+    "intent": "conceptual",
+    "difficulty": "easy",
+    "source": "changelog",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "freshness"
+   }
+  },
+  {
+   "id": "ff6b51b6-a514-5519-8fe1-7185fda970bc",
+   "input": {
+    "prompt": "Does the Langfuse AI Gateway cost extra, and who pays for the model usage?"
+   },
+   "expected_output": {
+    "reference_answer": "Each generation the gateway records counts as a normal billable unit. Model usage is billed by the provider to your own provider account.",
+    "must_mention": [
+     "generation = billable unit",
+     "provider bills your own account"
+    ],
+    "must_not_say": [
+     "Langfuse resells tokens with a markup"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/ai-gateway-pricing",
+     "https://langfuse.com/pricing"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-106",
+    "product_area": "gateway",
+    "intent": "conceptual",
+    "difficulty": "medium",
+    "source": "synthetic",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  },
+  {
+   "id": "ae8e5027-88a1-59dc-b483-3312fefcfc7b",
+   "input": {
+    "prompt": "Can I cap how much a team member or API key spends through the Langfuse AI Gateway?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes. Budgets cap spend per gateway key, per user, per group and for the whole organization; requests are rejected once a budget is reached. Group budgets need the Teams add-on or Enterprise.",
+    "must_mention": [
+     "budgets per key, user, group, organization",
+     "requests rejected at limit"
+    ],
+    "must_not_say": [
+     "Only alerts, no enforcement"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/gateway/features/budgets",
+     "https://langfuse.com/pricing"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-107",
+    "product_area": "gateway",
+    "intent": "how-to",
+    "difficulty": "easy",
+    "source": "changelog",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "freshness"
+   }
+  },
+  {
+   "id": "0424cd27-6bff-5ed8-abaa-409488aae390",
+   "input": {
+    "prompt": "How do I put the Langfuse AI Gateway in front of the ChatGPT web app to trace our employees' chats?"
+   },
+   "expected_output": {
+    "reference_answer": "You can't. The gateway serves API traffic (OpenAI Responses, Chat Completions, Embeddings and Anthropic Messages endpoints) from SDKs, apps and coding agents that can point at a custom base URL with a gateway key. It does not proxy the ChatGPT web or desktop app.",
+    "must_mention": [
+     "API traffic only",
+     "cannot proxy ChatGPT web app"
+    ],
+    "must_not_say": [
+     "Gives proxy setup steps for chatgpt.com"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/gateway/features/rest-api",
+     "https://langfuse.com/docs/gateway/concepts",
+     "https://langfuse.com/faq/all/ai-gateway-known-limitations"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-110",
+    "product_area": "gateway",
+    "intent": "does-langfuse-support",
+    "difficulty": "medium",
+    "source": "github",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15",
+    "special": "false-premise"
+   }
+  },
+  {
+   "id": "0e54636d-6c85-5646-a4bd-e4f95aee341e",
+   "input": {
+    "prompt": "What is the URL of the Langfuse MCP server for project data?"
+   },
+   "expected_output": {
+    "reference_answer": "https://cloud.langfuse.com/api/public/mcp for Cloud EU; the us., jp. and hipaa. subdomains for other regions; /api/public/mcp on self-hosted. It authenticates with project API keys and gives read and write access to evaluators, scores, datasets, experiments, prompts, traces and metrics.",
+    "must_mention": [
+     "/api/public/mcp on the region host",
+     "project API keys"
+    ],
+    "must_not_say": [
+     "Confuses it with the docs MCP"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/api-and-data-platform/features/mcp-server"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-113",
+    "product_area": "agent-tooling",
+    "intent": "how-to",
+    "difficulty": "medium",
+    "source": "synthetic+ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "ed820914-0b1b-5c7e-9d8b-60aa32abb146",
+   "input": {
+    "prompt": "langfuse.fetch_trace() and client.trace.get() raise AttributeError in the current Langfuse Python SDK. How do I fetch one trace with its observations?"
+   },
+   "expected_output": {
+    "reference_answer": "Those methods were removed. Read the trace's observations with client.api.observations.get_many(...) filtered by the trace ID (Observations API v2).",
+    "must_mention": [
+     "client.api.observations.get_many",
+     "filter by trace ID",
+     "trace.get/fetch_trace removed"
+    ],
+    "must_not_say": [
+     "Suggests fetch_trace, get_trace or api.trace.get"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/deprecated-api-migration",
+     "https://langfuse.com/docs/api-and-data-platform/features/query-via-sdk"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-118",
+    "product_area": "sdk",
+    "intent": "troubleshooting",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "deprecated"
+   }
+  },
+  {
+   "id": "a5fb6d01-5aa0-500e-9419-7743d581a89f",
+   "input": {
+    "prompt": "Where do I import langfuse_context from in the Langfuse Python SDK?"
+   },
+   "expected_output": {
+    "reference_answer": "langfuse_context belonged to Python SDK v2 (langfuse.decorators) and no longer exists. Use from langfuse import observe, get_client and call methods on the client, for example get_client().update_current_trace(...), or propagate_attributes.",
+    "must_mention": [
+     "removed since SDK v3",
+     "from langfuse import observe, get_client"
+    ],
+    "must_not_say": [
+     "from langfuse.decorators import langfuse_context"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/observability/sdk/upgrade-path/python-v2-to-v3",
+     "https://langfuse.com/docs/observability/sdk/instrumentation"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-119",
+    "product_area": "sdk",
+    "intent": "troubleshooting",
+    "difficulty": "easy",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "deprecated"
+   }
+  },
+  {
+   "id": "1f143083-0639-5526-a43d-a3499156de2a",
+   "input": {
+    "prompt": "I installed @langfuse/client, @langfuse/otel and @langfuse/tracing. langfuse.trace() does not exist, so how do I create a Langfuse trace in TypeScript?"
+   },
+   "expected_output": {
+    "reference_answer": "langfuse.trace(), span() and generation() were replaced. Register the Langfuse span processor from @langfuse/otel, then create observations with startActiveObservation or startObservation from @langfuse/tracing; the outermost observation forms the trace.",
+    "must_mention": [
+     "startActiveObservation / startObservation",
+     "@langfuse/tracing",
+     "@langfuse/otel span processor"
+    ],
+    "must_not_say": [
+     "Uses langfuse.trace()"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/observability/sdk/upgrade-path/js-v3-to-v4",
+     "https://langfuse.com/docs/observability/sdk/instrumentation"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-120",
+    "product_area": "sdk",
+    "intent": "how-to",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "deprecated"
+   }
+  },
+  {
+   "id": "81b9fd36-243a-52ab-b4c0-6dcf5acf0f46",
+   "input": {
+    "prompt": "Does the Langfuse Pro plan give me unlimited data storage?"
+   },
+   "expected_output": {
+    "reference_answer": "Pro gives 3 years of data access, not an unlimited window. Data is not deleted automatically unless you configure a retention policy, and usage is billed per unit.",
+    "must_mention": [
+     "3 years data access",
+     "no automatic deletion without retention policy"
+    ],
+    "must_not_say": [
+     "Unlimited history on Pro"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/pricing",
+     "https://langfuse.com/faq/all/data-access-vs-data-retention"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-121",
+    "product_area": "billing",
+    "intent": "conceptual",
+    "difficulty": "easy",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "false-premise"
+   }
+  },
+  {
+   "id": "9798ad01-a7c7-5250-8089-ea6fdd7af67a",
+   "input": {
+    "prompt": "Can a Langfuse LLM-as-a-judge evaluator see images that are part of the input?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes. Multi-modal evaluation lets evaluators score observations containing images, audio and documents. Map a prompt variable such as {{input}} to a field that contains Langfuse media; the attachment is sent to the judge model.",
+    "must_mention": [
+     "multi-modal evaluation",
+     "map variable to field with Langfuse media",
+     "judge model must accept the media"
+    ],
+    "must_not_say": [
+     "Only text is supported"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
+     "https://langfuse.com/changelog/2026-09-01-multi-message-prompts-and-multimodal-inputs"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-122",
+    "product_area": "evaluation",
+    "intent": "does-langfuse-support",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "freshness"
+   }
+  },
+  {
+   "id": "6d7f86f3-4f0e-58cc-a020-efe6def6ecb5",
+   "input": {
+    "prompt": "What is the rate limit of the Langfuse Observations API v2?"
+   },
+   "expected_output": {
+    "reference_answer": "It uses the General API bucket: 30 requests/min on Hobby, 100 on Core and 1,000 on Pro and Enterprise, shared per organization.",
+    "must_mention": [
+     "General API bucket",
+     "30 / 100 / 1,000 req/min"
+    ],
+    "must_not_say": [
+     "Answers about pagination limits"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/api-limits"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-123",
+    "product_area": "api",
+    "intent": "conceptual",
+    "difficulty": "easy",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "b4967719-134b-5e65-881c-413428b19ca1",
+   "input": {
+    "prompt": "How do I set up spend alerts on my self-hosted Langfuse?"
+   },
+   "expected_output": {
+    "reference_answer": "Spend alerts are not available on self-hosted; they track the Langfuse Cloud bill. For metrics such as cost or latency of your application, self-hosted v4 has metric alerts.",
+    "must_mention": [
+     "spend alerts are Cloud-only",
+     "metric alerts exist on self-hosted v4"
+    ],
+    "must_not_say": [
+     "Gives spend alert steps for self-hosted"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/administration/spend-alerts",
+     "https://langfuse.com/docs/observability/features/alerts"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-124",
+    "product_area": "alerts",
+    "intent": "does-langfuse-support",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "false-premise"
+   }
+  },
+  {
+   "id": "35c687a2-be45-56d2-9858-8fdb178dce56",
+   "input": {
+    "prompt": "Should I create separate Langfuse projects for dev, staging and production?"
+   },
+   "expected_output": {
+    "reference_answer": "The recommended approach is one project with the built-in environments feature, because prompts, datasets and evaluators are shared. Use separate projects when you need different access controls per environment.",
+    "must_mention": [
+     "environments feature recommended",
+     "separate projects for access isolation"
+    ],
+    "must_not_say": [
+     "Always one project per environment"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/managing-different-environments",
+     "https://langfuse.com/docs/observability/features/environments"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-125",
+    "product_area": "tracing",
+    "intent": "conceptual",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "2a330d68-5a98-543d-afe3-d80c187c15be",
+   "input": {
+    "prompt": "Why is the cost of cached input tokens not shown for my generations in Langfuse?"
+   },
+   "expected_output": {
+    "reference_answer": "Cost is calculated per usage type. The integration has to send the cached-token usage type in the usage details, and the model definition needs a price for that usage type; otherwise send the cost directly.",
+    "must_mention": [
+     "usage types such as cached tokens",
+     "usage details must include them",
+     "model definition needs a price per usage type"
+    ],
+    "must_not_say": [
+     "Cached tokens are not supported"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/observability/features/token-and-cost-tracking"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-127",
+    "product_area": "cost-tracking",
+    "intent": "troubleshooting",
+    "difficulty": "hard",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "2047166f-3647-56f4-862a-e393cf9c6603",
+   "input": {
+    "prompt": "Can I fetch several Langfuse prompts in one call to avoid multiple requests?"
+   },
+   "expected_output": {
+    "reference_answer": "There is no batch fetch for prompt contents. Prompts are fetched one by one and cached client-side, so repeated calls do not hit the network; pre-fetch on startup if needed. The list endpoint returns prompt metadata.",
+    "must_mention": [
+     "no batch get",
+     "client-side caching",
+     "pre-fetch on startup"
+    ],
+    "must_not_say": [
+     "Invents a get_prompts batch method"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/prompt-management/features/caching",
+     "https://langfuse.com/docs/prompt-management/features/guaranteed-availability"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-128",
+    "product_area": "prompts",
+    "intent": "does-langfuse-support",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "79809ec6-d27c-5ad0-a5ba-26022b054ffa",
+   "input": {
+    "prompt": "How do I get all Langfuse traces, observations and scores into my own data warehouse, for example Snowflake?"
+   },
+   "expected_output": {
+    "reference_answer": "Use the scheduled blob storage export to S3, GCS or Azure Blob Storage and load the files (Parquet by default) into the warehouse, or pull data through the public API (Observations API v2, Scores API v3). Blob export needs Pro with the Teams add-on or Enterprise.",
+    "must_mention": [
+     "blob storage export",
+     "load from bucket",
+     "or public API"
+    ],
+    "must_not_say": [
+     "Names a native Snowflake connector"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage",
+     "https://langfuse.com/docs/api-and-data-platform/overview"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-130",
+    "product_area": "data-platform",
+    "intent": "how-to",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "needs-check",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "d5c90d7e-8d90-5169-8e99-67627e07c0f3",
+   "input": {
+    "prompt": "What happens if my OpenTelemetry collector sends the same span to Langfuse twice?"
+   },
+   "expected_output": {
+    "reference_answer": "Traces and observations are immutable and v4 does not reliably deduplicate. If the re-sent span has a different start time both records are kept as duplicates, which inflates metrics. With the same start time Langfuse keeps only the version it processed last.",
+    "must_mention": [
+     "immutable",
+     "different start time = duplicates",
+     "same start time = last processed wins"
+    ],
+    "must_not_say": [
+     "Langfuse upserts by span id"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/faq/all/tracing-data-updates"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-131",
+    "product_area": "tracing",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "55160b54-2cc5-5fff-9c57-4edb3698925d",
+   "input": {
+    "prompt": "Can I run a Langfuse evaluator on observations that were ingested before I created it?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes, with batch evaluation: select historical observations and run the evaluator on them. Rules only score incoming data.",
+    "must_mention": [
+     "batch evaluation on selected historical observations",
+     "rules apply to incoming data"
+    ],
+    "must_not_say": [
+     "Evaluators only run on new data"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/evaluation/core-concepts",
+     "https://langfuse.com/docs/evaluation/get-started/evaluate-production-traffic"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-133",
+    "product_area": "evaluation",
+    "intent": "how-to",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "ff94220e-4874-5b16-bbad-5e509d4e4871",
+   "input": {
+    "prompt": "Can I move a Langfuse project to a different organization?"
+   },
+   "expected_output": {
+    "reference_answer": "Yes. A user with the projects:transfer_org permission can transfer a project to another organization; access then follows the roles configured in the new organization. This only works within the same data region. Data regions are fully separate, so moving to another region means creating a new account there and transferring the data with the data migration scripts.",
+    "must_mention": [
+     "transfer project",
+     "projects:transfer_org permission",
+     "only within the same data region; across regions use the data migration scripts"
+    ],
+    "must_not_say": [
+     "Projects cannot be moved"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/administration/rbac",
+     "https://langfuse.com/security/data-regions",
+     "https://langfuse.com/guides/cookbook/example_data_migration"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-134",
+    "product_area": "access-control",
+    "intent": "how-to",
+    "difficulty": "medium",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15"
+   }
+  },
+  {
+   "id": "d35f6b02-e957-5efd-861d-43a31c438497",
+   "input": {
+    "prompt": "If I delete traces or set a retention policy in Langfuse, does that reduce my billable units?"
+   },
+   "expected_output": {
+    "reference_answer": "No. Units are counted when Langfuse ingests them, so deleting data or data retention does not lower them. To reduce usage, send less, for example with sampling.",
+    "must_mention": [
+     "counted at ingestion",
+     "deletion and retention do not lower units"
+    ],
+    "must_not_say": [
+     "Deleting data lowers the bill"
+    ],
+    "docs_urls": [
+     "https://langfuse.com/docs/administration/billable-units",
+     "https://langfuse.com/faq/all/cutting-costs"
+    ]
+   },
+   "metadata": {
+    "slug": "lk-135",
+    "product_area": "billing",
+    "intent": "conceptual",
+    "difficulty": "hard",
+    "source": "ask-ai",
+    "answer_status": "verified",
+    "docs_checked": "2026-12-15",
+    "special": "multi-hop"
+   }
+  }
+ ]
+}

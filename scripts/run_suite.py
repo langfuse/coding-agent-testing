@@ -7,12 +7,14 @@
     python scripts/run_suite.py mcp-cost --agent claude-code                          # the live MCP server
     python scripts/run_suite.py mcp-cost --agent claude-code --ttl-ms 3600000         # same, ttlMs replaced
     python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr 123               # Halo, in a PR preview
+    python scripts/run_suite.py langfuse-knowledge --agent ask-ai                     # Ask AI, the docs assistant
+    python scripts/run_suite.py langfuse-knowledge --agent halo --langfuse-pr 123
 
 --skill takes a Langfuse-managed skill (langfuse:<name>[@<label>|@v<N>]), a GitHub
 source (langfuse/skills@<ref>) or a local folder; see scripts/skill_sources.py.
 
 It points Harbor at the dataset's tasks (discovery and usage: committed in datasets/;
-skills, a group of datasets picked with --set, and mcp-cost: built for the job from their catalogs), writes the job config to
+skills, a group of datasets picked with --set, langfuse-knowledge and mcp-cost: built for the job from their catalogs), writes the job config to
 build/configs/<job>.json and runs `harbor run` with the Langfuse plugin for Harbor
 (harbor_plugins/agent_testing_langfuse.py): each trial's agent trajectory becomes a
 Langfuse trace with the trial's results as scores, tagged with the job via
@@ -76,11 +78,18 @@ PLACEHOLDER = ("pk-lf-sandbox", "sk-lf-sandbox")
 DEFAULT_SKILL = "langfuse/skills"  # usage --access skill without --skill
 DEFAULT_MODELS = {"claude-code": "anthropic/claude-sonnet-5-5", "codex": "openai/gpt-5.5",
                   # Halo runs on its deployment's model; this only labels the results (--model).
-                  "halo": "anthropic/claude-opus-5-5"}
+                  "halo": "anthropic/claude-opus-5-5",
+                  # Ask AI runs on Inkeep's model of this name.
+                  "ask-ai": "inkeep/inkeep-qa-expert"}
 # Halo, the Langfuse in-app assistant: runs inside a Langfuse deployment (harbor_plugins/halo_agent.py).
 HALO = "halo"
 # Langfuse caps a user's active Halo runs at 5.
 HALO_MAX_CONCURRENCY = 4
+# Ask AI, the docs assistant on langfuse.com, hosted by Inkeep (harbor_plugins/ask_ai_agent.py).
+ASK_AI = "ask-ai"
+KNOWLEDGE = "langfuse-knowledge"
+# Datasets Halo can run: it needs a pull request preview (--langfuse-pr).
+HALO_DATASETS = (mcp_cost.SUITE, KNOWLEDGE)
 ACCESS_MODES = ("env", "mcp", "skill")
 
 
@@ -103,6 +112,8 @@ def agent_config(agent: str, model: str, access: str | None, skill: str | None) 
     if agent == HALO:
         # The name labels the results (experiment run, trace); Harbor loads the class from import_path.
         return {"name": HALO, "import_path": "halo_agent:HaloAgent", "model_name": model}
+    if agent == ASK_AI:
+        return {"name": ASK_AI, "import_path": "ask_ai_agent:AskAiAgent", "model_name": model}
     if agent == "claude-code":
         env.update(ANTHROPIC_BASE_URL=f"{PROXY}/anthropic", ANTHROPIC_API_KEY="placeholder")
     elif agent == "codex":
@@ -171,7 +182,7 @@ def main() -> int:
 
     if args.dataset == "usage" and not args.access:
         p.error("usage needs --access env|mcp|skill")
-    if args.dataset == "discovery" and (args.access or args.skill):
+    if args.dataset in ("discovery", KNOWLEDGE) and (args.access or args.skill):
         p.error("--access and --skill apply to the usage and skills datasets")
     if args.dataset == "skills":
         sets = build_tasks.sets("skills")
@@ -186,8 +197,6 @@ def main() -> int:
         if args.access not in (None, "mcp") or args.skill:
             p.error("mcp-cost runs with MCP access and no skill")
         args.access = "mcp"
-        if args.agent == HALO and not args.langfuse_pr:
-            p.error("--agent halo needs --langfuse-pr: Halo runs in the preview deployment of a Langfuse pull request")
         if args.agent == HALO and (args.ttl_ms is not None or args.mcp_tools != "bench"):
             p.error("--ttl-ms and --mcp-tools do not apply to halo: it calls Langfuse's MCP tools inside the deployment")
         if args.ttl_ms is not None and args.ttl_ms < 0:
@@ -195,10 +204,16 @@ def main() -> int:
         unknown = sorted(set(args.tasks or []) - set(mcp_cost.slugs()))
         if unknown:
             p.error(f"unknown task(s) {', '.join(unknown)} in datasets/mcp-cost/catalog.json")
-    elif args.ttl_ms is not None or args.mcp_tools != "bench" or args.langfuse_pr:
-        p.error("--ttl-ms, --mcp-tools and --langfuse-pr apply to the mcp-cost dataset")
-    if args.agent == HALO and args.dataset != mcp_cost.SUITE:
-        p.error("--agent halo runs the mcp-cost dataset only")
+    elif args.ttl_ms is not None or args.mcp_tools != "bench":
+        p.error("--ttl-ms and --mcp-tools apply to the mcp-cost dataset")
+    elif args.langfuse_pr and not (args.dataset == KNOWLEDGE and args.agent == HALO):
+        p.error("--langfuse-pr applies to the mcp-cost dataset, and to langfuse-knowledge with --agent halo")
+    if args.agent == HALO and args.dataset not in HALO_DATASETS:
+        p.error(f"--agent halo runs these datasets only: {', '.join(HALO_DATASETS)}")
+    if args.agent == HALO and not args.langfuse_pr:
+        p.error("--agent halo needs --langfuse-pr: Halo runs in the preview deployment of a Langfuse pull request")
+    if args.agent == ASK_AI and args.dataset != KNOWLEDGE:
+        p.error(f"--agent ask-ai runs the {KNOWLEDGE} dataset only")
     if args.agent == HALO and args.concurrency > HALO_MAX_CONCURRENCY:
         print(f"halo: concurrency {args.concurrency} lowered to {HALO_MAX_CONCURRENCY} (active runs per user)")
         args.concurrency = HALO_MAX_CONCURRENCY
@@ -219,6 +234,8 @@ def main() -> int:
         parts.append(f"pr{args.langfuse_pr}" if args.langfuse_pr else None)
         parts.append(None if args.agent == HALO else "live" if args.ttl_ms is None else f"ttl{args.ttl_ms}")
         parts.append(None if args.mcp_tools == "bench" else "all-tools" if args.mcp_tools == "all" else "custom-tools")
+    if args.dataset == KNOWLEDGE and args.langfuse_pr:
+        parts.append(f"pr{args.langfuse_pr}")
     if args.dataset == "skills":
         parts.append(skill_sources.tag_slug(skill.tag) if skill else "baseline")
     variant = "-".join(filter(None, parts))
@@ -249,6 +266,8 @@ def main() -> int:
         metadata.update(mcp_ttl_ms="live" if args.ttl_ms is None else str(args.ttl_ms),
                         mcp_tools=args.mcp_tools if args.mcp_tools in ("bench", "all") else "custom",
                         langfuse_pr=str(args.langfuse_pr or ""))
+    if args.dataset == KNOWLEDGE and args.langfuse_pr:
+        metadata.update(langfuse_pr=str(args.langfuse_pr))
     env = {k: v for k, v in os.environ.items() if k not in PROVIDER_VARS}
     # The Langfuse key on this machine is for the results plugin. On Modal, Harbor would forward
     # host values of the LANGFUSE_* names the compose files use and they would win over the Modal
@@ -272,7 +291,14 @@ def main() -> int:
         "LANGFUSE_MCP_TOKEN": base64.b64encode(":".join(PLACEHOLDER).encode()).decode(),
         "PYTHONPATH": os.pathsep.join(filter(None, [str(ROOT / "harbor_plugins"), os.environ.get("PYTHONPATH")])),
     }
-    if args.langfuse_pr:
+    if args.langfuse_pr and args.dataset == KNOWLEDGE:
+        # Knowledge questions read no project data: Halo is asked in the preview's demo project.
+        target = ({"base_url": mcp_cost.PREVIEW_URL.format(pr=args.langfuse_pr)} if args.dry_run
+                  else mcp_cost.preview_demo_project(args.langfuse_pr))
+        if not args.dry_run:
+            env.update(mcp_cost.halo_env(target))
+        print(f"Langfuse PR {args.langfuse_pr}: {target['base_url']}")
+    elif args.langfuse_pr:
         # The mcp-proxy sidecar reads its upstream from these; Harbor forwards them to the sandbox.
         if args.dry_run:
             target = {"base_url": mcp_cost.PREVIEW_URL.format(pr=args.langfuse_pr)}

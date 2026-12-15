@@ -1,12 +1,13 @@
 # coding-agent-testing
 
-Harbor datasets that test how coding agents discover and use Langfuse and agent skills.
+Harbor datasets that test how coding agents discover and use Langfuse and agent skills, and how well agents answer questions about Langfuse.
 
 | Dataset | Question | Tasks |
 |---|---|---|
 | [`discovery`](datasets/discovery/) | Do agents find and choose Langfuse when nobody names it? | 25 unbranded prompts on vendor-free fixtures |
 | [`skills`](datasets/skills/) | Does a skill version change what agents do? | 93 items in 4 datasets (one per set), run with and without a skill |
 | [`usage`](datasets/usage/) | How well do agents operate a real Langfuse project? | 12 read, write and code tasks on a seeded project |
+| [`langfuse-knowledge`](datasets/langfuse-knowledge/) | How well do agents (Ask AI, Halo, coding agents) answer questions about Langfuse? | 51 questions with reference answers checked against the docs |
 | [`mcp-cost`](datasets/mcp-cost/) | What does answering trace questions through the Langfuse MCP server cost, and does a server change make it cheaper? | 20 questions on 4,000 seeded conversations, adapted from Braintrust's MCP cost-per-task benchmark (CC BY-NC-SA 4.0) |
 
 Every trial runs in a [Harbor](https://github.com/harbor-framework/harbor) sandbox on Modal (or Docker) and is graded by the task's own verifier.
@@ -140,13 +141,17 @@ python scripts/run_suite.py usage --agent claude-code --access mcp --tasks debug
 python scripts/run_suite.py usage --agent claude-code --access skill
 python scripts/run_suite.py mcp-cost --agent claude-code                     # the live MCP server
 python scripts/run_suite.py mcp-cost --agent claude-code --ttl-ms 3600000    # same, with ttlMs replaced
+python scripts/run_suite.py langfuse-knowledge --agent ask-ai                # Ask AI, the docs assistant
+python scripts/run_suite.py langfuse-knowledge --agent halo --langfuse-pr <number>
 ```
 
-One job runs one agent (and one access mode or skill), so jobs stay comparable by name. `run_suite.py` points Harbor at the dataset's tasks (discovery and usage: the committed tasks in `datasets/`; skills and mcp-cost: built into `build/runs/<job>/` for each job), writes the Harbor job config to `build/configs/` and runs `harbor run` with the Langfuse plugin, which tags every trace with the job name. Options: `--model`, `--tasks`, `--attempts`, `-n` (concurrency), `--env docker`, `--job-name`, `--dry-run`.
+One job runs one agent (and one access mode or skill), so jobs stay comparable by name. `run_suite.py` points Harbor at the dataset's tasks (discovery and usage: the committed tasks in `datasets/`; skills, langfuse-knowledge and mcp-cost: built into `build/runs/<job>/` for each job), writes the Harbor job config to `build/configs/` and runs `harbor run` with the Langfuse plugin, which tags every trace with the job name. Options: `--model`, `--tasks`, `--attempts`, `-n` (concurrency), `--env docker`, `--job-name`, `--dry-run`.
 
 `mcp-cost` needs a key of its seeded project (`MCP_COST_LANGFUSE_PUBLIC_KEY` / `_SECRET_KEY`) and takes `--ttl-ms`, `--mcp-tools` and `--langfuse-pr <number>` (run against the preview deployment of a Langfuse pull request); compare two jobs with `python scripts/mcp_cost.py compare jobs/<a> jobs/<b>`. See [`datasets/mcp-cost`](datasets/mcp-cost/).
 
-`--agent halo` asks [Halo](datasets/mcp-cost/README.md#halo-the-in-app-assistant), the Langfuse in-app assistant, the mcp-cost questions inside a pull request preview: `python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr <number>`.
+`--agent halo` asks [Halo](datasets/mcp-cost/README.md#halo-the-in-app-assistant), the Langfuse in-app assistant, the mcp-cost or langfuse-knowledge questions inside a pull request preview: `python scripts/run_suite.py mcp-cost --agent halo --langfuse-pr <number>`.
+
+`--agent ask-ai` asks Ask AI, the docs assistant on langfuse.com (hosted by Inkeep), the [langfuse-knowledge](datasets/langfuse-knowledge/) questions. It needs `INKEEP_API_KEY`, or a proxy that adds it.
 
 `--skill` installs a skill for the agent: a version managed in [Langfuse skill management](https://langfuse.com/docs/skill-management/overview) (`langfuse:<name>@<label>` or `@v<N>`), a GitHub source (`langfuse/skills@<ref>`) or a local folder. See [`datasets/skills`](datasets/skills/).
 
@@ -160,7 +165,8 @@ One job runs one agent (and one access mode or skill), so jobs stay comparable b
 |---|---|---|
 | `claude-code` | through model-proxy and the Langfuse AI Gateway | validated |
 | `codex` | through model-proxy and the Langfuse AI Gateway (`/openai`) | discovery smoke run passes |
-| `halo` | inside a Langfuse pull request preview, on the preview's model (mcp-cost only) | client checked against a preview; no full run yet |
+| `halo` | inside a Langfuse pull request preview, on the preview's model (mcp-cost and langfuse-knowledge) | full langfuse-knowledge run |
+| `ask-ai` | at Inkeep, which hosts Ask AI (langfuse-knowledge only) | full langfuse-knowledge run |
 
 ## Results
 
@@ -266,6 +272,7 @@ Skills tasks are built for each job by [`scripts/build_tasks.py`](scripts/build_
 datasets/<dataset>/<slug>/    discovery and usage: the committed Harbor tasks, each self-contained
 datasets/<dataset>/README.md  what the dataset measures and how it is graded
 datasets/skills/<set>/        skills: task definitions (catalog.json per set), built into Harbor tasks for each job
+datasets/langfuse-knowledge/  langfuse-knowledge: questions and reference answers (catalog.json), built into Harbor tasks for each job
 datasets/mcp-cost/            mcp-cost: questions, answer key and scorer, adapted from Braintrust's benchmark under CC BY-NC-SA 4.0
 fixtures/workspaces/          skills: starting workspaces, copied to /app
 fixtures/langfuse/            skills: seed module the langfuse sidecar loads (skills projects start empty)
@@ -274,8 +281,9 @@ sidecars/langfuse-proxy/      skills: agent -> fresh, empty Langfuse project
 sidecars/mcp-proxy/           mcp-cost: agent -> live MCP server of the seeded project; replaces ttlMs, logs requests
 verifiers/                    skills: graders that run in the verifier container
 harbor_plugins/               agent_testing_langfuse: the Langfuse plugin for Harbor, set up for these datasets
-                              halo_agent: Harbor agent that drives Halo, the Langfuse in-app assistant (mcp-cost)
-scripts/                      run_suite, build_tasks (skills), mcp_cost (build, seed, compare), summarize, skill_sources
+                              halo_agent: Harbor agent that drives Halo, the Langfuse in-app assistant (mcp-cost, langfuse-knowledge)
+                              ask_ai_agent: Harbor agent that asks Ask AI, the docs assistant (langfuse-knowledge)
+scripts/                      run_suite, build_tasks (skills, langfuse-knowledge), mcp_cost (build, seed, compare), summarize, skill_sources
 rubrics/                      harbor analyze rubrics
 build/  jobs/                 built skills tasks, job configs and Harbor output (gitignored)
 ```
