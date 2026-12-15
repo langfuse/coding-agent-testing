@@ -143,9 +143,10 @@ def ask_site(question: str, *, site: str, attempts: int = 4, sleep=None) -> dict
             request = urllib.request.Request(base + "/api/chat", data=body, headers=headers, method="POST")
             with urllib.request.urlopen(request, timeout=300) as response:
                 answer, error = read_ui_stream(response.read().decode(errors="replace"))
-            if answer:
+            if answer and not error:
                 break
-            last = error or "empty answer"  # an upstream failure arrives inside the stream
+            # An upstream failure arrives inside the stream, sometimes after part of an answer.
+            answer, last = "", error or "empty answer"
         except urllib.error.HTTPError as error:
             last = error
             if error.code not in RETRY_STATUS:

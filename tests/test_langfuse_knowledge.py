@@ -187,7 +187,7 @@ def test_ask_ai_through_the_docs_site_reads_the_stream_and_retries_a_failed_answ
     (message,) = requests[0]["body"]["messages"]
     assert message["role"] == "user" and message["parts"] == [{"type": "text", "text": "Can I?"}]  # no page context
 
-    inkeep.state["replies"] += [(200, ui_stream(error="upstream failed"))] * 2
+    inkeep.state["replies"] += [(200, ui_stream("Yes, se", error="upstream failed"))] * 2  # a cut-off answer is no answer
     with pytest.raises(ask_ai_agent.AskAiError, match="upstream failed"):
         ask_ai_agent.ask_site("Can I?", site=site, attempts=2, sleep=lambda s: None)
     inkeep.state["replies"].append((401, {"error": "sign in"}))
