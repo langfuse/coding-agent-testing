@@ -62,6 +62,7 @@ slugs; when the docs change, update the reference answer and `docs_checked`, and
 | Agent | How it is asked |
 |---|---|
 | `ask-ai` | one user message to Ask AI's OpenAI-compatible API at Inkeep ([`ask_ai_agent.py`](../../harbor_plugins/ask_ai_agent.py)); needs `INKEEP_API_KEY` |
+| `ask-ai --ask-ai-site [URL]` | one user message to the docs site's chat route (`/api/chat`, default `https://langfuse.com`), which picks the model and adds the site's answer rules. No page context is sent |
 | `halo` | one message to Halo in the demo project of a Langfuse pull request preview ([`halo_agent.py`](../../harbor_plugins/halo_agent.py)), on the preview's model; a preview of `main` gives Halo as it is on `main` |
 | `claude-code`, `codex` | the question as the task instruction, in an empty workspace with web access |
 

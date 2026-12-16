@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 import subprocess
 import sys
 import threading
@@ -106,7 +107,7 @@ class FakeInkeep(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["content-length"])))
         self.state["requests"].append({"path": self.path, "auth": self.headers["authorization"], "body": body})
         status, reply = self.state["replies"].pop(0)
-        data = json.dumps(reply).encode()
+        data = reply.encode() if isinstance(reply, str) else json.dumps(reply).encode()
         self.send_response(status)
         self.send_header("content-length", str(len(data)))
         self.end_headers()
@@ -165,6 +166,45 @@ def test_the_ask_ai_agent_writes_its_logs_for_harbor_and_the_verifier(inkeep, tm
     assert json.loads(uploads["/logs/agent/ask-ai.txt"]) == {"type": "result", "result": "Yes."}
     assert set(uploads) == {"mkdir", "/logs/agent/ask-ai.txt", "/logs/agent/ask-ai.json", "/logs/agent/trajectory.json"}
     assert (context.n_input_tokens, context.n_output_tokens) == (12, 30)
+
+
+def ui_stream(*deltas, error=None):
+    events = [{"type": "start"}, *({"type": "text-delta", "id": "t", "delta": d} for d in deltas)]
+    if error:
+        events.append({"type": "error", "errorText": error})
+    return "".join(f"data: {json.dumps(e)}\n\n" for e in events) + "data: [DONE]\n\n"
+
+
+def test_ask_ai_through_the_docs_site_reads_the_stream_and_retries_a_failed_answer(inkeep):
+    site = inkeep.url.removesuffix("/v1")
+    inkeep.state["replies"] += [(200, ui_stream(error="upstream failed")), (200, ui_stream("Yes, see ", "https://langfuse.com/docs/x."))]
+    result = ask_ai_agent.ask_site("Can I?", site=site + "/", sleep=lambda s: None)
+    assert result["answer"] == "Yes, see https://langfuse.com/docs/x."
+    assert result["summary"]["model"] == "docs-site" and result["summary"]["host"] == site
+    assert result["summary"]["links"] == ["https://langfuse.com/docs/x."]
+    requests = inkeep.state["requests"]
+    assert [r["path"] for r in requests] == ["/api/chat", "/api/chat"]
+    (message,) = requests[0]["body"]["messages"]
+    assert message["role"] == "user" and message["parts"] == [{"type": "text", "text": "Can I?"}]  # no page context
+
+    inkeep.state["replies"] += [(200, ui_stream("Yes, se", error="upstream failed"))] * 2  # a cut-off answer is no answer
+    with pytest.raises(ask_ai_agent.AskAiError, match="upstream failed"):
+        ask_ai_agent.ask_site("Can I?", site=site, attempts=2, sleep=lambda s: None)
+    inkeep.state["replies"].append((401, {"error": "sign in"}))
+    with pytest.raises(ask_ai_agent.AskAiError, match="401"):
+        ask_ai_agent.ask_site("Can I?", site=site, sleep=lambda s: None)
+
+
+def test_run_suite_asks_ask_ai_through_the_docs_site():
+    done = run(SUITE, "--agent", "ask-ai", "--ask-ai-site", "--tasks", "lk-001")
+    assert done.returncode == 0, done.stderr
+    assert "job langfuse-knowledge-ask-ai-site-2" in done.stdout
+    name = re.search(r"job (\S+):", done.stdout).group(1)
+    path = ROOT / f"build/configs/{name}.json"
+    cfg = json.loads(path.read_text())
+    path.unlink()
+    assert cfg["agents"][0]["model_name"] == "langfuse-docs/docs-site"
+    assert run(SUITE, "--agent", "halo", "--langfuse-pr", "1", "--ask-ai-site").returncode == 2
 
 
 def run(*args):
