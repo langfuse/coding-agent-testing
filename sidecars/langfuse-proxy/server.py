@@ -83,10 +83,11 @@ def setup() -> dict:
     state = {"project": proj.__dict__, "deleted": False, "started": time.time()}
     _save_state(state)  # saved before seeding, so a failed seed is still cleaned up
     print(f"created project {proj.name}", flush=True)
-    if os.environ.get("SEED_FIXTURE", "support-desk-v1") == "none":
+    fixture_name = os.environ.get("SEED_FIXTURE", "support-desk-v1")
+    if fixture_name == "none":
         truth = {}
     else:
-        truth = seed.seed(proj)
+        truth = seed.seed(proj, fixture_name)
         print(f"seeded {truth['observation_count']} observations and {truth['score_count']} scores", flush=True)
     with proj.client() as c:
         before = checks.snapshot(c)
@@ -282,10 +283,12 @@ def collect() -> int:
         task = json.loads(TASK.read_text())
         with _project(state).client() as c:
             after = checks.snapshot(c)
+            eval_state = checks.evaluators_snapshot(c)
             verdict = checks.evaluate_state(task.get("expected_output") or {}, state["truth"], c,
                                             before=state["before"], after=after)
         entries = [json.loads(line) for line in CALLS.read_text().splitlines()] if CALLS.exists() else []
-        result = {"ok": True, **verdict, "calls": summarize_calls(entries), "project": state["project"]["name"]}
+        result = {"ok": True, **verdict, **eval_state, "calls": summarize_calls(entries),
+                  "project": state["project"]["name"]}
     except Exception as exc:  # noqa: BLE001 - the verifier reports it
         result["error"] = f"{type(exc).__name__}: {exc}"
         print(traceback.format_exc(), flush=True)

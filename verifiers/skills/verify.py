@@ -22,12 +22,15 @@ Skill reads are taken from the agent's tool-call inputs: any path of the form
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import judge, trial
+
+USAGE = Path(os.environ.get("CHECK_USAGE", "/harness/out/usage.json"))
 
 SKILL_FILE = re.compile(r"skills/(?P<skill>[A-Za-z0-9][A-Za-z0-9_.-]*)/(?P<file>[A-Za-z0-9_./-]+\.md)\b")
 MAX_ANSWER = 30_000
@@ -125,18 +128,26 @@ def main() -> None:
     if "invoked_reference_file" in eo:
         reward["reference_file_invoked"], note = reference_file_score(eo["invoked_reference_file"] or "", reads)
         comments.append(note)
+    if USAGE.exists():
+        try:
+            details["harness"] = json.loads(USAGE.read_text())
+        except (OSError, ValueError) as exc:
+            details["harness_error"] = f"{type(exc).__name__}: {exc}"
 
-    try:
-        v = run_judge(exp, answer, changes)
-        reward["judge_ok"] = 1
-        reward["task_completed"] = int(v["task_completed"])
-        if eo.get("tool") and v["used_correctly"] is not None:
-            reward["used_correctly"] = int(bool(v["used_correctly"]))
-        details["judge"] = v
-        comments.insert(0, v["rationale"])
-    except Exception as exc:  # noqa: BLE001 - keep the deterministic signals
-        reward["judge_ok"] = 0
-        details["judge_error"] = f"{type(exc).__name__}: {exc}"
+    if os.environ.get("SKIP_JUDGE") == "1" or exp.get("skip_judge"):
+        details["judge_skipped"] = True
+    else:
+        try:
+            v = run_judge(exp, answer, changes)
+            reward["judge_ok"] = 1
+            reward["task_completed"] = int(v["task_completed"])
+            if eo.get("tool") and v["used_correctly"] is not None:
+                reward["used_correctly"] = int(bool(v["used_correctly"]))
+            details["judge"] = v
+            comments.insert(0, v["rationale"])
+        except Exception as exc:  # noqa: BLE001 - keep the deterministic signals
+            reward["judge_ok"] = 0
+            details["judge_error"] = f"{type(exc).__name__}: {exc}"
     details["comment"] = " | ".join(c for c in comments if c)
     trial.write_results(reward, details)
 

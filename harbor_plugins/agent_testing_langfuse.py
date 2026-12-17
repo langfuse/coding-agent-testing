@@ -115,7 +115,8 @@ class AgentTestingLangfusePlugin(LangfusePlugin):
         super().__init__(
             base_url=base_url, public_key=public_key, secret_key=secret_key,
             environment=environment or os.getenv("HARBOR_TRACE_ENVIRONMENT") or "agent-testing",
-            metadata=metadata, dataset=dataset or (f"agent-testing/{suite}" if suite else None),
+            metadata=metadata,
+            dataset=dataset or os.getenv("HARBOR_LANGFUSE_DATASET") or (f"agent-testing/{suite}" if suite else None),
             tags=[metadata[k] for k in TAG_KEYS if metadata.get(k)], **kwargs)
         if project_id := results_project_id():
             self._client = ProjectLangfuseClient(base_url, public_key, secret_key, project_id)

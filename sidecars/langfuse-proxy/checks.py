@@ -56,6 +56,18 @@ def snapshot(c: httpx.Client) -> dict:
             "dashboards": sorted(d.get("name", "") for d in _dashboards(c)), "scores": scores}
 
 
+def evaluators_snapshot(c: httpx.Client) -> dict[str, list[dict]]:
+    """Capture evaluators and evaluation rules before the sandbox project is deleted."""
+    out: dict[str, list[dict]] = {"evaluators": [], "evaluation_rules": []}
+    for key, path in (("evaluators", "/api/public/v2/evaluators"),
+                      ("evaluation_rules", "/api/public/v2/evaluation-rules")):
+        try:
+            out[key] = http.paged(c, path, limit=100)
+        except (httpx.HTTPError, RuntimeError):
+            out[key] = []
+    return out
+
+
 def _prompt_text(prompt: dict) -> str:
     body = prompt.get("prompt")
     if isinstance(body, list):
