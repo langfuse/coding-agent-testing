@@ -256,3 +256,33 @@ def test_collect_records_evaluators_and_evaluation_rules(tmp_path, monkeypatch):
 
     with pytest.raises(ValueError, match="unknown seed fixture"):
         proxy_seed.seed(None, "unknown-fixture", now=NOW)
+
+
+def test_generation_chat_inputs_are_json_strings_and_tags_are_otel_arrays():
+    f01 = teval.build("teval-01-tool-contradiction-judge", NOW)
+    f01.traces[0].tags = ["orders", "prod"]
+    spans = teval.otlp_spans(f01.traces[0])
+    root_raw = {a["key"]: a["value"] for a in spans[0]["attributes"]}
+    assert root_raw["langfuse.trace.tags"] == {
+        "arrayValue": {"values": [{"stringValue": "orders"}, {"stringValue": "prod"}]}
+    }
+    gen_raw = {a["key"]: a["value"] for a in spans[1]["attributes"]}
+    assert "stringValue" in gen_raw["langfuse.observation.input"]
+    parsed_messages = json.loads(gen_raw["langfuse.observation.input"]["stringValue"])
+    assert isinstance(parsed_messages, list) and parsed_messages[0]["role"] == "system"
+
+
+def test_gateway_urls_follow_custom_host_even_when_provider_vars_are_stripped(monkeypatch):
+    monkeypatch.delenv("LANGFUSE_GATEWAY_HOST", raising=False)
+    monkeypatch.setenv("MODEL_PROXY_OPENAI_URL", "https://us.gateway.cloud.langfuse.com/openai")
+    monkeypatch.setenv("MODEL_PROXY_ANTHROPIC_URL", "https://us.gateway.cloud.langfuse.com/anthropic")
+    assert proxy_seed._gateway_urls() == (
+        "https://us.gateway.cloud.langfuse.com/openai/v1",
+        "https://us.gateway.cloud.langfuse.com/anthropic",
+    )
+
+    monkeypatch.setenv("LANGFUSE_GATEWAY_HOST", "https://custom.gateway.internal/")
+    assert proxy_seed._gateway_urls() == (
+        "https://custom.gateway.internal/openai/v1",
+        "https://custom.gateway.internal/anthropic",
+    )

@@ -847,7 +847,7 @@ def _ns(t: dt.datetime) -> str:
 
 
 def _attr(key: str, value: Any) -> dict[str, Any]:
-    if isinstance(value, list):
+    if key == "langfuse.trace.tags" and isinstance(value, list):
         return {"key": key, "value": {"arrayValue": {"values": [{"stringValue": str(v)} for v in value]}}}
     if not isinstance(value, str):
         value = json.dumps(value)

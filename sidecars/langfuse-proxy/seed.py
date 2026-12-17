@@ -23,16 +23,30 @@ def _score_count(c: httpx.Client) -> int:
     return len(http.paged(c, "/api/public/v3/scores", limit=100))
 
 
+def _gateway_urls() -> tuple[str, str]:
+    host = (os.environ.get("LANGFUSE_GATEWAY_HOST") or "").strip().rstrip("/")
+    if host:
+        return f"{host}/openai/v1", f"{host}/anthropic"
+    openai_url = (
+        os.environ.get("MODEL_PROXY_OPENAI_URL") or "https://gateway.cloud.langfuse.com/openai"
+    ).rstrip("/")
+    anthropic_url = (
+        os.environ.get("MODEL_PROXY_ANTHROPIC_URL") or "https://gateway.cloud.langfuse.com/anthropic"
+    ).rstrip("/")
+    openai_base = openai_url if openai_url.endswith("/v1") else f"{openai_url}/v1"
+    return openai_base, anthropic_url
+
+
 def _ensure_llm_connections(c: httpx.Client) -> None:
     """Provision gateway-backed LLM connections so llm_as_judge evaluators validate in sandbox projects."""
     key = os.environ.get("LANGFUSE_GATEWAY_KEY", "").strip()
     if not key:
         return
-    host = (os.environ.get("LANGFUSE_GATEWAY_HOST") or "https://gateway.cloud.langfuse.com").rstrip("/")
+    openai_base, anthropic_base = _gateway_urls()
     existing = {row.get("provider") for row in (http.get_json(c, "/api/public/llm-connections").get("data") or [])}
     for provider, adapter, base_url in (
-        ("openai", "openai", f"{host}/openai/v1"),
-        ("anthropic", "anthropic", f"{host}/anthropic"),
+        ("openai", "openai", openai_base),
+        ("anthropic", "anthropic", anthropic_base),
     ):
         if provider not in existing:
             http.request(c, "PUT", "/api/public/llm-connections", json={
