@@ -1,0 +1,2 @@
+httpx>=0.28.0
+langfuse>=4.0.0

@@ -1,0 +1,21 @@
+{
+  "name": "clinical-intake",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/intake.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@langfuse/otel": "^5.0.0",
+    "@langfuse/tracing": "^5.0.0",
+    "@opentelemetry/sdk-node": "^0.200.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
