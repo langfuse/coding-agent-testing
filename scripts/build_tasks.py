@@ -109,6 +109,10 @@ LANGFUSE_PROXY = """\
       LANGFUSE_ORG_PUBLIC_KEY: ${LANGFUSE_ORG_PUBLIC_KEY:-${LANGFUSE_PUBLIC_KEY:-}}
       LANGFUSE_ORG_SECRET_KEY: ${LANGFUSE_ORG_SECRET_KEY:-${LANGFUSE_SECRET_KEY:-}}
       LANGFUSE_ORG_BASE_URL: ${LANGFUSE_ORG_BASE_URL:-${LANGFUSE_BASE_URL:-https://cloud.langfuse.com}}
+      LANGFUSE_GATEWAY_KEY: ${LANGFUSE_GATEWAY_KEY:-${MODEL_PROXY_OPENAI_KEY:-}}
+      LANGFUSE_GATEWAY_HOST: ${LANGFUSE_GATEWAY_HOST:-}
+      MODEL_PROXY_OPENAI_URL: ${MODEL_PROXY_OPENAI_URL:-}
+      MODEL_PROXY_ANTHROPIC_URL: ${MODEL_PROXY_ANTHROPIC_URL:-}
       TRIAL_ID: ${COMPOSE_PROJECT_NAME}
       SEED_FIXTURE: __SEED__
     healthcheck:
@@ -202,6 +206,7 @@ def task_toml(suite: str, item: dict, revision: str, org: str = DEFAULT_ORG) -> 
             'JUDGE_API_KEY = "${JUDGE_API_KEY:-}"',
             'JUDGE_MODEL = "${JUDGE_MODEL:-claude-sonnet-5-5}"',
             'JUDGE_BASE_URL = "${JUDGE_BASE_URL:-https://api.anthropic.com}"',
+            'SKIP_JUDGE = "${SKIP_JUDGE:-}"',
         ]
     if suite in LANGFUSE_SEED:
         lines += [
@@ -226,16 +231,27 @@ def task_toml(suite: str, item: dict, revision: str, org: str = DEFAULT_ORG) -> 
     return "\n".join(lines)
 
 
-def compose(suite: str, slug: str) -> str:
+def _valid_seed_fixtures() -> set[str]:
+    sys.path.insert(0, str(ROOT / "fixtures/langfuse"))
+    import support_desk_v1
+    import trace_evaluators_v1
+
+    return {"none", support_desk_v1.FIXTURE, *trace_evaluators_v1.FIXTURES}
+
+
+def compose(suite: str, slug: str, seed_fixture: str | None = None) -> str:
     depends = ["      model-proxy:\n        condition: service_healthy"]
     services = [MODEL_PROXY.format(slug=slug, suite=suite)]
     if suite in LANGFUSE_SEED:
+        seed = seed_fixture or LANGFUSE_SEED[suite]
+        if seed not in _valid_seed_fixtures():
+            raise ValueError(f"invalid project_fixture {seed!r}")
         depends.append("      langfuse:\n        condition: service_healthy")
-        services.append(LANGFUSE_PROXY.replace("__SEED__", LANGFUSE_SEED[suite]))
+        services.append(LANGFUSE_PROXY.replace("__SEED__", seed))
     return "services:\n  main:\n    depends_on:\n" + "\n".join(depends) + "\n" + "".join(services)
 
 
-def expected(suite: str, item: dict) -> dict:
+def expected(suite: str, item: dict, *, skip_judge: bool = False) -> dict:
     meta = item["metadata"]
     out = {
         "suite": suite,
@@ -248,10 +264,20 @@ def expected(suite: str, item: dict) -> dict:
     }
     if meta.get("set"):
         out["set"] = meta["set"]
+    if skip_judge or meta.get("skip_judge"):
+        out["skip_judge"] = True
     return out
 
 
-def build_task(suite: str, item: dict, revision: str, out: Path, org: str = DEFAULT_ORG) -> None:
+def build_task(
+    suite: str,
+    item: dict,
+    revision: str,
+    out: Path,
+    org: str = DEFAULT_ORG,
+    *,
+    skip_judge: bool = False,
+) -> None:
     slug = item["metadata"]["slug"]
     if not SLUG.match(slug):
         raise ValueError(f"invalid slug {slug!r}")
@@ -264,12 +290,15 @@ def build_task(suite: str, item: dict, revision: str, out: Path, org: str = DEFA
 
     (env / "Dockerfile").write_text(DOCKERFILE)
     shutil.copytree(fixture_dir(item), env / "app", ignore=IGNORE)
-    (env / "docker-compose.yaml").write_text(compose(suite, slug))
+    (env / "docker-compose.yaml").write_text(
+        compose(suite, slug, seed_fixture=item["metadata"].get("project_fixture"))
+    )
     shutil.copytree(ROOT / "sidecars/model-proxy", env / "model-proxy", ignore=IGNORE)
     if suite in LANGFUSE_SEED:
         proxy = env / "langfuse-proxy"
         shutil.copytree(ROOT / "sidecars/langfuse-proxy", proxy, ignore=IGNORE)
         shutil.copy(ROOT / "fixtures/langfuse/support_desk_v1.py", proxy / "support_desk_v1.py")
+        shutil.copy(ROOT / "fixtures/langfuse/trace_evaluators_v1.py", proxy / "trace_evaluators_v1.py")
         (proxy / "task.json").write_text(
             json.dumps({"slug": slug, "expected_output": item.get("expected_output") or {}}, indent=1)
         )
@@ -279,8 +308,63 @@ def build_task(suite: str, item: dict, revision: str, out: Path, org: str = DEFA
     (tests / "Dockerfile").write_text(VERIFIER_DOCKERFILE)
     (tests / "test.sh").write_text(TEST_SH)
     (tests / "test.sh").chmod(0o755)
-    (tests / "expected.json").write_text(json.dumps(expected(suite, item), indent=1, ensure_ascii=False))
+    (tests / "expected.json").write_text(
+        json.dumps(expected(suite, item, skip_judge=skip_judge), indent=1, ensure_ascii=False)
+    )
     (tests / "fixture_manifest.json").write_text(json.dumps(manifest(env / "app"), indent=1))
+
+
+def fetch_langfuse_catalog(dataset_name: str) -> dict:
+    """Fetch active items from a Langfuse dataset when the catalog lives in Langfuse rather than git."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import skill_sources
+
+    base, auth = skill_sources._credentials()
+    items, page = [], 1
+    while True:
+        body = skill_sources._get(base, auth, "/api/public/dataset-items",
+                                  datasetName=dataset_name, page=page, limit=100)
+        rows = body.get("data") or []
+        for row in rows:
+            if row.get("status", "ACTIVE") != "ACTIVE":
+                continue
+            items.append({
+                "id": row["id"],
+                "input": row.get("input") or {},
+                "expected_output": row.get("expectedOutput") or {},
+                "metadata": row.get("metadata") or {},
+            })
+        total_pages = int((body.get("meta") or {}).get("totalPages") or 1)
+        if page >= total_pages or not rows:
+            break
+        page += 1
+    if not items:
+        raise ValueError(f"Langfuse dataset {dataset_name!r} has no active items")
+    slugs = [i["metadata"]["slug"] for i in items]
+    if len(set(slugs)) != len(slugs):
+        raise ValueError(f"{dataset_name}: duplicate slugs")
+    return {"catalog_revision": f"langfuse:{dataset_name}", "items": items}
+
+
+def build_langfuse_dataset(
+    suite: str,
+    dataset_name: str,
+    out: Path,
+    org: str = DEFAULT_ORG,
+    *,
+    skip_judge: bool = False,
+) -> tuple[str, int]:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import skill_sources
+
+    catalog = fetch_langfuse_catalog(dataset_name)
+    set_slug = skill_sources.tag_slug(dataset_name)
+    target = out / suite / set_slug
+    shutil.rmtree(target, ignore_errors=True)
+    target.mkdir(parents=True)
+    for item in sorted(catalog["items"], key=lambda i: i["metadata"]["slug"]):
+        build_task(suite, item, catalog["catalog_revision"], target, org, skip_judge=skip_judge)
+    return set_slug, len(catalog["items"])
 
 
 def build_suite(suite: str, out: Path, org: str = DEFAULT_ORG) -> int:

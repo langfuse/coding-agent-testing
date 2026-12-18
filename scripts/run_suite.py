@@ -166,6 +166,9 @@ def main() -> int:
     p.add_argument("--access", choices=ACCESS_MODES,
                    help="how the agent reaches Langfuse (usage: required; skills: default env)")
     p.add_argument("--set", help="skills: which set, e.g. prompt-migration")
+    p.add_argument("--langfuse-dataset",
+                   help="skills: build tasks directly from this Langfuse dataset name instead of datasets/skills/")
+    p.add_argument("--no-judge", action="store_true", help="skills: skip the LLM judge in the verifier")
     p.add_argument("--skill", help="skill to install: langfuse:<name>[@<label>|@v<N>], <org>/<repo>[@<ref>] or ./path")
     p.add_argument("--ttl-ms", type=int,
                    help="mcp-cost: ttlMs the agent is sent on MCP list results (default: the server's own value)")
@@ -193,13 +196,17 @@ def main() -> int:
         p.error("--access and --skill apply to the usage and skills datasets")
     if args.dataset == "skills":
         sets = build_tasks.sets("skills")
-        if args.set not in sets:
-            p.error(f"skills needs --set, one of: {', '.join(sets)}")
+        if args.langfuse_dataset and args.set:
+            p.error("--set and --langfuse-dataset are mutually exclusive")
+        if args.langfuse_dataset:
+            args.set = skill_sources.tag_slug(args.langfuse_dataset)
+        elif args.set not in sets:
+            p.error(f"skills needs --set, one of: {', '.join(sets)} (or --langfuse-dataset)")
         if args.access == "skill":
             p.error("for the skills dataset, pass the skill with --skill (access env or mcp)")
         args.access = args.access or "env"
-    elif args.set:
-        p.error("--set applies to the skills dataset")
+    elif args.set or args.langfuse_dataset or args.no_judge:
+        p.error("--set, --langfuse-dataset and --no-judge apply to the skills dataset")
     if args.dataset == mcp_cost.SUITE:
         if args.access not in (None, "mcp") or args.skill:
             p.error("mcp-cost runs with MCP access and no skill")
@@ -262,6 +269,8 @@ def main() -> int:
         tasks_dir = ROOT / "build/runs" / job_name
         if args.dataset == mcp_cost.SUITE:
             mcp_cost.build_suite(tasks_dir, args.ttl_ms, args.mcp_tools)
+        elif args.langfuse_dataset:
+            build_tasks.build_langfuse_dataset("skills", args.langfuse_dataset, tasks_dir, skip_judge=args.no_judge)
         else:
             build_tasks.build_suite(args.dataset, tasks_dir)
     cfg = job_config(args, job_name, skill.source if skill else None, tasks_dir)
@@ -285,8 +294,14 @@ def main() -> int:
         metadata.update(ask_ai_site=args.ask_ai_site.split("//")[-1].rstrip("/"))
     env = {k: v for k, v in os.environ.items() if k not in PROVIDER_VARS}
     env.pop("ASK_AI_SITE_URL", None)
+    env.pop("HARBOR_LANGFUSE_DATASET", None)
+    env.pop("SKIP_JUDGE", None)
     if args.ask_ai_site:
         env["ASK_AI_SITE_URL"] = args.ask_ai_site
+    if args.langfuse_dataset:
+        env["HARBOR_LANGFUSE_DATASET"] = args.langfuse_dataset
+    if args.no_judge:
+        env["SKIP_JUDGE"] = "1"
     # The Langfuse key on this machine is for the results plugin. On Modal, Harbor would forward
     # host values of the LANGFUSE_* names the compose files use and they would win over the Modal
     # secret's organization key, so the plugin gets it under RESULTS_LANGFUSE_* instead.
